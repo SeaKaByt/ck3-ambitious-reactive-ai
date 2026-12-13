@@ -104,6 +104,6 @@
 # v1.5.0 High-Value Strategic Targets (繁體中文)
  rule_arai_high_value_targets_rule:0 "ARAI：兵家必爭之地（高價值領土侵略慾）"
  setting_arai_high_value_targets_on:0 "開啟"
- setting_arai_high_value_targets_on_desc:0 "AI 領主宣戰時會強烈垂涎高價值目標：擁有特殊建築／金礦名城、高發展度（25+／40+）、肥沃農田／泛濫平原或高收入的富庶領地，令核心富地真正成為兵家必爭之地（貪婪與野心領主更甚）。"
+ setting_arai_high_value_targets_on_desc:0 "AI 領主宣戰時會強烈垂涎高價值目標：擁有特殊建築／金礦名城、高發展度（25+／40+）、肥沃農田／泛濫平原、高收入或珍稀貿易產品（黃金／白銀／寶石／絲綢／香料／玉石／鐵礦／良馬）的富庶領地，令核心富地真正成為兵家必爭之地（貪婪與野心領主更甚）。"
  setting_arai_high_value_targets_off:0 "關閉"
  setting_arai_high_value_targets_off_desc:0 "恢復原版 AI 宣戰目標評分。"

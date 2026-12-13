@@ -76,7 +76,60 @@ common_cb_ai_score_mult_additive = {
 			add = 0.4
 		}
 
-		# 5. Greedy / Ambitious attackers covet rich prizes even more fiercely
+		# 5. CK3 1.21 Trade Goods: Rare Luxury Resources (Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry)
+		if = {
+			limit = {
+				scope:defender = {
+					any_sub_realm_county = {
+						OR = {
+							has_potential_for_trade_good = trade_good_type:trade_good_gold
+							has_potential_for_trade_good = trade_good_type:trade_good_silver
+							has_potential_for_trade_good = trade_good_type:trade_good_gems
+							has_potential_for_trade_good = trade_good_type:trade_good_silk
+							has_potential_for_trade_good = trade_good_type:trade_good_spices
+							has_potential_for_trade_good = trade_good_type:trade_good_jade
+							has_potential_for_trade_good = trade_good_type:trade_good_ivory
+							has_potential_for_trade_good = trade_good_type:trade_good_jewelry
+						}
+					}
+				}
+			}
+			add = 0.9
+		}
+
+		# 6. CK3 1.21 Trade Goods: Missing Strategic Military Goods (Iron / Horses)
+		if = {
+			limit = {
+				scope:attacker = {
+					OR = {
+						martial >= 14
+						has_trait = ambitious
+						has_trait = brave
+					}
+				}
+				OR = {
+					AND = {
+						scope:attacker = {
+							NOT = { any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_iron } }
+						}
+						scope:defender = {
+							any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_iron }
+						}
+					}
+					AND = {
+						scope:attacker = {
+							NOT = { any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_horses } }
+						}
+						scope:defender = {
+							any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_horses }
+						}
+					}
+				}
+			}
+			add = 0.7
+		}
+
+		# 7. Greedy / Ambitious attackers covet rich prizes even more fiercely
 		if = {
 			limit = {
 				scope:attacker = {
