@@ -20,4 +20,10 @@ NAI = {
 
 	# More active strategic intrigue / murder plotting by ambitious & high-intrigue rulers
 	MURDER_BASE_CHANCE = 16
+
+	# Stop AI from spamming rejected absurd marriage/diplomatic proposals at the player every year
+	PLAYER_INTERACTION_REJECTION_DELAY_MONTHS = 36
+	MARRIAGE_MALE_DESPERATION_AGE = 30
+	MARRIAGE_FEMALE_DESPERATION_AGE = 28
+	MARRIAGE_DESPERATION_AGE_MULTIPLIER = 30
 }

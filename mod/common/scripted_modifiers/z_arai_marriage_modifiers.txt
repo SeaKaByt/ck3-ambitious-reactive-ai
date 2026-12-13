@@ -170,12 +170,11 @@ marriage_ai_accept_succession_modifier = {
 
 	#####################################
 	# ARAI PILLAR 1A: DYNASTIC BLOODLINE GUARDING
-	# AI rulers refuse to casually give away dynasty sons/kinsmen/talents into wrong-lineality marriages!
+	# Evaluates for BOTH AI and Player recipients so AI stops sending absurd matrilineal-poach proposals to players too!
 	#####################################
 	modifier = {
 		NOT = { has_game_rule = arai_dynastic_ambition_off }
 		scope:recipient = {
-			is_ai = yes
 			is_ruler = yes
 			exists = dynasty
 		}
@@ -328,12 +327,11 @@ marriage_ai_accept_succession_modifier = {
 
 	#####################################
 	# ARAI PILLAR 1C: REJECT UNRELATED FOREIGN LOWBORN / NO-BENEFIT SUITORS FOR NOBLE DAUGHTERS
-	# Prevents foreign rulers from dumping random unlanded lowborns with zero alliance value onto noble daughters!
+	# Evaluates for BOTH AI and Player recipients so AI stops spamming absurd lowborn proposals at the player!
 	#####################################
 	modifier = {
 		NOT = { has_game_rule = arai_dynastic_ambition_off }
 		scope:recipient = {
-			is_ai = yes
 			is_ruler = yes
 			primary_title.tier >= tier_county
 			NOT = { this = scope:puppet_or_actor }
@@ -387,12 +385,11 @@ marriage_ai_accept_succession_modifier = {
 
 	#####################################
 	# ARAI PILLAR 1B: DYNASTIC EXPANSION (AI WANTS MATRILINEAL FOR OWN DAUGHTERS WHEN SUPERIOR)
-	# When a prestigious/ambitious AI marries a daughter to a lower-tier or unlanded man, AI resists patrilineal!
+	# Evaluates for BOTH AI and Player recipients so low-tier AI stops spamming patrilineal proposals at high-tier players!
 	#####################################
 	modifier = {
 		NOT = { has_game_rule = arai_dynastic_ambition_off }
 		scope:recipient = {
-			is_ai = yes
 			is_ruler = yes
 			exists = dynasty
 			OR = {
