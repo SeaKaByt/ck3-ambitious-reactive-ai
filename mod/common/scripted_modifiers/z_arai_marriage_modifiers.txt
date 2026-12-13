@@ -256,8 +256,133 @@ marriage_ai_accept_succession_modifier = {
 				}
 				subtract = 25
 			}
+			# Nuance: Older (32+) or humble/content unlanded non-heir kinsmen are slightly less rigid
+			if = {
+				limit = {
+					scope:secondary_recipient = {
+						is_ruler = no
+						NOT = { is_primary_heir_of = scope:recipient }
+						OR = {
+							age >= 32
+							has_trait = humble
+							has_trait = content
+						}
+					}
+				}
+				add = 20
+			}
 		}
 		desc = arai_dynasty_bloodline_reason
+	}
+
+	#####################################
+	# ARAI PILLAR 1A-2: REALISTIC EXCEPTION — UNLANDED NOBLE MARRYING A LANDED FEMALE RULER / HIGH FEMALE HEIR
+	# An unlanded younger noble son WILL consider matrilineal marriage to become consort of a landed Duchess/Queen!
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+		}
+		always = scope:matrilineal
+		scope:secondary_recipient = {
+			is_male = yes
+			is_ruler = no
+			NOT = { is_primary_heir_of = scope:recipient }
+		}
+		scope:secondary_actor = {
+			is_female = yes
+			OR = {
+				AND = {
+					is_ruler = yes
+					primary_title.tier >= tier_duchy
+				}
+				AND = {
+					exists = liege
+					is_primary_heir_of = liege
+					liege = { primary_title.tier >= tier_kingdom }
+				}
+			}
+		}
+		add = {
+			value = 40
+			if = {
+				limit = {
+					scope:secondary_actor = {
+						OR = {
+							primary_title.tier >= tier_kingdom
+							AND = {
+								exists = liege
+								is_primary_heir_of = liege
+								liege = { primary_title.tier >= tier_empire }
+							}
+						}
+					}
+				}
+				add = 15
+			}
+		}
+		desc = arai_consort_opportunity_reason
+	}
+
+	#####################################
+	# ARAI PILLAR 1C: REJECT UNRELATED FOREIGN LOWBORN / NO-BENEFIT SUITORS FOR NOBLE DAUGHTERS
+	# Prevents foreign rulers from dumping random unlanded lowborns with zero alliance value onto noble daughters!
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+			primary_title.tier >= tier_county
+			NOT = { this = scope:puppet_or_actor }
+		}
+		scope:secondary_recipient = {
+			is_female = yes
+			exists = dynasty
+			dynasty = scope:recipient.dynasty
+		}
+		scope:secondary_actor = {
+			is_male = yes
+			is_ruler = no
+			NOT = { is_close_family_of = scope:puppet_or_actor }
+			OR = {
+				is_lowborn = yes
+				AND = {
+					exists = dynasty
+					dynasty = { dynasty_prestige_level < 2 }
+				}
+			}
+		}
+		add = {
+			if = {
+				limit = { NOT = { always = scope:matrilineal } }
+				value = -85
+				if = {
+					limit = { scope:recipient = { primary_title.tier >= tier_duchy } }
+					subtract = 20
+				}
+			}
+			else = {
+				value = -35
+			}
+			# Exceptional once-in-a-generation talent softens the disdain slightly
+			if = {
+				limit = {
+					scope:secondary_actor = {
+						OR = {
+							has_trait = intellect_good_3
+							has_trait = physique_good_3
+							prowess >= 22
+							martial >= 22
+						}
+					}
+				}
+				add = 25
+			}
+		}
+		desc = arai_no_benefit_lowborn_reason
 	}
 
 	#####################################

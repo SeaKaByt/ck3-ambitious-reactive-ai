@@ -91,3 +91,5 @@
  arai_coalition_formed_title:0 "反霸權包圍網成形！"
  arai_coalition_formed_desc:0 "忌憚於你日益膨脹的勢力，[arai_coalition_initiator.GetTitledFirstName]與[arai_coalition_partner.GetTitledFirstName]已主動締結防禦同盟以遏制你的擴張。"
  game_rule_category_arai:0 "Ambitious & Reactive AI"
+ arai_consort_opportunity_reason:0 "入贅實權女領主或高爵位女儲君的難得機遇：$VALUE|=+0$"
+ arai_no_benefit_lowborn_reason:0 "外來寒門既無聯姻結盟價值亦不門當戶對：$VALUE|=+0$"
