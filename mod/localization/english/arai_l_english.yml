@@ -93,3 +93,11 @@
  game_rule_category_arai:0 "Ambitious & Reactive AI"
  arai_consort_opportunity_reason:0 "Prestigious consort match with a landed female ruler or high heir: $VALUE|=+0$"
  arai_no_benefit_lowborn_reason:0 "Unrelated foreign lowborn offers no alliance or prestige: $VALUE|=+0$"
+# v1.4.3 Player QoL: Smart Auto-Assign Court Guardians
+ rule_arai_auto_guardian_player_rule:0 "ARAI: Auto-Assign Player Court Guardians"
+ setting_arai_auto_guardian_player_non_heir:0 "Non-Heir Children Only (Recommended)"
+ setting_arai_auto_guardian_player_non_heir_desc:0 "Automatically matches unassigned court children (age 6-15) with the highest-skill available guardian for their education focus, while leaving your Primary Heir for you to assign manually."
+ setting_arai_auto_guardian_player_all:0 "All Court Children (Including Heir)"
+ setting_arai_auto_guardian_player_all_desc:0 "Automatically matches all unassigned children in your court (age 6-15), including your Primary Heir, with the best available guardian for their education focus."
+ setting_arai_auto_guardian_player_off:0 "Disabled"
+ setting_arai_auto_guardian_player_off_desc:0 "Assign all guardians manually."

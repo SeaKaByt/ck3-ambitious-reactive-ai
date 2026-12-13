@@ -11,17 +11,47 @@ yearly_playable_pulse = {
 # Root = playable ruler (landed OR landless adventurer)
 arai_on_yearly_unlanded_pulse = {
 	trigger = {
-		has_game_rule = arai_unlanded_ambition_on
 		is_adult = yes
+		OR = {
+			has_game_rule = arai_unlanded_ambition_on
+			NOT = { has_game_rule = arai_auto_guardian_player_off }
+		}
 	}
 
 	effect = {
+		#####################################
+		# 0. PLAYER QoL: AUTO-ASSIGN GUARDIANS FOR UNASSIGNED COURT CHILDREN (AGE 6-15)
+		#####################################
+		if = {
+			limit = {
+				is_ai = no
+				is_landed = yes
+				NOT = { has_game_rule = arai_auto_guardian_player_off }
+			}
+			every_courtier = {
+				limit = {
+					age >= 6
+					age <= 15
+					is_alive = yes
+					is_imprisoned = no
+					num_of_relation_guardian = 0
+					OR = {
+						has_game_rule = arai_auto_guardian_player_all
+						NOT = { is_primary_heir_of = root }
+					}
+				}
+				save_scope_as = arai_ward
+				root = { arai_assign_best_guardian_to_child = yes }
+			}
+		}
+
 		#####################################
 		# A. AMBITIOUS LANDLESS ADVENTURERS
 		# Strong, ambitious AI adventurers become bolder about conquering land to found new houses!
 		#####################################
 		if = {
 			limit = {
+				has_game_rule = arai_unlanded_ambition_on
 				is_ai = yes
 				is_landless_adventurer = yes
 				max_military_strength >= 1200
@@ -42,6 +72,7 @@ arai_on_yearly_unlanded_pulse = {
 		#####################################
 		if = {
 			limit = {
+				has_game_rule = arai_unlanded_ambition_on
 				is_landed = yes
 				primary_title.tier >= tier_county
 			}

@@ -73,3 +73,12 @@ arai_unlanded_ambition_rule = {
 	arai_unlanded_ambition_on = {}
 	arai_unlanded_ambition_off = {}
 }
+
+arai_auto_guardian_player_rule = {
+	categories = { arai }
+	default = arai_auto_guardian_player_non_heir
+
+	arai_auto_guardian_player_non_heir = {}
+	arai_auto_guardian_player_all = {}
+	arai_auto_guardian_player_off = {}
+}

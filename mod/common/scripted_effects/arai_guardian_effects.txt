@@ -1,0 +1,108 @@
+﻿# Ambitious & Reactive AI v1.4.3 - Smart Auto-Assign Court Guardians
+# Matches unassigned court children (age 6-15) with the highest-skill available guardian for their education focus!
+
+# Root = court owner (ruler), scope:arai_ward = child needing a guardian
+arai_assign_best_guardian_to_child = {
+	if = {
+		limit = {
+			exists = scope:arai_ward
+			any_courtier = {
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { has_trait = incapable }
+				num_of_relation_ward < 2
+				NOT = { this = scope:arai_ward }
+			}
+		}
+		if = {
+			limit = { scope:arai_ward = { has_focus = education_martial } }
+			ordered_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_trait = incapable }
+					num_of_relation_ward < 2
+					NOT = { this = scope:arai_ward }
+				}
+				order_by = martial
+				save_scope_as = arai_matched_guardian
+			}
+		}
+		else_if = {
+			limit = { scope:arai_ward = { has_focus = education_stewardship } }
+			ordered_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_trait = incapable }
+					num_of_relation_ward < 2
+					NOT = { this = scope:arai_ward }
+				}
+				order_by = stewardship
+				save_scope_as = arai_matched_guardian
+			}
+		}
+		else_if = {
+			limit = { scope:arai_ward = { has_focus = education_diplomacy } }
+			ordered_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_trait = incapable }
+					num_of_relation_ward < 2
+					NOT = { this = scope:arai_ward }
+				}
+				order_by = diplomacy
+				save_scope_as = arai_matched_guardian
+			}
+		}
+		else_if = {
+			limit = { scope:arai_ward = { has_focus = education_intrigue } }
+			ordered_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_trait = incapable }
+					num_of_relation_ward < 2
+					NOT = { this = scope:arai_ward }
+				}
+				order_by = intrigue
+				save_scope_as = arai_matched_guardian
+			}
+		}
+		else_if = {
+			limit = { scope:arai_ward = { has_focus = education_learning } }
+			ordered_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_trait = incapable }
+					num_of_relation_ward < 2
+					NOT = { this = scope:arai_ward }
+				}
+				order_by = learning
+				save_scope_as = arai_matched_guardian
+			}
+		}
+		else = {
+			ordered_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_trait = incapable }
+					num_of_relation_ward < 2
+					NOT = { this = scope:arai_ward }
+				}
+				order_by = sum_of_all_skills_value
+				save_scope_as = arai_matched_guardian
+			}
+		}
+
+		if = {
+			limit = { exists = scope:arai_matched_guardian }
+			scope:arai_ward = {
+				set_relation_guardian = scope:arai_matched_guardian
+			}
+		}
+	}
+}

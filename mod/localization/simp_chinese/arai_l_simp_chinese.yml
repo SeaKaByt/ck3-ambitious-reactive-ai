@@ -93,3 +93,11 @@
  game_rule_category_arai:0 "Ambitious & Reactive AI"
  arai_consort_opportunity_reason:0 "入贅實權女領主或高爵位女儲君的難得機遇：$VALUE|=+0$"
  arai_no_benefit_lowborn_reason:0 "外來寒門既無聯姻結盟價值亦不門當戶對：$VALUE|=+0$"
+# v1.4.3 Player QoL: Smart Auto-Assign Court Guardians (繁體中文)
+ rule_arai_auto_guardian_player_rule:0 "ARAI：玩家宮廷自動安排監護人"
+ setting_arai_auto_guardian_player_non_heir:0 "僅非第一繼承人（推薦）"
+ setting_arai_auto_guardian_player_non_heir_desc:0 "每年自動將宮廷中 6–15 歲未有監護人的子女與廷臣孩童，按其教育重心（軍事／管理／外交／陰謀／學習）配對能力最高的可用導師；保留第一繼承人由你親手安排。"
+ setting_arai_auto_guardian_player_all:0 "全部宮廷孩童（含第一繼承人）"
+ setting_arai_auto_guardian_player_all_desc:0 "每年自動為宮廷中所有 6–15 歲未有監護人的孩童（包括第一繼承人）配對對應教育重心最高能力的可用導師。"
+ setting_arai_auto_guardian_player_off:0 "關閉"
+ setting_arai_auto_guardian_player_off_desc:0 "由玩家全手動安排所有監護人。"
