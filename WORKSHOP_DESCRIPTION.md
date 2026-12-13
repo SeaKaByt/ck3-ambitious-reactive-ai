@@ -20,7 +20,8 @@ Vanilla CK3 AI is often too passive: rulers casually give away genius kinsmen in
 [*] [b]Optional Player QoL — Smart Auto-Assign Court Guardians[/b]: Automatically matches unassigned children (age 6–15) in your court with the highest-skill available guardian for their education focus (defaults to [i]Non-Heir Children Only[/i] so you still control your heir; toggleable to All or Off).
 [/list]
 
-[h2]Strongly Recommended Companion Mods[/h2]
+[h2]Strongly Recommended Companion Mods & Collection[/h2]
+[b]One-Click Steam Collection:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142]Strategic & Immersive CK3 (1.21 Florin)[/url]
 [list]
 [*] [b]More Interactive Vassals (MIV)[/b] (Workshop ID: 2712590542) — MIV lets vassals choose to join wars, stay neutral, or switch sides; ARAI makes rulers, allies, dynasties, and unlanded talents think strategically.
 [*] [b]Smart Building Conversion[/b] — Our companion QoL mod that preserves building levels when using CK3's native Replace Building button!
