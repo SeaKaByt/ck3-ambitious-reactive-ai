@@ -1,8 +1,8 @@
-﻿# Ambitious & Reactive AI v1.2.0 - Game Rules
-# Every pillar can be toggled independently at campaign start.
+﻿# Ambitious & Reactive AI v1.4.1 - Game Rules
+# Dedicated 'arai' category tab so all 9 rules are 1 click away in the Game Rules window!
 
 arai_dynastic_ambition_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_dynastic_ambition_normal
 
 	arai_dynastic_ambition_normal = {}
@@ -11,7 +11,7 @@ arai_dynastic_ambition_rule = {
 }
 
 arai_counter_maa_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_counter_maa_on
 
 	arai_counter_maa_on = {}
@@ -19,7 +19,7 @@ arai_counter_maa_rule = {
 }
 
 arai_threat_coalition_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_threat_coalition_on
 
 	arai_threat_coalition_on = {}
@@ -27,7 +27,7 @@ arai_threat_coalition_rule = {
 }
 
 arai_eugenics_education_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_eugenics_education_on
 
 	arai_eugenics_education_on = {}
@@ -35,7 +35,7 @@ arai_eugenics_education_rule = {
 }
 
 arai_opportunism_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_opportunism_on
 
 	arai_opportunism_on = {}
@@ -43,7 +43,7 @@ arai_opportunism_rule = {
 }
 
 arai_ally_realism_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_ally_realism_on
 
 	arai_ally_realism_on = {}
@@ -51,7 +51,7 @@ arai_ally_realism_rule = {
 }
 
 arai_dynasty_survival_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_dynasty_survival_on
 
 	arai_dynasty_survival_on = {}
@@ -59,7 +59,7 @@ arai_dynasty_survival_rule = {
 }
 
 arai_vassal_politics_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_vassal_politics_on
 
 	arai_vassal_politics_on = {}
@@ -67,7 +67,7 @@ arai_vassal_politics_rule = {
 }
 
 arai_unlanded_ambition_rule = {
-	categories = { difficulty ai }
+	categories = { arai }
 	default = arai_unlanded_ambition_on
 
 	arai_unlanded_ambition_on = {}

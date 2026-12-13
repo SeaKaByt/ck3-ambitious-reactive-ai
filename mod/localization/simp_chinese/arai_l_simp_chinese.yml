@@ -90,3 +90,4 @@
 # v1.4.0 Active Anti-Hegemon Coalition (繁體中文)
  arai_coalition_formed_title:0 "反霸權包圍網成形！"
  arai_coalition_formed_desc:0 "忌憚於你日益膨脹的勢力，[arai_coalition_initiator.GetTitledFirstName]與[arai_coalition_partner.GetTitledFirstName]已主動締結防禦同盟以遏制你的擴張。"
+ game_rule_category_arai:0 "Ambitious & Reactive AI"

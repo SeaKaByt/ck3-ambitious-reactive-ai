@@ -90,3 +90,4 @@
 # v1.4.0 Active Anti-Hegemon Coalition
  arai_coalition_formed_title:0 "Anti-Hegemon Coalition Formed!"
  arai_coalition_formed_desc:0 "Alarmed by your growing power, [arai_coalition_initiator.GetTitledFirstName] and [arai_coalition_partner.GetTitledFirstName] have forged a defensive alliance to contain your expansion."
+ game_rule_category_arai:0 "Ambitious & Reactive AI"

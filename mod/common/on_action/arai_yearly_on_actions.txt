@@ -155,7 +155,7 @@ arai_on_yearly_ai_pulse = {
 				}
 				OR = {
 					faith = { religion_tag = christianity_religion }
-					faith = { has_doctrine = tenet_monasticism }
+					faith = { religion_tag = buddhism_religion }
 				}
 				any_child = {
 					count >= 3
@@ -295,6 +295,21 @@ arai_on_yearly_ai_pulse = {
 					max_military_strength >= {
 						value = root.max_military_strength
 						multiply = 1.8
+					}
+					# 5x Fear Threshold (Mongol-scale terror): terrified/content tiny realms won't dare defy a 5x monster unless brave/ambitious/stubborn/zealous!
+					OR = {
+						max_military_strength < {
+							value = root.max_military_strength
+							multiply = 5.0
+						}
+						root = {
+							OR = {
+								has_trait = brave
+								has_trait = ambitious
+								has_trait = stubborn
+								has_trait = zealous
+							}
+						}
 					}
 				}
 			}
