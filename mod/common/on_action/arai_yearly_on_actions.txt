@@ -403,5 +403,37 @@ arai_on_yearly_ai_pulse = {
 				}
 			}
 		}
+
+		#####################################
+		# 7. HIGH-VALUE HOMELAND DEFENSE RESOLVE (v1.6.0)
+		# Rulers defending realms with prized mines, luxury trade goods, or wealthy hubs fight with heightened resolve.
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_high_value_targets_on
+				is_at_war = yes
+				any_character_war = { primary_defender = root }
+				OR = {
+					any_sub_realm_county = { development_level >= 25 }
+					any_sub_realm_county = {
+						any_county_province = { has_special_building = yes }
+					}
+					any_sub_realm_county = {
+						OR = {
+							has_potential_for_trade_good = trade_good_type:trade_good_gold
+							has_potential_for_trade_good = trade_good_type:trade_good_silver
+							has_potential_for_trade_good = trade_good_type:trade_good_gems
+							has_potential_for_trade_good = trade_good_type:trade_good_silk
+							has_potential_for_trade_good = trade_good_type:trade_good_spices
+							has_potential_for_trade_good = trade_good_type:trade_good_jade
+						}
+					}
+				}
+			}
+			add_character_modifier = {
+				modifier = arai_defending_crown_jewel
+				days = 365
+			}
+		}
 	}
 }

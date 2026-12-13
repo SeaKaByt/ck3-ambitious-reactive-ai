@@ -475,6 +475,49 @@ marriage_ai_accept_succession_modifier = {
 	}
 
 	#####################################
+	# ARAI v1.6: PROTECTING HIGH-VALUE HOMELAND & TRADE RESOURCES
+	# Rulers holding prized mines, luxury trade goods, or wealthy centers actively seek defensive alliances!
+	#####################################
+	modifier = {
+		has_game_rule = arai_high_value_targets_on
+		scope:recipient = {
+			is_ai = yes
+			is_independent_ruler = yes
+			any_ally = { count < 2 }
+			OR = {
+				any_sub_realm_county = { development_level >= 25 }
+				any_sub_realm_county = {
+					any_county_province = { has_special_building = yes }
+				}
+				any_sub_realm_county = {
+					OR = {
+						has_potential_for_trade_good = trade_good_type:trade_good_gold
+						has_potential_for_trade_good = trade_good_type:trade_good_silver
+						has_potential_for_trade_good = trade_good_type:trade_good_gems
+						has_potential_for_trade_good = trade_good_type:trade_good_silk
+						has_potential_for_trade_good = trade_good_type:trade_good_spices
+						has_potential_for_trade_good = trade_good_type:trade_good_jade
+					}
+				}
+			}
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				NOT = { this = scope:puppet_or_actor }
+				NOT = { is_allied_to = scope:recipient }
+				max_military_strength >= {
+					value = scope:recipient.max_military_strength
+					multiply = 1.2
+				}
+			}
+		}
+		scope:puppet_or_actor = {
+			is_ruler = yes
+			NOT = { has_relation_rival = scope:recipient }
+		}
+		add = 25
+		desc = arai_protect_rich_homeland_reason
+	}
+
+	#####################################
 	# ARAI PHASE 2: AI EUGENICS & CONGENITAL TRAIT VALUATION
 	# Ambitious & prestigious AI rulers actively seek good congenital traits and avoid bad ones!
 	#####################################

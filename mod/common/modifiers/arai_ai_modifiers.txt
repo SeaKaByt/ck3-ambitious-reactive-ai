@@ -31,3 +31,9 @@ arai_rising_meritocrat = {
 	general_opinion = 5
 	liege_opinion = 10
 }
+
+arai_defending_crown_jewel = {
+	icon = martial_positive
+	ai_boldness = 20
+	ai_rationality = 25
+}

@@ -107,3 +107,7 @@
  setting_arai_high_value_targets_on_desc:0 "AI rulers strongly prioritize declaring war on high-value realms holding special buildings/mines, high development (25+/40+), fertile farmlands/floodplains, or rich monthly income, or prized Trade Goods (Gold, Silver, Gems, Silk, Spices, Iron, Horses) — turning wealthy centers into true contested prizes."
  setting_arai_high_value_targets_off:0 "Disabled"
  setting_arai_high_value_targets_off_desc:0 "Use vanilla war-target valuation."
+# v1.6.0 High-Value Homeland Protection
+ arai_protect_rich_homeland_reason:0 "Seeking allies to safeguard prized lands and resources: $VALUE|=+0$"
+ arai_defending_crown_jewel:0 "Defending the Crown Jewels"
+ arai_defending_crown_jewel_desc:0 "Determined to protect prized mines, trade hubs, and wealthy homelands from foreign conquest."
