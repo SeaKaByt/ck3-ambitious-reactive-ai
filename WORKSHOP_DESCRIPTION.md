@@ -1,0 +1,41 @@
+[h1]Ambitious & Reactive AI (v1.4.0)[/h1]
+[b]Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — with ZERO cheats, ZERO .gui overwrites, and 9 independent Game Rules.[/b]
+
+Vanilla CK3 AI is often too passive: rulers casually give away genius kinsmen in matrilineal marriages, never recruit counter-units against your Men-at-Arms spam, sit around waiting to be conquered one by one, and let capable unlanded courtiers rot as disposable tools.
+
+[b]Ambitious & Reactive AI (ARAI)[/b] upgrades AI behavior purely through native CK3 scripts — no free gold, no free troops, no artificial stat buffs.
+
+[h2]Core Features (All Toggleable via Game Rules)[/h2]
+[list]
+[*] [b]Dynastic Ambition & Bloodline Guarding[/b]: AI protects male dynasty members (not just 1st–3rd heirs), congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching. Prestigious/ambitious houses resist marrying daughters patrilineally to lesser realms. Rival Great Houses and wronged dynasties remember grudges.
+[*] [b]Reactive Counter-Recruiting Men-at-Arms AI[/b]: AI scans war enemies, rivals, and threatening neighbors and dynamically recruits counter-regiments (e.g., Heavy Cavalry spam → Pikemen & Crossbowmen; Heavy Infantry → Crossbowmen & Archers; Archers → Light Cavalry). Works automatically with third-party unit packs!
+[*] [b]Active Anti-Hegemon Coalitions (Encirclement / 包圍網)[/b]: When any Kingdom+/25+ realm-size power (Player OR AI!) towers over its neighbors (1.8x+ military strength), threatened independent neighbors proactively forge defensive alliances to contain expansion.
+[*] [b]AI Eugenics & Smart Heir Education[/b]: AI actively values Genius/Herculean/Beautiful traits in marriage, avoids negative genetic traits, and assigns high-skill guardians to unassigned primary heirs.
+[*] [b]Realistic Ally Self-Preservation[/b]: Allies pulled into secondary offensive wars will withdraw to defend themselves if their own homeland is attacked or they fall into severe bankruptcy (unless bound by strong honor traits).
+[*] [b]Dynasty Survival (Anti-Partition)[/b]: Smart/ambitious monastic-faith AI rulers with 3+ adult sons encourage compliant spare sons to take vows so great dynasties endure across generations.
+[*] [b]Post-Battle Vassal Politics & Opportunism[/b]: Major defeats or army wipes shake vassal loyalty (-15 vassal opinion, +25% short reign penalty), while decisive victories reinforce authority. Healthy AI pounces on weakened neighbors and recruits elite wandering commanders (paying real gold).
+[*] [b]Unlanded Ambition & Meritocracy[/b]: Capable unlanded councillors and knights steadily gain prestige and reputation; elite unappreciated talents left idle will leave for wealthier patrons (applies to both player and AI courts!); restless claimants flee to rival courts; strong landless adventurers push to conquer land.
+[*] [b]Smarter Economy, Stationing & Intrigue[/b]: AI focuses on top-scoring buildings, stations MaA in highest Damage/Toughness provinces, maintains healthier war chests, and plots more actively.
+[/list]
+
+[h2]Strongly Recommended Companion Mod[/h2]
+We highly recommend pairing this mod with [b]More Interactive Vassals (MIV)[/b] (Workshop ID: 2712590542)!
+MIV lets vassals choose to join wars, stay neutral, or switch sides; ARAI makes rulers, allies, dynasties, and unlanded talents think strategically. Together, every major war becomes a real medieval political drama.
+
+[b]Load Order with More Interactive Vassals:[/b]
+[olist]
+[*] More Interactive Vassals
+[*] [b]Ambitious & Reactive AI[/b] [i](place BELOW MIV so ARAI's reactive counter-recruiting weights take priority cleanly)[/i]
+[/olist]
+
+[h2]Compatibility & Languages[/h2]
+[list]
+[*] [b]CK3 Version[/b]: 1.21.* (Florin)
+[*] [b]Zero .gui overwrites[/b]: 100% compatible with UI mods.
+[*] [b]Zero 00_maa_types.txt overwrites[/b]: Compatible with unit packs.
+[*] [b]Languages[/b]: English & Traditional Chinese (繁體中文).
+[/list]
+
+[h2]Open Source & Feedback[/h2]
+GitHub Repository: https://github.com/SeaKaByt/ck3-ambitious-reactive-ai
+This is a community-driven project — please share your balance feedback, compatibility reports, and strategic AI ideas in the comments or on GitHub!

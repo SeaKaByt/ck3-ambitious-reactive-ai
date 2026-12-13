@@ -1,0 +1,61 @@
+﻿# Ambitious & Reactive AI v1.2.0 - Opportunistic Vassals & Post-Battle Political Consequences
+# Additive hooks on on_combat_end_loser / on_combat_end_winner (ZERO vanilla overwrite).
+
+on_combat_end_loser = {
+	on_actions = {
+		arai_on_major_defeat_politics
+	}
+}
+
+on_combat_end_winner = {
+	on_actions = {
+		arai_on_major_victory_politics
+	}
+}
+
+# Root = Losing combat side
+arai_on_major_defeat_politics = {
+	trigger = {
+		has_game_rule = arai_vassal_politics_on
+		exists = side_primary_participant
+		side_primary_participant = {
+			is_landed = yes
+			primary_title.tier >= tier_duchy
+		}
+		OR = {
+			exists = scope:wipe
+			enemy_side.side_army_size >= 1500
+		}
+	}
+	effect = {
+		side_primary_participant = {
+			remove_character_modifier = arai_victorious_momentum
+			add_character_modifier = {
+				modifier = arai_humiliating_defeat
+				years = 2
+			}
+		}
+	}
+}
+
+# Root = Winning combat side
+arai_on_major_victory_politics = {
+	trigger = {
+		has_game_rule = arai_vassal_politics_on
+		exists = side_primary_participant
+		side_primary_participant = {
+			is_landed = yes
+			primary_title.tier >= tier_duchy
+		}
+		side_army_size >= 1500
+	}
+	effect = {
+		side_primary_participant = {
+			remove_character_modifier = arai_humiliating_defeat
+			add_character_modifier = {
+				modifier = arai_victorious_momentum
+				years = 1
+			}
+		}
+	}
+}

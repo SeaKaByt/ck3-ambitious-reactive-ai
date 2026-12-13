@@ -1,0 +1,33 @@
+﻿# Ambitious & Reactive AI v1.2.0 - Behavioral & Political Modifiers
+# Zero free gold, zero free troops, zero stat cheats.
+
+arai_opportunistic_ambition = {
+	icon = martial_positive
+	ai_boldness = 30
+	ai_war_chance = 0.35
+}
+
+arai_war_exhaustion_caution = {
+	icon = stewardship_negative
+	ai_boldness = -35
+	ai_rationality = 40
+	ai_war_chance = -0.60
+}
+
+arai_humiliating_defeat = {
+	icon = martial_negative
+	direct_vassal_opinion = -15
+	short_reign_duration_mult = 0.25
+}
+
+arai_victorious_momentum = {
+	icon = martial_positive
+	direct_vassal_opinion = 8
+}
+
+arai_rising_meritocrat = {
+	icon = diplomacy_positive
+	monthly_prestige = 0.6
+	general_opinion = 5
+	liege_opinion = 10
+}

@@ -1,0 +1,92 @@
+﻿l_english:
+ # Game Rules
+ rule_arai_dynastic_ambition_rule:0 "ARAI: Dynastic Ambition & Bloodline Guarding"
+ setting_arai_dynastic_ambition_normal:0 "Normal (Recommended)"
+ setting_arai_dynastic_ambition_normal_desc:0 "AI rulers actively protect dynasty kinsmen, congenital traits, and talented members from casual matrilineal marriages; rival great houses and wronged dynasties resist easy marriages."
+ setting_arai_dynastic_ambition_strict:0 "Strict"
+ setting_arai_dynastic_ambition_strict_desc:0 "AI rulers guard their bloodline almost as fiercely as human players — matrilineal poaching requires major rank advantage or a Strong Hook."
+ setting_arai_dynastic_ambition_off:0 "Disabled"
+ setting_arai_dynastic_ambition_off_desc:0 "Use vanilla marriage lineality behavior."
+
+ rule_arai_counter_maa_rule:0 "ARAI: Reactive Counter-Recruiting AI"
+ setting_arai_counter_maa_on:0 "Enabled"
+ setting_arai_counter_maa_on_desc:0 "AI rulers scan war enemies, rivals, and threatening neighbors and dynamically recruit Men-at-Arms that counter their opponents' dominant regiments."
+ setting_arai_counter_maa_off:0 "Disabled"
+ setting_arai_counter_maa_off_desc:0 "Use vanilla Men-at-Arms recruitment weights."
+
+ rule_arai_threat_coalition_rule:0 "ARAI: Anti-Snowball Threat Coalitions"
+ setting_arai_threat_coalition_on:0 "Enabled"
+ setting_arai_threat_coalition_on_desc:0 "Independent AI rulers facing a much stronger common neighbor gain a strong bonus to forming defensive marriage alliances."
+ setting_arai_threat_coalition_off:0 "Disabled"
+ setting_arai_threat_coalition_off_desc:0 "Disable common-threat alliance bonuses."
+
+ rule_arai_eugenics_education_rule:0 "ARAI: AI Eugenics & Smart Heir Education"
+ setting_arai_eugenics_education_on:0 "Enabled"
+ setting_arai_eugenics_education_on_desc:0 "AI rulers value good congenital traits in marriage, avoid negative genetic traits, and assign high-skill guardians to their unassigned primary heirs."
+ setting_arai_eugenics_education_off:0 "Disabled"
+ setting_arai_eugenics_education_off_desc:0 "Disable AI congenital trait marriage weighting and automatic heir guardian assignment."
+
+ rule_arai_opportunism_rule:0 "ARAI: Opportunism, Talent Poaching & War Economy"
+ setting_arai_opportunism_on:0 "Enabled"
+ setting_arai_opportunism_on_desc:0 "Financially healthy AI rulers pounce on weakened neighbors and recruit elite wandering commanders, while indebted or multi-front AI rulers avoid suicidal wars."
+ setting_arai_opportunism_off:0 "Disabled"
+ setting_arai_opportunism_off_desc:0 "Disable opportunistic boldness, talent poaching, and war-exhaustion caution."
+
+ rule_arai_ally_realism_rule:0 "ARAI: Realistic Ally Self-Preservation"
+ setting_arai_ally_realism_on:0 "Enabled"
+ setting_arai_ally_realism_on_desc:0 "AI allies pulled into secondary offensive wars will withdraw to defend themselves if their own homeland is attacked or they fall into severe bankruptcy (unless bound by strong honor traits)."
+ setting_arai_ally_realism_off:0 "Disabled"
+ setting_arai_ally_realism_off_desc:0 "Allies remain in secondary wars unconditionally."
+
+ rule_arai_dynasty_survival_rule:0 "ARAI: Dynasty Survival (Anti-Partition)"
+ setting_arai_dynasty_survival_on:0 "Enabled"
+ setting_arai_dynasty_survival_on_desc:0 "Ambitious or scholarly AI rulers of monastic faiths with 3+ adult sons encourage compliant spare sons to take vows, helping great dynasties endure across generations."
+ setting_arai_dynasty_survival_off:0 "Disabled"
+ setting_arai_dynasty_survival_off_desc:0 "Disable AI anti-partition vow encouragement."
+
+ rule_arai_vassal_politics_rule:0 "ARAI: Post-Battle Vassal Politics"
+ setting_arai_vassal_politics_on:0 "Enabled"
+ setting_arai_vassal_politics_on_desc:0 "Suffering a major defeat or army wipe shakes vassal loyalty and fuels factions, while decisive victories reinforce a ruler's authority."
+ setting_arai_vassal_politics_off:0 "Disabled"
+ setting_arai_vassal_politics_off_desc:0 "Disable post-battle vassal opinion momentum."
+
+ # Marriage Acceptance Tooltip Reasons
+ arai_dynasty_bloodline_reason:0 "Protecting [recipient.GetDynasty.GetName] bloodline & talent: $VALUE|=+0$"
+ arai_dynasty_expansion_reason:0 "[recipient.GetShortUINameNoTooltip] prefers to expand [recipient.GetDynasty.GetName]: $VALUE|=+0$"
+ arai_common_threat_coalition_reason:0 "United against a powerful common neighbor: $VALUE|=+0$"
+ arai_eugenics_bonus_reason:0 "Desirable congenital traits: $VALUE|=+0$"
+ arai_negative_genetics_reason:0 "Undesirable congenital traits: $VALUE|=+0$"
+ arai_rival_great_houses_reason:0 "Rival Great Houses competing for supremacy: $VALUE|=+0$"
+ arai_ancestral_grudge_reason:0 "Bitter rivalry or disputed ancestral claims: $VALUE|=+0$"
+
+ # Modifiers
+ arai_opportunistic_ambition:0 "Seizing the Moment"
+ arai_opportunistic_ambition_desc:0 "This ruler senses weakness among neighboring realms and is eager to strike."
+ arai_war_exhaustion_caution:0 "Overextended War Effort"
+ arai_war_exhaustion_caution_desc:0 "Strained finances or multi-front wars make this ruler reluctant to open new fronts."
+ arai_humiliating_defeat:0 "Humiliating Battlefield Defeat"
+ arai_humiliating_defeat_desc:0 "A crushing military setback has emboldened ambitious vassals and shaken faith in this ruler's strength."
+ arai_victorious_momentum:0 "Victorious Momentum"
+ arai_victorious_momentum_desc:0 "A decisive victory in the field keeps vassals respectful and in line."
+
+ # Notifications
+ arai_ally_withdrew_title:0 "Ally Withdrew From Our War"
+ arai_ally_withdrew_desc:0 "[arai_withdrawing_ally.GetTitledFirstName] has pulled out of our offensive war to protect [arai_withdrawing_ally.GetHerHis] own realm and finances."
+# v1.3.0 Unlanded Ambition & Meritocracy
+ rule_arai_unlanded_ambition_rule:0 "ARAI: Unlanded Ambition & Meritocracy"
+ setting_arai_unlanded_ambition_on:0 "Enabled"
+ setting_arai_unlanded_ambition_on_desc:0 "Capable unlanded courtiers strive upward: valued councillors and knights gain prestige and reputation, unappreciated talents leave for better patrons, restless claimants flee to rival courts, and strong landless adventurers push to conquer land."
+ setting_arai_unlanded_ambition_off:0 "Disabled"
+ setting_arai_unlanded_ambition_off_desc:0 "Disable unlanded talent migration, meritocracy rewards, and claimant exile."
+
+ arai_rising_meritocrat:0 "Rising Pillar of the Realm"
+ arai_rising_meritocrat_desc:0 "Recognized and trusted for exceptional talent, this unlanded servant is steadily climbing the social ladder."
+
+ arai_talent_left_title:0 "Unappreciated Talent Left Court"
+ arai_talent_left_desc:0 "[arai_migrant.GetTitledFirstName] felt wasted without a council seat or knighthood and departed to seek a patron who values [arai_migrant.GetHerHis] abilities."
+
+ arai_claimant_fled_title:0 "Disgruntled Claimant Fled Abroad!"
+ arai_claimant_fled_desc:0 "[arai_claimant.GetTitledFirstName], nursing a claim on our realm, has fled to the court of [arai_hostile_patron.GetTitledFirstName] to seek backing."
+# v1.4.0 Active Anti-Hegemon Coalition
+ arai_coalition_formed_title:0 "Anti-Hegemon Coalition Formed!"
+ arai_coalition_formed_desc:0 "Alarmed by your growing power, [arai_coalition_initiator.GetTitledFirstName] and [arai_coalition_partner.GetTitledFirstName] have forged a defensive alliance to contain your expansion."

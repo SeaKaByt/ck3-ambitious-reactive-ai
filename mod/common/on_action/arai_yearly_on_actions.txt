@@ -1,0 +1,392 @@
+﻿# Ambitious & Reactive AI v1.2.0 - Additive Yearly AI Pulse
+# Uses on_actions = { ... } append pattern (ZERO overwrite of yearly_on_actions.txt).
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_ai_pulse
+	}
+}
+
+# Root = playable ruler
+arai_on_yearly_ai_pulse = {
+	trigger = {
+		is_ai = yes
+		is_landed = yes
+		is_adult = yes
+		primary_title.tier >= tier_county
+	}
+
+	effect = {
+		#####################################
+		# 1. SMART HEIR EDUCATION
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_eugenics_education_on
+				exists = primary_heir
+				primary_heir = {
+					age >= 6
+					age <= 14
+					is_alive = yes
+					is_imprisoned = no
+					num_of_relation_guardian = 0
+					OR = {
+						is_courtier_of = root
+						host = root
+					}
+				}
+			}
+			primary_heir = { save_scope_as = arai_heir }
+
+			if = {
+				limit = {
+					any_courtier = {
+						is_adult = yes
+						is_imprisoned = no
+						num_of_relation_ward < 2
+						OR = {
+							martial >= 16
+							stewardship >= 16
+							diplomacy >= 16
+							learning >= 16
+							intrigue >= 16
+						}
+					}
+				}
+				ordered_courtier = {
+					limit = {
+						is_adult = yes
+						is_imprisoned = no
+						num_of_relation_ward < 2
+						OR = {
+							martial >= 16
+							stewardship >= 16
+							diplomacy >= 16
+							learning >= 16
+							intrigue >= 16
+						}
+					}
+					order_by = sum_of_all_skills_value
+					save_scope_as = arai_best_guardian
+				}
+				scope:arai_heir = {
+					set_relation_guardian = scope:arai_best_guardian
+				}
+			}
+			else_if = {
+				limit = {
+					num_of_relation_ward < 2
+					OR = {
+						martial >= 14
+						stewardship >= 14
+						diplomacy >= 14
+						learning >= 14
+						intrigue >= 14
+					}
+				}
+				scope:arai_heir = {
+					set_relation_guardian = root
+				}
+			}
+		}
+
+		#####################################
+		# 2. REALISTIC ALLY SELF-PRESERVATION (MID-WAR WITHDRAWAL)
+		# If an AI ally is dragged into a secondary war while their own homeland is under attack
+		# OR they are deeply bankrupt (and not honorable/brave), they withdraw to save themselves!
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_ally_realism_on
+				is_at_war = yes
+				OR = {
+					# Homeland under defensive attack while fighting >= 2 wars
+					AND = {
+						any_character_war = { count >= 2 }
+						any_character_war = {
+							primary_defender = root
+						}
+					}
+					# Deeply bankrupt secondary ally without strong honor traits
+					AND = {
+						gold < -200
+						NOT = { has_trait = brave }
+						NOT = { has_trait = just }
+						NOT = { has_trait = honest }
+					}
+				}
+			}
+			every_character_war = {
+				limit = {
+					NOT = { primary_attacker = root }
+					NOT = { primary_defender = root }
+					is_attacker = root
+				}
+				primary_attacker = { save_scope_as = arai_war_leader }
+				root = { save_scope_as = arai_withdrawing_ally }
+				remove_participant = root
+				if = {
+					limit = { scope:arai_war_leader = { is_ai = no } }
+					scope:arai_war_leader = {
+						send_interface_message = {
+							type = event_generic_bad_text
+							title = arai_ally_withdrew_title
+							desc = arai_ally_withdrew_desc
+							left_icon = scope:arai_withdrawing_ally
+						}
+					}
+				}
+			}
+		}
+
+		#####################################
+		# 3. DYNASTY SURVIVAL (ANTI-PARTITION FOR MONASTIC FAITHS)
+		# Smart/ambitious AI with 3+ healthy adult sons encourages a compliant spare son to take vows.
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_dynasty_survival_on
+				is_at_war = no
+				primary_title.tier >= tier_duchy
+				OR = {
+					has_trait = ambitious
+					learning >= 12
+					stewardship >= 14
+				}
+				OR = {
+					faith = { religion_tag = christianity_religion }
+					faith = { has_doctrine = tenet_monasticism }
+				}
+				any_child = {
+					count >= 3
+					is_male = yes
+					is_alive = yes
+					is_adult = yes
+					NOT = { has_trait = devoted }
+				}
+			}
+			random_child = {
+				limit = {
+					is_male = yes
+					is_alive = yes
+					is_adult = yes
+					is_landed = no
+					is_married = no
+					is_imprisoned = no
+					NOT = { this = root.primary_heir }
+					NOT = { has_trait = devoted }
+					NOT = { has_trait = ambitious }
+					OR = {
+						has_trait = content
+						has_trait = humble
+						has_trait = zealous
+						has_trait = shy
+						learning >= 12
+					}
+				}
+				add_trait = devoted
+			}
+		}
+
+		#####################################
+		# 4. TALENT POACHING (RECRUIT HIGH-MARTIAL WANDERING GUESTS)
+		# Wealthy ambitious AI pays real gold (50g) to recruit elite guests instead of letting them leave.
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_opportunism_on
+				gold >= 300
+				primary_title.tier >= tier_duchy
+				any_pool_guest = {
+					is_adult = yes
+					is_imprisoned = no
+					OR = {
+						martial >= 18
+						prowess >= 20
+					}
+				}
+			}
+			random_pool_guest = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					OR = {
+						martial >= 18
+						prowess >= 20
+					}
+				}
+				save_scope_as = arai_talent
+			}
+			remove_short_term_gold = 50
+			add_courtier = scope:arai_talent
+		}
+
+		#####################################
+		# 5. OPPORTUNISTIC WARFARE & WAR ECONOMY DISCIPLINE
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_opportunism_on
+				is_independent_ruler = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						gold < -150
+						any_character_war = { count >= 2 }
+					}
+				}
+				remove_character_modifier = arai_opportunistic_ambition
+				add_character_modifier = {
+					modifier = arai_war_exhaustion_caution
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					is_at_war = no
+					gold >= 100
+					NOT = { has_trait = content }
+					NOT = { has_trait = craven }
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { is_allied_to = root }
+						NOT = { has_truce = root }
+						OR = {
+							is_at_war = yes
+							is_adult = no
+							gold < -100
+						}
+						max_military_strength <= {
+							value = root.max_military_strength
+							multiply = 1.15
+						}
+					}
+				}
+				remove_character_modifier = arai_war_exhaustion_caution
+				add_character_modifier = {
+					modifier = arai_opportunistic_ambition
+					days = 365
+				}
+			}
+		}
+
+		#####################################
+		# 6. ACTIVE ANTI-HEGEMON COALITION (STRATEGIC ENCIRCLEMENT)
+		# Applies equally to AI AND player hegemons!
+		# When an independent AI borders a much stronger non-allied hegemon (>= 1.8x strength, Kingdom+ or 25+ realm size)
+		# and lacks enough allies (< 2), it proactively forges a defensive alliance with another threatened neighbor!
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_threat_coalition_on
+				is_independent_ruler = yes
+				is_at_war = no
+				NOT = { has_variable = arai_coalition_cooldown }
+				any_ally = { count < 2 }
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					NOT = { this = root }
+					NOT = { is_allied_to = root }
+					NOT = { has_relation_friend = root }
+					NOT = { has_relation_lover = root }
+					OR = {
+						primary_title.tier >= tier_kingdom
+						realm_size >= 25
+					}
+					max_military_strength >= {
+						value = root.max_military_strength
+						multiply = 1.8
+					}
+				}
+			}
+			random_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					NOT = { this = root }
+					NOT = { is_allied_to = root }
+					NOT = { has_relation_friend = root }
+					NOT = { has_relation_lover = root }
+					OR = {
+						primary_title.tier >= tier_kingdom
+						realm_size >= 25
+					}
+					max_military_strength >= {
+						value = root.max_military_strength
+						multiply = 1.8
+					}
+				}
+				save_scope_as = arai_hegemon
+			}
+
+			if = {
+				limit = {
+					scope:arai_hegemon = {
+						any_neighboring_and_across_water_top_liege_realm_owner = {
+							is_ai = yes
+							is_independent_ruler = yes
+							is_adult = yes
+							NOT = { this = root }
+							NOT = { this = scope:arai_hegemon }
+							NOT = { is_allied_to = root }
+							NOT = { is_allied_to = scope:arai_hegemon }
+							NOT = { has_relation_rival = root }
+							NOT = { has_variable = arai_coalition_cooldown }
+							any_ally = { count < 2 }
+							opinion = { target = root value >= -15 }
+							max_military_strength < {
+								value = scope:arai_hegemon.max_military_strength
+								multiply = 0.75
+							}
+						}
+					}
+				}
+				scope:arai_hegemon = {
+					random_neighboring_and_across_water_top_liege_realm_owner = {
+						limit = {
+							is_ai = yes
+							is_independent_ruler = yes
+							is_adult = yes
+							NOT = { this = root }
+							NOT = { this = scope:arai_hegemon }
+							NOT = { is_allied_to = root }
+							NOT = { is_allied_to = scope:arai_hegemon }
+							NOT = { has_relation_rival = root }
+							NOT = { has_variable = arai_coalition_cooldown }
+							any_ally = { count < 2 }
+							opinion = { target = root value >= -15 }
+							max_military_strength < {
+								value = scope:arai_hegemon.max_military_strength
+								multiply = 0.75
+							}
+						}
+						save_scope_as = arai_coalition_partner
+					}
+				}
+
+				random = {
+					chance = 50
+					create_alliance = {
+						target = scope:arai_coalition_partner
+						allied_through_owner = root
+						allied_through_target = scope:arai_coalition_partner
+					}
+					set_variable = { name = arai_coalition_cooldown value = yes years = 10 }
+					scope:arai_coalition_partner = {
+						set_variable = { name = arai_coalition_cooldown value = yes years = 10 }
+					}
+					root = { save_scope_as = arai_coalition_initiator }
+					if = {
+						limit = { scope:arai_hegemon = { is_ai = no } }
+						scope:arai_hegemon = {
+							send_interface_message = {
+								type = event_generic_bad_text
+								title = arai_coalition_formed_title
+								desc = arai_coalition_formed_desc
+								left_icon = scope:arai_coalition_initiator
+								right_icon = scope:arai_coalition_partner
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

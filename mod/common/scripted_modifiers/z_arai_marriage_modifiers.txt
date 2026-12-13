@@ -1,0 +1,485 @@
+﻿# Ambitious & Reactive AI v0.1.0 - Dynastic Ambition & Anti-Snowball Coalitions
+# Overrides ONLY the modular marriage_ai_accept_succession_modifier sub-block.
+# Preserves 100% of vanilla succession logic + adds ARAI dynastic protection, expansion & threat alliances.
+
+marriage_ai_accept_succession_modifier = {
+	##########################
+	# VANILLA: WHO IS GETTING MARRIED
+	##########################
+	modifier = {
+		add = -15
+		scope:recipient = scope:secondary_recipient
+		desc = MY_OWN_MARRIAGE_REASON
+	}
+	modifier = {
+		add = {
+			value = 10
+			if = {
+				limit = {
+					scope:puppet_or_actor = {
+						player_heir_position = {
+							value = 0
+							target = scope:secondary_actor
+						}
+					}
+				}
+				add = 10
+			}
+		}
+		scope:puppet_or_actor = {
+			tier_difference = {
+				target = scope:recipient
+				value > 0
+			}
+			player_heir_position = {
+				value >= 0
+				target = scope:secondary_actor
+			}
+			player_heir_position = {
+				value <= 4
+				target = scope:secondary_actor
+			}
+		}
+		desc = MARRYING_HEIR_REASON
+	}
+
+	#####################################
+	# VANILLA: PENALTIES FOR INCORRECT LINEALITY
+	#####################################
+	modifier = {
+		scope:secondary_recipient = {
+			exists = dynasty
+			exists = scope:recipient.dynasty
+			dynasty = scope:recipient.dynasty
+			NAND = {
+				dynasty = scope:puppet_or_actor.dynasty
+				dynasty = scope:secondary_actor.dynasty
+				scope:secondary_actor = { NOT = { has_trait = bastard } }
+			}
+
+			scope:recipient = { is_ruler = yes }
+			scope:secondary_actor = { sex_opposite_of = scope:secondary_recipient }
+			OR = {
+				AND = {
+					NOT = { always = scope:matrilineal }
+					is_female = yes
+				}
+				AND = {
+					always = scope:matrilineal
+					is_male = yes
+				}
+			}
+		}
+		scope:recipient = {
+			OR = {
+				this = scope:secondary_recipient
+				has_realm_law = equal_law
+				AND = {
+					scope:secondary_recipient = { is_female = yes }
+					OR = {
+						has_realm_law = female_only_law
+						has_realm_law = female_preference_law
+					}
+				}
+				AND = {
+					scope:secondary_recipient = { is_male = yes }
+					OR = {
+						has_realm_law = male_only_law
+						has_realm_law = male_preference_law
+					}
+				}
+				AND = {
+					exists = player_heir
+					player_heir_position = {
+						value <= 2
+						target = scope:secondary_recipient
+					}
+				}
+			}
+		}
+
+		add = {
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							this = scope:secondary_recipient
+							AND = {
+								exists = player_heir
+								player_heir_position = {
+									value = 0
+									target = scope:secondary_recipient
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								scope:recipient.rite = { rite_has_doctrine = doctrine_gender_male_dominated }
+								scope:secondary_recipient = { is_male = yes }
+							}
+							AND = {
+								scope:recipient.rite = { rite_has_doctrine = doctrine_gender_female_dominated }
+								scope:secondary_recipient = { is_female = yes }
+							}
+						}
+					}
+					subtract = 1000
+				}
+				else = {
+					subtract = 100
+				}
+			}
+			else_if = {
+				limit = {
+					scope:recipient = {
+						exists = player_heir
+						player_heir_position = {
+							value = 1
+							target = scope:secondary_recipient
+						}
+					}
+				}
+				subtract = 60
+			}
+			else_if = {
+				limit = {
+					scope:recipient = {
+						exists = player_heir
+						player_heir_position = {
+							value = 2
+							target = scope:secondary_recipient
+						}
+					}
+				}
+				subtract = 30
+			}
+			else_if = {
+				limit = { scope:recipient = { has_realm_law = equal_law } }
+				subtract = 10
+			}
+			else = {
+				subtract = 20
+			}
+		}
+		desc = MATRILINEAL_PATRILINEAL_REASON
+	}
+
+	#####################################
+	# ARAI PILLAR 1A: DYNASTIC BLOODLINE GUARDING
+	# AI rulers refuse to casually give away dynasty sons/kinsmen/talents into wrong-lineality marriages!
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+			exists = dynasty
+		}
+		scope:secondary_recipient = {
+			exists = dynasty
+			dynasty = scope:recipient.dynasty
+			scope:secondary_actor = {
+				sex_opposite_of = scope:secondary_recipient
+				NOT = { dynasty ?= scope:recipient.dynasty }
+			}
+			OR = {
+				AND = {
+					always = scope:matrilineal
+					is_male = yes
+					scope:recipient = {
+						NOT = { has_realm_law = female_only_law }
+						NOT = { has_realm_law = female_preference_law }
+					}
+				}
+				AND = {
+					NOT = { always = scope:matrilineal }
+					is_female = yes
+					scope:recipient = {
+						OR = {
+							has_realm_law = female_only_law
+							has_realm_law = female_preference_law
+						}
+					}
+				}
+			}
+		}
+		add = {
+			value = -35
+			if = {
+				limit = { has_game_rule = arai_dynastic_ambition_strict }
+				subtract = 25
+			}
+			# Ambitious, Arrogant, Stubborn, or Dynasty Head fiercely guards bloodline
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = ambitious
+							has_trait = arrogant
+							has_trait = stubborn
+							is_dynast = yes
+						}
+					}
+				}
+				subtract = 25
+			}
+			# High Dynasty Splendor
+			if = {
+				limit = {
+					scope:recipient.dynasty = { dynasty_prestige_level >= 3 }
+				}
+				subtract = 20
+			}
+			# Stop effortless congenital/eugenics & talent farming
+			if = {
+				limit = {
+					scope:secondary_recipient = {
+						OR = {
+							has_trait = intellect_good_1
+							has_trait = intellect_good_2
+							has_trait = intellect_good_3
+							has_trait = physique_good_1
+							has_trait = physique_good_2
+							has_trait = physique_good_3
+							has_trait = beauty_good_1
+							has_trait = beauty_good_2
+							has_trait = beauty_good_3
+							martial >= 15
+							prowess >= 15
+							stewardship >= 15
+						}
+					}
+				}
+				subtract = 25
+			}
+		}
+		desc = arai_dynasty_bloodline_reason
+	}
+
+	#####################################
+	# ARAI PILLAR 1B: DYNASTIC EXPANSION (AI WANTS MATRILINEAL FOR OWN DAUGHTERS WHEN SUPERIOR)
+	# When a prestigious/ambitious AI marries a daughter to a lower-tier or unlanded man, AI resists patrilineal!
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+			exists = dynasty
+			OR = {
+				has_trait = ambitious
+				has_trait = arrogant
+				is_dynast = yes
+				primary_title.tier >= tier_kingdom
+			}
+		}
+		scope:secondary_recipient = {
+			is_female = yes
+			exists = dynasty
+			dynasty = scope:recipient.dynasty
+		}
+		scope:secondary_actor = {
+			is_male = yes
+			NOT = { dynasty ?= scope:recipient.dynasty }
+		}
+		NOT = { always = scope:matrilineal }
+		OR = {
+			scope:puppet_or_actor = { is_ruler = no }
+			scope:recipient = {
+				tier_difference = {
+					target = scope:puppet_or_actor
+					value >= 1
+				}
+			}
+		}
+		add = {
+			value = -30
+			if = {
+				limit = { has_game_rule = arai_dynastic_ambition_strict }
+				subtract = 20
+			}
+			if = {
+				limit = {
+					scope:recipient = {
+						tier_difference = {
+							target = scope:puppet_or_actor
+							value >= 2
+						}
+					}
+				}
+				subtract = 20
+			}
+		}
+		desc = arai_dynasty_expansion_reason
+	}
+
+	#####################################
+	# ARAI PILLAR 3: ANTI-SNOWBALL THREAT COALITIONS
+	# AI rulers facing a dangerous oversized common neighbor unite via marriage alliances!
+	#####################################
+	modifier = {
+		has_game_rule = arai_threat_coalition_on
+		scope:recipient = {
+			is_ai = yes
+			is_independent_ruler = yes
+		}
+		scope:puppet_or_actor = {
+			is_ai = yes
+			is_independent_ruler = yes
+		}
+		scope:recipient = {
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				save_temporary_scope_as = arai_threat
+				NOT = { this = scope:puppet_or_actor }
+				NOT = { is_allied_to = scope:recipient }
+				max_military_strength > {
+					value = scope:recipient.max_military_strength
+					multiply = 1.5
+				}
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					this = scope:puppet_or_actor
+				}
+			}
+		}
+		add = 40
+		desc = arai_common_threat_coalition_reason
+	}
+
+	#####################################
+	# ARAI PHASE 2: AI EUGENICS & CONGENITAL TRAIT VALUATION
+	# Ambitious & prestigious AI rulers actively seek good congenital traits and avoid bad ones!
+	#####################################
+	modifier = {
+		has_game_rule = arai_eugenics_education_on
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+		}
+		scope:secondary_actor = {
+			OR = {
+				has_trait = intellect_good_1
+				has_trait = intellect_good_2
+				has_trait = intellect_good_3
+				has_trait = physique_good_1
+				has_trait = physique_good_2
+				has_trait = physique_good_3
+				has_trait = beauty_good_1
+				has_trait = beauty_good_2
+				has_trait = beauty_good_3
+			}
+		}
+		add = {
+			value = 0
+			if = { limit = { scope:secondary_actor = { has_trait = intellect_good_3 } } add = 25 }
+			else_if = { limit = { scope:secondary_actor = { has_trait = intellect_good_2 } } add = 18 }
+			else_if = { limit = { scope:secondary_actor = { has_trait = intellect_good_1 } } add = 10 }
+
+			if = { limit = { scope:secondary_actor = { has_trait = physique_good_3 } } add = 20 }
+			else_if = { limit = { scope:secondary_actor = { has_trait = physique_good_2 } } add = 14 }
+			else_if = { limit = { scope:secondary_actor = { has_trait = physique_good_1 } } add = 8 }
+
+			if = { limit = { scope:secondary_actor = { has_trait = beauty_good_3 } } add = 15 }
+			else_if = { limit = { scope:secondary_actor = { has_trait = beauty_good_2 } } add = 10 }
+			else_if = { limit = { scope:secondary_actor = { has_trait = beauty_good_1 } } add = 6 }
+
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							has_trait = ambitious
+							is_dynast = yes
+							primary_title.tier >= tier_kingdom
+						}
+					}
+				}
+				multiply = 1.25
+			}
+		}
+		desc = arai_eugenics_bonus_reason
+	}
+
+	modifier = {
+		has_game_rule = arai_eugenics_education_on
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+		}
+		scope:secondary_actor = {
+			OR = {
+				has_trait = intellect_bad_1
+				has_trait = intellect_bad_2
+				has_trait = intellect_bad_3
+				has_trait = physique_bad_1
+				has_trait = physique_bad_2
+				has_trait = physique_bad_3
+				has_trait = inbred
+			}
+		}
+		add = {
+			value = -15
+			if = {
+				limit = {
+					scope:secondary_actor = {
+						OR = {
+							has_trait = intellect_bad_3
+							has_trait = physique_bad_3
+							has_trait = inbred
+						}
+					}
+				}
+				subtract = 20
+			}
+		}
+		desc = arai_negative_genetics_reason
+	}
+
+	#####################################
+	# ARAI v1.2: RIVAL GREAT HOUSES & ANCESTRAL GRUDGE MEMORY
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_independent_ruler = yes
+			primary_title.tier >= tier_kingdom
+			exists = dynasty
+			dynasty = { dynasty_prestige_level >= 4 }
+		}
+		scope:puppet_or_actor = {
+			is_independent_ruler = yes
+			primary_title.tier >= tier_kingdom
+			exists = dynasty
+			NOT = { dynasty = scope:recipient.dynasty }
+			dynasty = { dynasty_prestige_level >= 4 }
+			NOT = { is_allied_to = scope:recipient }
+		}
+		scope:recipient = {
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				this = scope:puppet_or_actor
+			}
+		}
+		add = -35
+		desc = arai_rival_great_houses_reason
+	}
+
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+			OR = {
+				has_relation_rival = scope:puppet_or_actor
+				has_relation_nemesis = scope:puppet_or_actor
+				any_claim = {
+					holder = scope:puppet_or_actor
+				}
+			}
+		}
+		add = -40
+		desc = arai_ancestral_grudge_reason
+	}
+}

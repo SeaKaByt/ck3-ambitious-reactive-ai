@@ -1,0 +1,278 @@
+﻿# Ambitious & Reactive AI v1.3.0 - Unlanded Ambition, Meritocracy & Upward Mobility
+# Runs on yearly_playable_pulse (additive hook, ZERO vanilla overwrite).
+# Applies to both player & AI courts so capable unlanded characters are never passive disposable tools!
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_unlanded_pulse
+	}
+}
+
+# Root = playable ruler (landed OR landless adventurer)
+arai_on_yearly_unlanded_pulse = {
+	trigger = {
+		has_game_rule = arai_unlanded_ambition_on
+		is_adult = yes
+	}
+
+	effect = {
+		#####################################
+		# A. AMBITIOUS LANDLESS ADVENTURERS
+		# Strong, ambitious AI adventurers become bolder about conquering land to found new houses!
+		#####################################
+		if = {
+			limit = {
+				is_ai = yes
+				is_landless_adventurer = yes
+				max_military_strength >= 1200
+				OR = {
+					has_trait = ambitious
+					has_trait = brave
+					martial >= 15
+				}
+			}
+			add_character_modifier = {
+				modifier = arai_opportunistic_ambition
+				days = 365
+			}
+		}
+
+		#####################################
+		# B. UNLANDED COURT MERITOCRACY & TALENT MIGRATION (Landed Courts)
+		#####################################
+		if = {
+			limit = {
+				is_landed = yes
+				primary_title.tier >= tier_county
+			}
+
+			# 1. VALUED TALENT CLIMBS THE LADDER
+			# Capable unlanded councillors/knights who are respected build prestige & rising reputation!
+			every_courtier = {
+				limit = {
+					is_ai = yes
+					is_adult = yes
+					is_landed = no
+					is_imprisoned = no
+					OR = {
+						is_councillor = yes
+						is_knight = yes
+					}
+					OR = {
+						martial >= 15
+						stewardship >= 15
+						diplomacy >= 15
+						intrigue >= 15
+						learning >= 15
+						prowess >= 16
+					}
+					opinion = { target = root value >= 15 }
+				}
+				add_prestige = 60
+				add_character_modifier = {
+					modifier = arai_rising_meritocrat
+					years = 2
+				}
+			}
+
+			# 2. UNAPPRECIATED TALENT LEAVES FOR BETTER COURTS (Stop treating geniuses as disposable tools!)
+			if = {
+				limit = {
+					any_courtier = {
+						is_ai = yes
+						is_adult = yes
+						is_landed = no
+						is_imprisoned = no
+						is_councillor = no
+						is_knight = no
+						NOT = { is_spouse_of = root }
+						NOT = { is_primary_heir_of = root }
+						NOT = { is_child_of = root }
+						OR = {
+							martial >= 17
+							stewardship >= 17
+							diplomacy >= 17
+							intrigue >= 17
+							learning >= 17
+							prowess >= 18
+						}
+						OR = {
+							has_trait = ambitious
+							has_trait = arrogant
+							has_trait = diligent
+							opinion = { target = root value < -10 }
+						}
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_ai = yes
+						is_adult = yes
+						is_landed = no
+						is_imprisoned = no
+						is_councillor = no
+						is_knight = no
+						NOT = { is_spouse_of = root }
+						NOT = { is_primary_heir_of = root }
+						NOT = { is_child_of = root }
+						OR = {
+							martial >= 17
+							stewardship >= 17
+							diplomacy >= 17
+							intrigue >= 17
+							learning >= 17
+							prowess >= 18
+						}
+						OR = {
+							has_trait = ambitious
+							has_trait = arrogant
+							has_trait = diligent
+							opinion = { target = root value < -10 }
+						}
+					}
+					save_scope_as = arai_migrant
+				}
+				random = {
+					chance = 45
+					if = {
+						limit = {
+							any_neighboring_and_across_water_top_liege_realm_owner = {
+								is_ai = yes
+								gold >= 150
+								NOT = { this = root }
+							}
+						}
+						random_neighboring_and_across_water_top_liege_realm_owner = {
+							limit = {
+								is_ai = yes
+								gold >= 150
+								NOT = { this = root }
+							}
+							save_scope_as = arai_new_patron
+							add_courtier = scope:arai_migrant
+						}
+					}
+					else = {
+						scope:arai_migrant = { move_to_pool = yes }
+					}
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = event_generic_bad_text
+							title = arai_talent_left_title
+							desc = arai_talent_left_desc
+							left_icon = scope:arai_migrant
+						}
+					}
+				}
+			}
+
+			# 3. RESTLESS UNLANDED CLAIMANTS / DISGRUNTLED YOUNGER SONS FLEE TO RIVAL COURTS
+			if = {
+				limit = {
+					any_courtier = {
+						is_ai = yes
+						is_adult = yes
+						is_landed = no
+						is_imprisoned = no
+						NOT = { is_primary_heir_of = root }
+						has_claim_on = root.primary_title
+						OR = {
+							has_trait = ambitious
+							has_trait = brave
+							has_trait = vengeful
+						}
+						opinion = { target = root value < -20 }
+					}
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						is_ai = yes
+						NOT = { this = root }
+						NOT = { is_allied_to = root }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_ai = yes
+						is_adult = yes
+						is_landed = no
+						is_imprisoned = no
+						NOT = { is_primary_heir_of = root }
+						has_claim_on = root.primary_title
+						OR = {
+							has_trait = ambitious
+							has_trait = brave
+							has_trait = vengeful
+						}
+						opinion = { target = root value < -20 }
+					}
+					save_scope_as = arai_claimant
+				}
+				random = {
+					chance = 40
+					random_neighboring_and_across_water_top_liege_realm_owner = {
+						limit = {
+							is_ai = yes
+							NOT = { this = root }
+							NOT = { is_allied_to = root }
+						}
+						save_scope_as = arai_hostile_patron
+						add_courtier = scope:arai_claimant
+					}
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = event_generic_bad_text
+							title = arai_claimant_fled_title
+							desc = arai_claimant_fled_desc
+							left_icon = scope:arai_claimant
+							right_icon = scope:arai_hostile_patron
+						}
+					}
+				}
+			}
+
+			# 4. AI RULERS HARBOR DISPOSSESSED CLAIMANTS AGAINST THEIR RIVALS / NEIGHBORS
+			if = {
+				limit = {
+					is_ai = yes
+					is_independent_ruler = yes
+					gold >= 150
+					any_pool_guest = {
+						is_adult = yes
+						is_imprisoned = no
+						any_claim = {
+							exists = holder
+							holder = {
+								NOT = { this = root }
+								NOT = { is_allied_to = root }
+								OR = {
+									has_relation_rival = root
+									any_neighboring_and_across_water_top_liege_realm_owner = { this = root }
+								}
+							}
+						}
+					}
+				}
+				random_pool_guest = {
+					limit = {
+						is_adult = yes
+						is_imprisoned = no
+						any_claim = {
+							exists = holder
+							holder = {
+								NOT = { this = root }
+								NOT = { is_allied_to = root }
+								OR = {
+									has_relation_rival = root
+									any_neighboring_and_across_water_top_liege_realm_owner = { this = root }
+								}
+							}
+						}
+					}
+					save_scope_as = arai_exiled_claimant
+				}
+				add_courtier = scope:arai_exiled_claimant
+			}
+		}
+	}
+}

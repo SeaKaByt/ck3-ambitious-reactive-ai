@@ -1,0 +1,237 @@
+﻿# Ambitious & Reactive AI v0.1.0 - Reactive Counter-Recruiting MaA AI
+# Overrides ONLY modular counter_synergy_ai_weight_* script values (zero overwrite of 00_maa_types.txt).
+# Works automatically with third-party unit packs via universal base_type checks.
+
+counter_synergy_ai_weight_pikemen = {
+	value = 0
+	# Vanilla synergy
+	if = {
+		limit = {
+			number_maa_regiments_of_base_type = { type = archers value >= 3 }
+			NOT = { number_maa_regiments_of_base_type = { type = pikemen value >= 1 } }
+		}
+		add = 60
+	}
+	# ARAI: Counter enemy/rival/neighbor Heavy Cavalry or Light Cavalry spam
+	if = {
+		limit = {
+			has_game_rule = arai_counter_maa_on
+			NOT = { number_maa_regiments_of_base_type = { type = pikemen value >= 3 } }
+		}
+		if = {
+			limit = {
+				any_war_enemy = {
+					OR = {
+						number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+						number_maa_regiments_of_base_type = { type = light_cavalry value >= 2 }
+						number_maa_regiments_of_base_type = { type = camel_cavalry value >= 2 }
+						number_maa_regiments_of_base_type = { type = elephant_cavalry value >= 1 }
+					}
+				}
+			}
+			add = 130
+		}
+		else_if = {
+			limit = {
+				OR = {
+					any_relation = {
+						type = rival
+						OR = {
+							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = light_cavalry value >= 2 }
+						}
+					}
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						OR = {
+							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = light_cavalry value >= 3 }
+						}
+					}
+				}
+			}
+			add = 95
+		}
+		if = {
+			limit = {
+				martial >= 14
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 1 }
+				}
+			}
+			add = 35
+		}
+	}
+}
+
+counter_synergy_ai_weight_archers = {
+	value = 0
+	# Vanilla synergy
+	if = {
+		limit = {
+			number_maa_regiments_of_base_type = { type = heavy_infantry value >= 3 }
+			NOT = { number_maa_regiments_of_base_type = { type = archers value >= 1 } }
+		}
+		add = 60
+	}
+	# ARAI: Counter enemy/rival/neighbor Skirmishers or Heavy Infantry spam
+	if = {
+		limit = {
+			has_game_rule = arai_counter_maa_on
+			NOT = { number_maa_regiments_of_base_type = { type = archers value >= 3 } }
+		}
+		if = {
+			limit = {
+				any_war_enemy = {
+					OR = {
+						number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+						number_maa_regiments_of_base_type = { type = heavy_infantry value >= 3 }
+					}
+				}
+			}
+			add = 115
+		}
+		else_if = {
+			limit = {
+				OR = {
+					any_relation = {
+						type = rival
+						OR = {
+							number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 3 }
+						}
+					}
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						OR = {
+							number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 3 }
+						}
+					}
+				}
+			}
+			add = 85
+		}
+	}
+}
+
+counter_synergy_ai_weight_crossbowmen = {
+	value = counter_synergy_ai_weight_archers
+	# Vanilla early date check
+	if = {
+		limit = { current_date < 1150.1.1 }
+		add = -100
+	}
+	# ARAI: Crossbowmen counter Heavy Infantry AND Heavy Cavalry!
+	if = {
+		limit = {
+			has_game_rule = arai_counter_maa_on
+			NOT = { number_maa_regiments_of_base_type = { type = archers value >= 3 } }
+		}
+		if = {
+			limit = {
+				any_war_enemy = {
+					OR = {
+						number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+						number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+					}
+				}
+			}
+			add = 130
+		}
+		else_if = {
+			limit = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					OR = {
+						number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+						number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+					}
+				}
+			}
+			add = 95
+		}
+	}
+}
+
+counter_synergy_ai_weight_heavy_infantry = {
+	value = 0
+	# Vanilla synergy
+	if = {
+		limit = {
+			OR = {
+				number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 3 }
+				number_maa_regiments_of_base_type = { type = light_cavalry value >= 3 }
+			}
+			NOT = { number_maa_regiments_of_base_type = { type = heavy_infantry value >= 1 } }
+		}
+		add = 60
+	}
+	# ARAI: Counter enemy/rival/neighbor Pikemen spam
+	if = {
+		limit = {
+			has_game_rule = arai_counter_maa_on
+			NOT = { number_maa_regiments_of_base_type = { type = heavy_infantry value >= 3 } }
+		}
+		if = {
+			limit = {
+				any_war_enemy = {
+					number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+				}
+			}
+			add = 120
+		}
+		else_if = {
+			limit = {
+				OR = {
+					any_relation = {
+						type = rival
+						number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+					}
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+					}
+				}
+			}
+			add = 90
+		}
+	}
+}
+
+counter_synergy_ai_weight_light_cavalry = {
+	value = 0
+	# Vanilla synergy
+	if = {
+		limit = {
+			number_maa_regiments_of_base_type = { type = skirmishers value >= 3 }
+			NOT = { number_maa_regiments_of_base_type = { type = light_cavalry value >= 1 } }
+		}
+		add = 60
+	}
+	# ARAI: Counter enemy/rival/neighbor Archers spam
+	if = {
+		limit = {
+			has_game_rule = arai_counter_maa_on
+			NOT = { number_maa_regiments_of_base_type = { type = light_cavalry value >= 3 } }
+		}
+		if = {
+			limit = {
+				any_war_enemy = {
+					number_maa_regiments_of_base_type = { type = archers value >= 2 }
+				}
+			}
+			add = 120
+		}
+		else_if = {
+			limit = {
+				OR = {
+					any_relation = {
+						type = rival
+						number_maa_regiments_of_base_type = { type = archers value >= 2 }
+					}
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						number_maa_regiments_of_base_type = { type = archers value >= 2 }
+					}
+				}
+			}
+			add = 90
+		}
+	}
+}
