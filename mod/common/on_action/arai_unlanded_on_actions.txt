@@ -116,9 +116,13 @@ arai_on_yearly_unlanded_pulse = {
 						is_imprisoned = no
 						is_councillor = no
 						is_knight = no
+						has_any_court_position = no
 						NOT = { is_spouse_of = root }
 						NOT = { is_primary_heir_of = root }
 						NOT = { is_child_of = root }
+						NOT = { has_relation_friend = root }
+						NOT = { has_relation_lover = root }
+						opinion = { target = root value < 40 }
 						OR = {
 							martial >= 17
 							stewardship >= 17
@@ -143,9 +147,13 @@ arai_on_yearly_unlanded_pulse = {
 						is_imprisoned = no
 						is_councillor = no
 						is_knight = no
+						has_any_court_position = no
 						NOT = { is_spouse_of = root }
 						NOT = { is_primary_heir_of = root }
 						NOT = { is_child_of = root }
+						NOT = { has_relation_friend = root }
+						NOT = { has_relation_lover = root }
+						opinion = { target = root value < 40 }
 						OR = {
 							martial >= 17
 							stewardship >= 17

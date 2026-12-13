@@ -107,12 +107,17 @@ arai_on_yearly_ai_pulse = {
 							primary_defender = root
 						}
 					}
-					# Deeply bankrupt secondary ally without strong honor traits
+					# Deeply bankrupt secondary ally (tier-scaled!) without strong honor traits
 					AND = {
-						gold < -200
 						NOT = { has_trait = brave }
 						NOT = { has_trait = just }
 						NOT = { has_trait = honest }
+						OR = {
+							AND = { primary_title.tier = tier_county gold < -150 }
+							AND = { primary_title.tier = tier_duchy gold < -300 }
+							AND = { primary_title.tier = tier_kingdom gold < -500 }
+							AND = { primary_title.tier >= tier_empire gold < -800 }
+						}
 					}
 				}
 			}
