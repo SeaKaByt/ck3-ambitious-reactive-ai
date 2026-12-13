@@ -647,4 +647,65 @@ marriage_ai_accept_succession_modifier = {
 		add = -40
 		desc = arai_ancestral_grudge_reason
 	}
+
+	#####################################
+	# ARAI v1.6.2: AI-TO-PLAYER PROPOSAL QUALITY GATE
+	# AI won't bother spamming the player with mediocre marriage offers unless the offer brings real value
+	# (equal/higher-tier alliance, elite congenital traits, or favorable dynasty lineality for the player).
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:puppet_or_actor = { is_ai = yes }
+		scope:recipient = {
+			is_ai = no
+			is_ruler = yes
+		}
+		NOR = {
+			# Worthwhile: Equal or higher tier ruler offering a real close-family alliance
+			AND = {
+				scope:puppet_or_actor = {
+					is_ruler = yes
+					tier_difference = {
+						target = scope:recipient
+						value >= 0
+					}
+				}
+				scope:secondary_actor = { is_close_family_of = scope:puppet_or_actor }
+			}
+			# Worthwhile: Elite congenital trait spouse (Tier 2 or Tier 3)
+			scope:secondary_actor = {
+				OR = {
+					has_trait = intellect_good_2
+					has_trait = intellect_good_3
+					has_trait = physique_good_2
+					has_trait = physique_good_3
+					has_trait = beauty_good_2
+					has_trait = beauty_good_3
+				}
+			}
+			# Worthwhile: AI proactively offers favorable lineality (children inherit player's dynasty!)
+			AND = {
+				scope:secondary_recipient = {
+					exists = dynasty
+					dynasty = scope:recipient.dynasty
+				}
+				OR = {
+					AND = {
+						scope:secondary_recipient = { is_female = yes }
+						always = scope:matrilineal
+					}
+					AND = {
+						scope:secondary_recipient = { is_male = yes }
+						NOT = { always = scope:matrilineal }
+					}
+				}
+				scope:puppet_or_actor = {
+					is_ruler = yes
+					primary_title.tier >= tier_duchy
+				}
+			}
+		}
+		add = -45
+		desc = arai_unworthy_proposal_to_player_reason
+	}
 }

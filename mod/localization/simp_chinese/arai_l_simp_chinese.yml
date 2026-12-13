@@ -111,3 +111,4 @@
  arai_protect_rich_homeland_reason:0 "尋求盟友守護富庶領地與珍稀產地：$VALUE|=+0$"
  arai_defending_crown_jewel:0 "誓守富庶核心領地"
  arai_defending_crown_jewel_desc:0 "為了保衛珍貴的礦產、貿易重鎮與富庶家園，此領主展現出更堅定的防禦意志。"
+ arai_unworthy_proposal_to_player_reason:0 "此提親缺乏對你有利的實質條件：$VALUE|=+0$"

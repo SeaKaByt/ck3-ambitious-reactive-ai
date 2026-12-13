@@ -111,3 +111,4 @@
  arai_protect_rich_homeland_reason:0 "Seeking allies to safeguard prized lands and resources: $VALUE|=+0$"
  arai_defending_crown_jewel:0 "Defending the Crown Jewels"
  arai_defending_crown_jewel_desc:0 "Determined to protect prized mines, trade hubs, and wealthy homelands from foreign conquest."
+ arai_unworthy_proposal_to_player_reason:0 "Offer brings no compelling advantage to you: $VALUE|=+0$"
