@@ -82,3 +82,11 @@ arai_auto_guardian_player_rule = {
 	arai_auto_guardian_player_all = {}
 	arai_auto_guardian_player_off = {}
 }
+
+arai_high_value_targets_rule = {
+	categories = { arai }
+	default = arai_high_value_targets_on
+
+	arai_high_value_targets_on = {}
+	arai_high_value_targets_off = {}
+}

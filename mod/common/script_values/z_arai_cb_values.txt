@@ -1,0 +1,101 @@
+﻿# Ambitious & Reactive AI v1.5.0 - High-Value Strategic Targets ("兵家必爭之地")
+# Overrides ONLY the 3-line common_cb_ai_score_mult_additive hook (ZERO CB file overwrites!).
+# Makes AI rulers actively covet rich, high-development, special-building/mine, and fertile realms.
+
+common_cb_ai_score_mult_additive = {
+	# Preserve vanilla house relation war score
+	add = house_relation_ai_score_value
+
+	# ARAI: Strategic Value / Contested Prizes ("兵家必爭之地")
+	if = {
+		limit = {
+			has_game_rule = arai_high_value_targets_on
+			exists = scope:defender
+			exists = scope:attacker
+		}
+		# 1. Special Buildings (Gold/Silver Mines, Universities, Great Cities, Wonders)
+		if = {
+			limit = {
+				scope:defender = {
+					any_sub_realm_county = {
+						any_county_province = {
+							has_special_building = yes
+						}
+					}
+				}
+			}
+			add = 1.0
+		}
+
+		# 2. High-Development Wealthy Centers
+		if = {
+			limit = {
+				scope:defender = {
+					any_sub_realm_county = {
+						development_level >= 40
+					}
+				}
+			}
+			add = 1.2
+		}
+		else_if = {
+			limit = {
+				scope:defender = {
+					any_sub_realm_county = {
+						development_level >= 25
+					}
+				}
+			}
+			add = 0.6
+		}
+
+		# 3. Fertile Breadbaskets (Farmlands / Floodplains)
+		if = {
+			limit = {
+				scope:defender = {
+					any_sub_realm_county = {
+						any_county_province = {
+							OR = {
+								terrain = farmlands
+								terrain = floodplains
+							}
+						}
+					}
+				}
+			}
+			add = 0.35
+		}
+
+		# 4. High-Income Target Realm
+		if = {
+			limit = {
+				scope:defender = {
+					monthly_character_income >= 15
+				}
+			}
+			add = 0.4
+		}
+
+		# 5. Greedy / Ambitious attackers covet rich prizes even more fiercely
+		if = {
+			limit = {
+				scope:attacker = {
+					OR = {
+						has_trait = greedy
+						has_trait = ambitious
+					}
+				}
+				scope:defender = {
+					OR = {
+						monthly_character_income >= 15
+						any_sub_realm_county = { development_level >= 25 }
+						any_sub_realm_county = {
+							any_county_province = { has_special_building = yes }
+						}
+					}
+				}
+			}
+			add = 0.5
+		}
+	}
+}

@@ -101,3 +101,9 @@
  setting_arai_auto_guardian_player_all_desc:0 "Automatically matches all unassigned children in your court (age 6-15), including your Primary Heir, with the best available guardian for their education focus."
  setting_arai_auto_guardian_player_off:0 "Disabled"
  setting_arai_auto_guardian_player_off_desc:0 "Assign all guardians manually."
+# v1.5.0 High-Value Strategic Targets
+ rule_arai_high_value_targets_rule:0 "ARAI: Contested High-Value Prizes"
+ setting_arai_high_value_targets_on:0 "Enabled"
+ setting_arai_high_value_targets_on_desc:0 "AI rulers strongly prioritize declaring war on high-value realms holding special buildings/mines, high development (25+/40+), fertile farmlands/floodplains, or rich monthly income — turning wealthy centers into true contested prizes."
+ setting_arai_high_value_targets_off:0 "Disabled"
+ setting_arai_high_value_targets_off_desc:0 "Use vanilla war-target valuation."

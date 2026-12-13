@@ -101,3 +101,9 @@
  setting_arai_auto_guardian_player_all_desc:0 "每年自動為宮廷中所有 6–15 歲未有監護人的孩童（包括第一繼承人）配對對應教育重心最高能力的可用導師。"
  setting_arai_auto_guardian_player_off:0 "關閉"
  setting_arai_auto_guardian_player_off_desc:0 "由玩家全手動安排所有監護人。"
+# v1.5.0 High-Value Strategic Targets (繁體中文)
+ rule_arai_high_value_targets_rule:0 "ARAI：兵家必爭之地（高價值領土侵略慾）"
+ setting_arai_high_value_targets_on:0 "開啟"
+ setting_arai_high_value_targets_on_desc:0 "AI 領主宣戰時會強烈垂涎高價值目標：擁有特殊建築／金礦名城、高發展度（25+／40+）、肥沃農田／泛濫平原或高收入的富庶領地，令核心富地真正成為兵家必爭之地（貪婪與野心領主更甚）。"
+ setting_arai_high_value_targets_off:0 "關閉"
+ setting_arai_high_value_targets_off_desc:0 "恢復原版 AI 宣戰目標評分。"
