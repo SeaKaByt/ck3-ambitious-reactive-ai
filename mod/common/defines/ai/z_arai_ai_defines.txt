@@ -9,8 +9,8 @@ NAI = {
 	# Order: size, siege, damage, toughness, pursuit, screen, maint_low, maint_high, control, reinforce
 	MEN_AT_ARMS_STATIONED_MODIFIER_SCORE_MULTIPLIER = { 0 0 4.0 3.0 1.5 1.5 0 0 1.5 0 }
 
-	# Save a healthier war chest before launching wars
-	PERCENTAGE_INTO_WAR_CHEST = 0.70
+	# Save a balanced war chest while leaving healthy budget for peacetime domain investment
+	PERCENTAGE_INTO_WAR_CHEST = 0.55
 
 	# Hire mercenaries decisively when rich and threatened
 	MERC_OVERMATCHING_TARGET = 1.35

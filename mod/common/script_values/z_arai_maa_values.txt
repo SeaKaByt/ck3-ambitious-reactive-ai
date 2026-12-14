@@ -1,6 +1,6 @@
-﻿# Ambitious & Reactive AI v0.1.0 - Reactive Counter-Recruiting MaA AI
+﻿# Ambitious & Reactive AI v2.0.0 - Reactive Counter-Recruiting MaA AI
 # Overrides ONLY modular counter_synergy_ai_weight_* script values (zero overwrite of 00_maa_types.txt).
-# Works automatically with third-party unit packs via universal base_type checks.
+# v2.0.0: Excludes allies and weak/trivial neighbors (< 40% own strength) from triggering counter-recruiting.
 
 counter_synergy_ai_weight_pikemen = {
 	value = 0
@@ -12,7 +12,7 @@ counter_synergy_ai_weight_pikemen = {
 		}
 		add = 60
 	}
-	# ARAI: Counter enemy/rival/neighbor Heavy Cavalry or Light Cavalry spam
+	# ARAI: Counter enemy/rival/threatening non-allied neighbor Cavalry spam
 	if = {
 		limit = {
 			has_game_rule = arai_counter_maa_on
@@ -42,6 +42,8 @@ counter_synergy_ai_weight_pikemen = {
 						}
 					}
 					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { is_allied_to = root }
+						max_military_strength >= root.arai_maa_threat_min_strength
 						OR = {
 							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
 							number_maa_regiments_of_base_type = { type = light_cavalry value >= 3 }
@@ -55,6 +57,8 @@ counter_synergy_ai_weight_pikemen = {
 			limit = {
 				martial >= 14
 				any_neighboring_and_across_water_top_liege_realm_owner = {
+					NOT = { is_allied_to = root }
+					max_military_strength >= root.arai_maa_threat_min_strength
 					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 1 }
 				}
 			}
@@ -73,7 +77,7 @@ counter_synergy_ai_weight_archers = {
 		}
 		add = 60
 	}
-	# ARAI: Counter enemy/rival/neighbor Skirmishers or Heavy Infantry spam
+	# ARAI: Counter enemy/rival/threatening non-allied neighbor Skirmishers or Heavy Infantry spam
 	if = {
 		limit = {
 			has_game_rule = arai_counter_maa_on
@@ -101,6 +105,8 @@ counter_synergy_ai_weight_archers = {
 						}
 					}
 					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { is_allied_to = root }
+						max_military_strength >= root.arai_maa_threat_min_strength
 						OR = {
 							number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
 							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 3 }
@@ -140,6 +146,8 @@ counter_synergy_ai_weight_crossbowmen = {
 		else_if = {
 			limit = {
 				any_neighboring_and_across_water_top_liege_realm_owner = {
+					NOT = { is_allied_to = root }
+					max_military_strength >= root.arai_maa_threat_min_strength
 					OR = {
 						number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
 						number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
@@ -164,7 +172,7 @@ counter_synergy_ai_weight_heavy_infantry = {
 		}
 		add = 60
 	}
-	# ARAI: Counter enemy/rival/neighbor Pikemen spam
+	# ARAI: Counter enemy/rival/threatening non-allied neighbor Pikemen spam
 	if = {
 		limit = {
 			has_game_rule = arai_counter_maa_on
@@ -186,6 +194,8 @@ counter_synergy_ai_weight_heavy_infantry = {
 						number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
 					}
 					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { is_allied_to = root }
+						max_military_strength >= root.arai_maa_threat_min_strength
 						number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
 					}
 				}
@@ -205,7 +215,7 @@ counter_synergy_ai_weight_light_cavalry = {
 		}
 		add = 60
 	}
-	# ARAI: Counter enemy/rival/neighbor Archers spam
+	# ARAI: Counter enemy/rival/threatening non-allied neighbor Archers spam
 	if = {
 		limit = {
 			has_game_rule = arai_counter_maa_on
@@ -227,6 +237,8 @@ counter_synergy_ai_weight_light_cavalry = {
 						number_maa_regiments_of_base_type = { type = archers value >= 2 }
 					}
 					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { is_allied_to = root }
+						max_military_strength >= root.arai_maa_threat_min_strength
 						number_maa_regiments_of_base_type = { type = archers value >= 2 }
 					}
 				}

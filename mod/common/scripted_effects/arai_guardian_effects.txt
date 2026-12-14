@@ -1,8 +1,10 @@
-﻿# Ambitious & Reactive AI v1.4.3 - Smart Auto-Assign Court Guardians
-# Matches unassigned court children (age 6-15) with the highest-skill available guardian for their education focus!
+﻿# Ambitious & Reactive AI v2.0.0 - Smart Auto-Assign Court Guardians
+# Matches unassigned court children (age 6-15) using CK3-accurate education scoring:
+# Primary stat * 2 + Learning + Intellect traits + Same Faith/Culture priority + Mentor personality traits.
 
 # Root = court owner (ruler), scope:arai_ward = child needing a guardian
 arai_assign_best_guardian_to_child = {
+	save_scope_as = arai_court_owner
 	if = {
 		limit = {
 			exists = scope:arai_ward
@@ -24,7 +26,7 @@ arai_assign_best_guardian_to_child = {
 					num_of_relation_ward < 2
 					NOT = { this = scope:arai_ward }
 				}
-				order_by = martial
+				order_by = arai_guardian_score_martial
 				save_scope_as = arai_matched_guardian
 			}
 		}
@@ -38,7 +40,7 @@ arai_assign_best_guardian_to_child = {
 					num_of_relation_ward < 2
 					NOT = { this = scope:arai_ward }
 				}
-				order_by = stewardship
+				order_by = arai_guardian_score_stewardship
 				save_scope_as = arai_matched_guardian
 			}
 		}
@@ -52,7 +54,7 @@ arai_assign_best_guardian_to_child = {
 					num_of_relation_ward < 2
 					NOT = { this = scope:arai_ward }
 				}
-				order_by = diplomacy
+				order_by = arai_guardian_score_diplomacy
 				save_scope_as = arai_matched_guardian
 			}
 		}
@@ -66,7 +68,7 @@ arai_assign_best_guardian_to_child = {
 					num_of_relation_ward < 2
 					NOT = { this = scope:arai_ward }
 				}
-				order_by = intrigue
+				order_by = arai_guardian_score_intrigue
 				save_scope_as = arai_matched_guardian
 			}
 		}
@@ -80,7 +82,7 @@ arai_assign_best_guardian_to_child = {
 					num_of_relation_ward < 2
 					NOT = { this = scope:arai_ward }
 				}
-				order_by = learning
+				order_by = arai_guardian_score_learning
 				save_scope_as = arai_matched_guardian
 			}
 		}
@@ -93,7 +95,7 @@ arai_assign_best_guardian_to_child = {
 					num_of_relation_ward < 2
 					NOT = { this = scope:arai_ward }
 				}
-				order_by = sum_of_all_skills_value
+				order_by = arai_guardian_score_general
 				save_scope_as = arai_matched_guardian
 			}
 		}

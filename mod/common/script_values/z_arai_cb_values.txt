@@ -1,69 +1,62 @@
-﻿# Ambitious & Reactive AI v1.5.0 - High-Value Strategic Targets ("兵家必爭之地")
+﻿# Ambitious & Reactive AI v2.0.0 - High-Value Strategic Targets ("兵家必爭之地")
 # Overrides ONLY the 3-line common_cb_ai_score_mult_additive hook (ZERO CB file overwrites!).
-# Makes AI rulers actively covet rich, high-development, special-building/mine, and fertile realms.
+# Evaluates defender's capital core (O(1) performance, avoids false-positive whole-empire bias) + strategic trade goods.
 
 common_cb_ai_score_mult_additive = {
 	# Preserve vanilla house relation war score
 	add = house_relation_ai_score_value
 
-	# ARAI: Strategic Value / Contested Prizes ("兵家必爭之地")
+	# ARAI: Strategic Value / Contested Prizes (fast O(1) capital core evaluation)
 	if = {
 		limit = {
 			has_game_rule = arai_high_value_targets_on
 			exists = scope:defender
 			exists = scope:attacker
+			exists = scope:defender.capital_county
 		}
-		# 1. Special Buildings (Gold/Silver Mines, Universities, Great Cities, Wonders)
+		# 1. Special Building in Defender's Capital Core (Mines, Universities, Wonders)
 		if = {
 			limit = {
-				scope:defender = {
-					any_sub_realm_county = {
-						any_county_province = {
-							has_special_building = yes
-						}
+				scope:defender.capital_county = {
+					any_county_province = {
+						has_special_building = yes
 					}
 				}
 			}
-			add = 1.0
+			add = 0.5
 		}
 
-		# 2. High-Development Wealthy Centers
+		# 2. High-Development Capital Center
 		if = {
 			limit = {
-				scope:defender = {
-					any_sub_realm_county = {
-						development_level >= 40
-					}
+				scope:defender.capital_county = {
+					development_level >= 35
 				}
 			}
-			add = 1.2
+			add = 0.5
 		}
 		else_if = {
 			limit = {
-				scope:defender = {
-					any_sub_realm_county = {
-						development_level >= 25
-					}
+				scope:defender.capital_county = {
+					development_level >= 22
 				}
 			}
-			add = 0.6
+			add = 0.25
 		}
 
-		# 3. Fertile Breadbaskets (Farmlands / Floodplains)
+		# 3. Fertile Breadbasket Capital (Farmlands / Floodplains)
 		if = {
 			limit = {
-				scope:defender = {
-					any_sub_realm_county = {
-						any_county_province = {
-							OR = {
-								terrain = farmlands
-								terrain = floodplains
-							}
+				scope:defender.capital_county = {
+					any_county_province = {
+						OR = {
+							terrain = farmlands
+							terrain = floodplains
 						}
 					}
 				}
 			}
-			add = 0.35
+			add = 0.2
 		}
 
 		# 4. High-Income Target Realm
@@ -73,34 +66,33 @@ common_cb_ai_score_mult_additive = {
 					monthly_character_income >= 15
 				}
 			}
-			add = 0.4
+			add = 0.25
 		}
 
-		# 5. CK3 1.21 Trade Goods: Rare Luxury Resources (Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry)
+		# 5. CK3 1.21 Trade Goods: Rare Luxury Resources in Capital Core
 		if = {
 			limit = {
-				scope:defender = {
-					any_sub_realm_county = {
-						OR = {
-							has_potential_for_trade_good = trade_good_type:trade_good_gold
-							has_potential_for_trade_good = trade_good_type:trade_good_silver
-							has_potential_for_trade_good = trade_good_type:trade_good_gems
-							has_potential_for_trade_good = trade_good_type:trade_good_silk
-							has_potential_for_trade_good = trade_good_type:trade_good_spices
-							has_potential_for_trade_good = trade_good_type:trade_good_jade
-							has_potential_for_trade_good = trade_good_type:trade_good_ivory
-							has_potential_for_trade_good = trade_good_type:trade_good_jewelry
-						}
+				scope:defender.capital_county = {
+					OR = {
+						has_potential_for_trade_good = trade_good_type:trade_good_gold
+						has_potential_for_trade_good = trade_good_type:trade_good_silver
+						has_potential_for_trade_good = trade_good_type:trade_good_gems
+						has_potential_for_trade_good = trade_good_type:trade_good_silk
+						has_potential_for_trade_good = trade_good_type:trade_good_spices
+						has_potential_for_trade_good = trade_good_type:trade_good_jade
+						has_potential_for_trade_good = trade_good_type:trade_good_ivory
+						has_potential_for_trade_good = trade_good_type:trade_good_jewelry
 					}
 				}
 			}
-			add = 0.9
+			add = 0.45
 		}
 
-		# 6. CK3 1.21 Trade Goods: Missing Strategic Military Goods (Iron / Horses)
+		# 6. CK3 1.21 Trade Goods: Missing Strategic Military Goods (Iron / Horses) for bordering warlike attackers
 		if = {
 			limit = {
 				scope:attacker = {
+					character_is_realm_neighbor = scope:defender
 					OR = {
 						martial >= 14
 						has_trait = ambitious
@@ -112,24 +104,24 @@ common_cb_ai_score_mult_additive = {
 						scope:attacker = {
 							NOT = { any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_iron } }
 						}
-						scope:defender = {
-							any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_iron }
+						scope:defender.capital_county = {
+							has_potential_for_trade_good = trade_good_type:trade_good_iron
 						}
 					}
 					AND = {
 						scope:attacker = {
 							NOT = { any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_horses } }
 						}
-						scope:defender = {
-							any_sub_realm_county = { has_potential_for_trade_good = trade_good_type:trade_good_horses }
+						scope:defender.capital_county = {
+							has_potential_for_trade_good = trade_good_type:trade_good_horses
 						}
 					}
 				}
 			}
-			add = 0.7
+			add = 0.4
 		}
 
-		# 7. Greedy / Ambitious attackers covet rich prizes even more fiercely
+		# 7. Greedy / Ambitious attackers covet rich prizes more fiercely
 		if = {
 			limit = {
 				scope:attacker = {
@@ -141,14 +133,11 @@ common_cb_ai_score_mult_additive = {
 				scope:defender = {
 					OR = {
 						monthly_character_income >= 15
-						any_sub_realm_county = { development_level >= 25 }
-						any_sub_realm_county = {
-							any_county_province = { has_special_building = yes }
-						}
+						capital_county = { development_level >= 25 }
 					}
 				}
 			}
-			add = 0.5
+			add = 0.3
 		}
 	}
 }

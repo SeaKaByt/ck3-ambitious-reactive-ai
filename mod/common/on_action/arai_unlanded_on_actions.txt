@@ -106,7 +106,7 @@ arai_on_yearly_unlanded_pulse = {
 				}
 			}
 
-			# 2. UNAPPRECIATED TALENT LEAVES FOR BETTER COURTS (Stop treating geniuses as disposable tools!)
+			# 2. UNAPPRECIATED TALENT LEAVES FOR BETTER COURTS (v2.0.0: never breaks families, wards, dynasty, or heirs)
 			if = {
 				limit = {
 					any_courtier = {
@@ -114,12 +114,17 @@ arai_on_yearly_unlanded_pulse = {
 						is_adult = yes
 						is_landed = no
 						is_imprisoned = no
+						is_married = no
 						is_councillor = no
 						is_knight = no
 						has_any_court_position = no
+						num_of_relation_ward = 0
 						NOT = { is_spouse_of = root }
 						NOT = { is_primary_heir_of = root }
+						NOT = { is_heir_of = root }
+						NOT = { any_heir_title = { exists = this } }
 						NOT = { is_child_of = root }
+						NOT = { dynasty = root.dynasty }
 						NOT = { has_relation_friend = root }
 						NOT = { has_relation_lover = root }
 						opinion = { target = root value < 40 }
@@ -145,12 +150,17 @@ arai_on_yearly_unlanded_pulse = {
 						is_adult = yes
 						is_landed = no
 						is_imprisoned = no
+						is_married = no
 						is_councillor = no
 						is_knight = no
 						has_any_court_position = no
+						num_of_relation_ward = 0
 						NOT = { is_spouse_of = root }
 						NOT = { is_primary_heir_of = root }
+						NOT = { is_heir_of = root }
+						NOT = { any_heir_title = { exists = this } }
 						NOT = { is_child_of = root }
+						NOT = { dynasty = root.dynasty }
 						NOT = { has_relation_friend = root }
 						NOT = { has_relation_lover = root }
 						opinion = { target = root value < 40 }
@@ -172,7 +182,7 @@ arai_on_yearly_unlanded_pulse = {
 					save_scope_as = arai_migrant
 				}
 				random = {
-					chance = 45
+					chance = 20
 					if = {
 						limit = {
 							any_neighboring_and_across_water_top_liege_realm_owner = {
