@@ -16,7 +16,7 @@
 
  rule_arai_threat_coalition_rule:0 "ARAI: EU4-Style AE & Anti-Hegemon Coalitions"
  setting_arai_threat_coalition_on:0 "Enabled"
- setting_arai_threat_coalition_on_desc:0 "Winning offensive expansion wars generates Aggressive Expansion (AE) scaled by defender title tier, capital prosperity, special districts, and CB legitimacy. Ring-1 co-religionists take double shock (-24); Ring-2 co-religionists take distant alarm (-10). At 50+ AE (Kingdom+, 20+ realm), uncapped weaker neighbors unite in a target-named defensive Confederation; at 85+ AE (Menace to the Realm), Ring-2 neighbors and weaker Empires (<=75% strength) can join too. Dissolves below 30 AE."
+ setting_arai_threat_coalition_on_desc:0 "Winning offensive expansion wars generates Aggressive Expansion (AE) scaled by actual conquered counties in the war target, each county's prosperity and special districts, and CB legitimacy (non-territorial wars generate negligible AE). Ring-1 co-religionists take double shock (-24); Ring-2 co-religionists take distant alarm (-10). At 50+ AE (Kingdom+, 20+ realm), uncapped weaker neighbors unite in a target-named defensive Confederation; at 85+ AE, Ring-2 and weaker Empires (<=75% strength) can join. Losing an offensive war cools AE (-25), dissolving below 30 AE."
  setting_arai_threat_coalition_off:0 "Disabled"
  setting_arai_threat_coalition_off_desc:0 "Disable Aggressive Expansion tracking and Anti-Hegemon Coalitions."
 
@@ -129,7 +129,9 @@
  arai_abandoned_ally_opinion:0 "Abandoned Me Mid-War"
  arai_forced_monastic_vows_opinion:0 "Pressured Into Monastic Vows"
  arai_msg_ae_gained_title:0 "Conquest Generated Aggressive Expansion"
- arai_msg_ae_gained_desc:0 "Defeating [arai_defeated_target.GetPrimaryTitle.GetNameNoTier] added #N +[arai_conqueror.MakeScope.Var('arai_last_ae_gain').GetValue|0]#! Aggressive Expansion (Current total: #V [arai_conqueror.MakeScope.Var('arai_ae').GetValue|0]#! | Regional Coalition at #V 50#!, Global Menace at #V 85#!)."
+ arai_msg_ae_gained_desc:0 "Victory over [arai_defeated_target.GetPrimaryTitle.GetNameNoTier] ([arai_conqueror.MakeScope.Var('arai_last_conquered_counties').GetValue|0] counties seized) added #N +[arai_conqueror.MakeScope.Var('arai_last_ae_gain').GetValue|0]#! Aggressive Expansion (Current total: #V [arai_conqueror.MakeScope.Var('arai_ae').GetValue|0]#! | Regional Coalition at #V 50#!, Global Menace at #V 85#!)."
+ arai_msg_ae_cooled_title:0 "Setback Cooled Aggressive Expansion"
+ arai_msg_ae_cooled_defeat_desc:0 "Losing an offensive war humbled your expansionist threat, reducing Aggressive Expansion by #P -25#! (Current total: #V [arai_humbled_ruler.MakeScope.Var('arai_ae').GetValue|0]#!)."
  arai_msg_ae_threshold_title:0 "Aggressive Expansion Alarm!"
  arai_msg_ae_threshold_desc:0 "Your recent conquests have pushed your Aggressive Expansion to #N [ROOT.Var('arai_ae').GetValue|0]#! (past 50+). Alarmed, weaker non-truced neighbors can now unite in a defensive Coalition against you!"
  arai_msg_coalition_formed_title:0 "Anti-Hegemon Coalition Formed!"

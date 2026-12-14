@@ -3,7 +3,7 @@
 > **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 `1.21 (Florin)` native engine systems, with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v2.2.0-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v2.3.0-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) (low-token quick-start & file map) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.
@@ -24,16 +24,20 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## Core Features (`v2.2.0`)
+## Core Features (`v2.3.0`)
 
-### 1. EU4-Style Aggressive Expansion (AE) & Target-Named Ring-1/Ring-2 Coalitions (包圍網) — *Refined in v2.2.0*
-- **EU4-Grade Conquest AE (`on_war_won_attacker`)**: Winning offensive expansion wars generates AE scaled by defender title tier (`+8/+15/+24/+35`), target capital prosperity (`+5/+10`), special districts (`+6`), and CB legitimacy (`+8` Conquest/Holy War vs `+0` Claim/De Jure). Peaceful rulers and civil/defensive wars generate `0` AE.
+### 1. EU4-Style Aggressive Expansion (AE) & Target-Named Ring-1/Ring-2 Coalitions (包圍網) — *Per-County `target_titles` Formula in v2.3.0*
+- **Actual Conquered-Land AE (`on_war_won_attacker` via `list = target_titles`)**: Instead of penalizing you based on the defender's primary rank (no more `+35` Emperor AE just for taking 1 border county from the HRE!), AE inspects every county inside `target_titles` that actually changed hands:
+  - **Each seized county**: `+6` base AE + **that county's own** prosperity (`+2` at `>= 40`, `+4` at `>= 60`) + special district (`+4`).
+  - **CB Legitimacy**: `+8` for Conquest/Holy War vs `+0` for Claims/De Jure (single territorial war capped at `55` AE).
+  - **Vassalization / Subjugation fallback**: Uses `target_titles` highest tier (`+6/+15/+24/+35`) when no direct counties flip.
+  - **Non-territorial CBs** (Tributary, Humiliate, Artifact): Minimal `+3` AE and zero neighbor opinion shock.
 - **Distance & Faith-Tiered Shock**: Direct Ring-1 neighbors sharing the defeated ruler's faith suffer double shock (`-24`), different-faith Ring-1 neighbors `-12`, and Ring-2 co-religionists two hops away suffer `-10` distant alarm.
-- **Full Transparency**: Conquerors receive an instant post-war report (`+X AE | Current Total / 50`), and character sheets display visible AE tiers (**Aggressive Expansionist** `25–49`, **Infamous Conqueror** `50–84`, **Menace to the Realm** `85+`). Every coalition is dynamically named after its exact target (**`Anti-<Realm> Coalition`** / **`反<國名>包圍網`**).
+- **Full Transparency**: Conquerors receive an instant post-war report (`X counties seized | +Y AE | Total / 50`), and character sheets display visible AE tiers (**Aggressive Expansionist** `25–49`, **Infamous Conqueror** `50–84`, **Menace to the Realm** `85+`). Every coalition is dynamically named after its exact target (**`Anti-<Realm> Coalition`** / **`反<國名>包圍網`**).
 - **Uncapped, Tiered Scope (`50+` Regional / `85+` Global)**:
   - **50–84 AE (Regional)**: Kingdom+ (`20+` realm) conquerors trigger an uncapped Ring-1 coalition of weaker (`<= 80%` strength), non-Empire alarmed neighbors.
   - **85+ AE (Menace to the Realm)**: Expands to **Ring-2** neighbors and even allows genuinely weaker Empires (`<= 75%` target strength) to unite in an uncapped Global Coalition — without ever letting superpowers like Song China join petty border blobs!
-- **Real EU4 Counterplay & Decay**: Truces, alliances, or `+25` opinion remove members; AE decays yearly (`-5` base, `-2` Diplomacy `15+`, `-2` at peace), halves on succession, and dissolves automatically below `30` AE.
+- **Real EU4 Counterplay, Defeat Cooldown & Decay**: Truces, alliances, or `+25` opinion remove members. Losing an offensive war (`on_war_won_defender`) cools AE by **`-25`**; White Peace cools **`-10`**; AE decays yearly (`-5` base, `-2` Diplomacy `15+`, `-2` at peace), halves on succession, and dissolves automatically below `30` AE.
 
 ### 2. Dynastic Ambition, Realistic Marriage Politics & Proposal Quality Gate
 - **Bloodline Guarding**: AI protects male dynasty members, congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching — with realistic exceptions for landed Countess/Duchess/Queen consort matches plus non-linear Title Rarity prestige draws (Duke `+5`, King `+15`, Emperor `+30`, Hegemon `+40`) when offering close family.

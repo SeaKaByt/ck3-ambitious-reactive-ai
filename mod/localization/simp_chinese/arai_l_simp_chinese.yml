@@ -16,7 +16,7 @@
 
  rule_arai_threat_coalition_rule:0 "ARAI：EU4 式侵略擴張（AE）與原生包圍網"
  setting_arai_threat_coalition_on:0 "開啟"
- setting_arai_threat_coalition_on_desc:0 "打贏進攻擴張戰爭會按目標爵位、首都繁榮度、特殊區域與開戰理由合法性累積侵略擴張值（AE）。直接鄰國若與戰敗者同教會承受雙倍震驚（-24），第二圈同教遠鄰亦會警覺（-10）。王國以上且領土達 20 以上的強權達 50+ AE 即觸發不設上限的區域包圍網；達 85+ AE 升級為舉世公敵，連第二圈國家及軍力弱於你的帝國（≤75%）皆可入網，直至 AE 降至 30 以下解散。"
+ setting_arai_threat_coalition_on_desc:0 "打贏進攻擴張戰爭會按該戰實際吞併的伯爵領數量、每塊被食土地的繁榮度與特殊區域、以及開戰理由合法性累積侵略擴張值（AE）；非奪地戰爭幾乎不加 AE。直接鄰國與戰敗者同教會承受雙倍震驚（-24），第二圈同教遠鄰亦會警覺（-10）。王國以上且領土達 20 以上的強權達 50+ AE 即觸發不設上限的區域包圍網；達 85+ AE 連第二圈及弱於你的帝國（≤75%）皆可入網。進攻戰敗會冷卻 -25 AE，降至 30 以下自動解散。"
  setting_arai_threat_coalition_off:0 "關閉"
  setting_arai_threat_coalition_off_desc:0 "關閉侵略擴張追蹤與反霸權包圍網。"
 
@@ -129,7 +129,9 @@
  arai_abandoned_ally_opinion:0 "戰中背棄盟約"
  arai_forced_monastic_vows_opinion:0 "被迫立誓修行"
  arai_msg_ae_gained_title:0 "擴張戰爭引發侵略擴張（AE）"
- arai_msg_ae_gained_desc:0 "戰勝[arai_defeated_target.GetPrimaryTitle.GetNameNoTier]後，你的侵略擴張值增加了 #N +[arai_conqueror.MakeScope.Var('arai_last_ae_gain').GetValue|0]#!（目前總計：#V [arai_conqueror.MakeScope.Var('arai_ae').GetValue|0]#!｜50 觸發區域包圍網，85 觸發舉世公敵大包圍網）。"
+ arai_msg_ae_gained_desc:0 "戰勝[arai_defeated_target.GetPrimaryTitle.GetNameNoTier]（奪取 #V [arai_conqueror.MakeScope.Var('arai_last_conquered_counties').GetValue|0]#! 個伯爵領）後，侵略擴張值增加了 #N +[arai_conqueror.MakeScope.Var('arai_last_ae_gain').GetValue|0]#!（目前總計：#V [arai_conqueror.MakeScope.Var('arai_ae').GetValue|0]#!｜50 觸發區域包圍網，85 觸發舉世公敵大包圍網）。"
+ arai_msg_ae_cooled_title:0 "戰敗冷卻侵略擴張威脅"
+ arai_msg_ae_cooled_defeat_desc:0 "在進攻戰爭中受挫令鄰國警戒下降，你的侵略擴張值減少了 #P -25#!（目前總計：#V [arai_humbled_ruler.MakeScope.Var('arai_ae').GetValue|0]#!）。"
  arai_msg_ae_threshold_title:0 "侵略擴張警報！"
  arai_msg_ae_threshold_desc:0 "你近期的連番征服已令侵略擴張值升至 #N [ROOT.Var('arai_ae').GetValue|0]#!（突破 50 警戒線）。實力較弱且無停戰協議的敵對鄰國隨時可能組成反你的防禦包圍網！"
  arai_msg_coalition_formed_title:0 "反霸權包圍網正式成立！"

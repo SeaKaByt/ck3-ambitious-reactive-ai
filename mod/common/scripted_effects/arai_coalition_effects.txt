@@ -114,10 +114,11 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			add_to_list = arai_coalition_candidates
 		}
 
-		# Ring 2 expansion (ONLY at 85+ AE "Menace to the Realm"): neighbors of Ring 1 / neighbors of existing members
+		# Ring 2 expansion (ONLY at 85+ AE "Menace to the Realm"): neighbors of Ring 1 neighbors
 		if = {
 			limit = { var:arai_ae >= 85 }
 			every_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = { NOT = { this = scope:hegemon } }
 				every_neighboring_and_across_water_top_liege_realm_owner = {
 					limit = {
 						is_ai = yes
