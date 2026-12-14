@@ -1,52 +1,28 @@
-[h1]Ambitious & Reactive AI (v2.2.0 — EU4 Coalition & Native Rules Overhaul)[/h1]
-[b]Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 1.21 native engine systems, with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules in their own dedicated tab.[/b]
+[h1]Ambitious & Reactive AI (v2.2.0)[/h1]
+[b]Make CK3 rulers, allies, vassals, and unlanded courtiers act strategically — built on CK3 1.21 native mechanics with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules.[/b]
 
-Vanilla CK3 AI is often too passive: rulers casually give away genius kinsmen in matrilineal marriages, let unrelated foreign lowborns marry noble daughters for zero benefit, never recruit counter-units against your Men-at-Arms spam, ignore high-value trade-good centers, never form real defensive coalitions against rapid conquerors, and treat capable unlanded courtiers like disposable tools.
-
-[b]Ambitious & Reactive AI (ARAI)[/b] upgrades AI behavior purely through native CK3 1.21 scripts and engine systems — no free gold, no free troops, no artificial stat buffs.
-
-[h2]What's New in v2.2.0[/h2]
+[h2]Core Features (All Toggleable in Game Rules)[/h2]
 [list]
-[*] [b]EU4-Grade AE Formula, Uncapped Distance-Tiered Coalitions & Instant AE Reports[/b]: AE now scales by defender tier, capital prosperity, special districts, and CB legitimacy (Claims +0 vs Conquest/Holy War +8), while Ring-1 co-religionists take double shock (-24) and Ring-2 co-religionists take distant alarm (-10). Conquerors get an instant post-war AE report (+X gained / current total vs 50/85 thresholds). Fixed the confederation creation validation bug so every new coalition forms properly as [b]Anti-<Realm> Coalition / 反<國名>包圍網[/b]! Removed artificial member caps: 50+ AE forms an uncapped Ring-1 Regional Coalition; 85+ AE ("Menace to the Realm") expands to Ring-2 and even weaker Empires (<=75% target strength), dissolving below 30 AE.
-[*] [b]Full Native-Rule Audit & CK3 1.21 Engine Fixes[/b]: Replaced removed pre-1.21 triggers with native CK3 1.21 [i]prosperity_level[/i] and [i]has_special_district[/i] (zero error.log lines!). Dynasty Survival checks Partition laws + [i]take_vows_available_trigger[/i]; Unlanded Talent never breaks families/wards/dynasty/heirs; Auto-Guardians use CK3's true education formula; Ally Withdrawal respects war score (<50%) & family/friend ties with real penalties; Counter-MaA ignores allies & trivial neighbors; Post-Battle Politics scales dynamically; War Chest balanced to 0.55.
+[*] [b]EU4-Style Aggressive Expansion & Native Coalitions (包圍網)[/b]: Offensive conquests generate visible AE and alarm neighboring realms. Rapid conquerors trigger uncapped, target-named defensive Confederations ([i]Anti-<Realm> Coalition[/i]) with full truce, alliance, and opinion counterplay.
+[*] [b]Dynastic Ambition & Marriage Politics[/b]: AI protects male kinsmen and good traits from casual matrilineal poaching, blocks unrelated foreign lowborn exploits, respects rank rarity, and stops spamming absurd offers at players.
+[*] [b]Reactive Counter-Recruiting AI[/b]: AI scans war enemies, rivals, and threatening neighbors to recruit counter Men-at-Arms (supports third-party unit packs automatically).
+[*] [b]Contested Prizes & 1.21 Trade-Good Wars[/b]: AI covets prosperous capitals, special districts, mines, and rare CK3 1.21 Trade Goods — while defenders fight harder to hold them.
+[*] [b]Smart Ally & Vassal Realism[/b]: Secondary allies pull out (with prestige/opinion penalties) when their homeland is burning or they go deeply bankrupt; major defeats shake vassal loyalty.
+[*] [b]AI Eugenics, Dynasty Survival & Unlanded Meritocracy[/b]: AI prioritizes congenital traits, uses monastic vows under Partition faiths, and rewards or loses unlanded talents based on court treatment.
+[*] [b]Optional Player QoL — Auto-Assign Court Guardians[/b]: Matches unassigned court children (age 6–15) with faith/culture-safe, intellect-weighted guardians (defaults to [i]Non-Heirs Only[/i]).
 [/list]
 
-[h2]Core Features (All Toggleable in the Dedicated "Ambitious & Reactive AI" Game Rules Tab)[/h2]
-[list]
-[*] [b]EU4-Style AE & Anti-Hegemon Coalitions (包圍網)[/b]: Offensive conquests generate visible Aggressive Expansion (AE). At 40+ AE, hostile non-allied, non-truced neighbors unite into a native defensive Confederation strictly against the hegemon — dissolving automatically once AE cools below 25 or diplomacy/truces break it apart.
-[*] [b]Dynastic Ambition, Realistic Marriage Politics & Proposal Quality Gate[/b]: AI protects male dynasty members, congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching, while allowing realistic exceptions for landed female ruler/heir consort matches and non-linear Title Rarity prestige draws (Duke +5, King +15, Emperor +30, Hegemon +40). Stops AI from spamming absurd mediocre marriage offers at players.
-[*] [b]Reactive Counter-Recruiting Men-at-Arms AI[/b]: AI scans war enemies, rivals, and threatening non-allied neighbors (≥40% strength) and dynamically recruits counter-regiments without hurting Siege Weapon ratios. Works automatically with third-party unit packs!
-[*] [b]Contested High-Value Prizes & CK3 1.21 Trade-Good Resource Wars[/b]: Fast capital-core valuation makes AI covet special buildings/mines, high-development centers, fertile farmlands/floodplains, wealthy realms, luxury Trade Goods (Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry), and missing strategic military goods (Iron & Horses) — while defenders fight with heightened resolve.
-[*] [b]AI Eugenics & CK3-Accurate Smart Guardian Assignment[/b]: AI values Genius/Herculean/Beautiful traits in marriage, avoids negative genetic traits, and assigns guardians weighted by Primary Stat × 2 + Learning + Intellect + Same Faith/Culture + Mentor traits.
-[*] [b]Realistic Ally Self-Preservation[/b]: Allies pulled into secondary offensive wars (<50% war score, non-family/non-friend) withdraw if their own homeland is attacked or they fall into tier-scaled bankruptcy — paying real -150 Prestige and -30 opinion penalties.
-[*] [b]Dynasty Survival (Anti-Partition)[/b]: Smart/ambitious AI rulers under Partition succession whose faith permits monastic vows encourage compliant spare sons to take vows (paying piety & opinion costs).
-[*] [b]Era-Scaled Post-Battle Vassal Politics & Opportunism[/b]: Wartime army wipes or major defeats under personal command shake vassal loyalty, while decisive victories reinforce authority (scaled dynamically to realm strength). Healthy AI pounces on weakened neighbors; indebted/multi-front AI stays cautious.
-[*] [b]Unlanded Ambition & Meritocracy[/b]: Valued unlanded councillors and knights gain prestige and reputation; idle single unappreciated talents may depart for wealthier patrons (never breaking families, wards, or dynasties); restless claimants flee to rival courts; strong landless adventurers push to conquer land.
-[*] [b]Smarter Economy, Stationing & Intrigue[/b]: Focuses building spend on top-scoring buildings, stations MaA in highest Damage/Toughness provinces, balances war chest (0.55) with peacetime investment, and plots more actively.
-[*] [b]Optional Player QoL — Smart Auto-Assign Court Guardians[/b]: Automatically matches unassigned children (age 6–15) in your court with the best faith/culture-safe, intellect-weighted guardian (defaults to [i]Non-Heir Children Only[/i]; toggleable to All or Off).
-[/list]
-
-[h2]Strongly Recommended Companion Mods & Collection[/h2]
-[b]One-Click Steam Collection:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142]Strategic & Immersive CK3 (1.21 Florin)[/url]
-[list]
-[*] [b]More Interactive Vassals (MIV)[/b] (Workshop ID: 2712590542) — MIV lets vassals choose to join wars, stay neutral, or switch sides; ARAI makes rulers, allies, dynasties, and unlanded talents think strategically.
-[*] [b]Smart Building Conversion[/b] — Our companion QoL mod that preserves building levels when using CK3's native Replace Building button!
-[/list]
-
-[b]Load Order with More Interactive Vassals:[/b]
+[h2]Load Order & Recommended Collection[/h2]
+[b]Steam Collection:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142]Strategic & Immersive CK3 (1.21 Florin)[/url]
 [olist]
-[*] More Interactive Vassals
-[*] [b]Ambitious & Reactive AI[/b] [i](place BELOW MIV so ARAI's reactive counter-recruiting weights take priority cleanly)[/i]
+[*] More Interactive Vassals (Workshop ID: 2712590542) [i](recommended)[/i]
+[*] [b]Ambitious & Reactive AI[/b] [i](place BELOW MIV)[/i]
+[*] Smart Building Conversion [i](companion QoL mod)[/i]
 [/olist]
 
-[h2]Compatibility & Languages[/h2]
+[h2]Compatibility & Full Details[/h2]
 [list]
-[*] [b]CK3 Version[/b]: 1.21.* (Florin) — zero error.log errors verified!
-[*] [b]Zero .gui overwrites[/b]: 100% compatible with UI mods.
-[*] [b]Zero 00_maa_types.txt / CB file overwrites[/b]: Compatible with unit packs & most overhauls.
-[*] [b]Languages[/b]: English & Traditional Chinese (繁體中文).
+[*] [b]CK3 Version[/b]: 1.21.* (Florin) | [b]Languages[/b]: English & Traditional Chinese (繁體中文)
+[*] [b]Compatibility[/b]: Zero .gui, 00_maa_types.txt, or CB overwrites.
+[*] [b]Full Numbers, Formulas, Changelog & Source[/b]: [url=https://github.com/SeaKaByt/ck3-ambitious-reactive-ai]GitHub Repository[/url]
 [/list]
-
-[h2]Open Source & Feedback[/h2]
-GitHub Repository: https://github.com/SeaKaByt/ck3-ambitious-reactive-ai
-This is a community-driven project — please share your balance feedback, compatibility reports, and strategic AI ideas in the comments or on GitHub!
