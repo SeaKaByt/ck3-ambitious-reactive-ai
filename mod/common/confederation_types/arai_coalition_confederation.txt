@@ -1,13 +1,13 @@
-# Ambitious & Reactive AI v2.0.0 - Native CK3 1.21 Anti-Hegemon Coalition Confederation
-# Uses CK3 1.21's native confederation_types engine (defensive-only pact, native diplomacy UI icon,
-# automatic dissolution when AE decays or target falls, and automatic member removal on truce/alliance/opinion).
+﻿# Ambitious & Reactive AI v2.2.0 - Native CK3 1.21 Anti-Hegemon Coalition Confederation
+# Uses CK3 1.21's native confederation_types engine (defensive-only pact, dynamic target-named map label,
+# automatic dissolution when AE cools below 30 or target falls, and automatic member removal on truce/alliance/opinion).
 
 arai_coalition = {
 	diplomatic_icon_frame_index = 5
 
 	confederation_base = character
 
-	# Dissolve if < 2 members, or hegemon dies / loses independence / shrinks below Kingdom+25 realm / cools below 35 AE
+	# Dissolve if < 2 members, or hegemon dies / loses independence / shrinks below Kingdom+20 realm / cools below 30 AE
 	is_valid_confederation = {
 		any_confederation_member = { count > 1 }
 		exists = var:arai_coalition_target
@@ -16,28 +16,43 @@ arai_coalition = {
 			is_landed = yes
 			is_independent_ruler = yes
 			highest_held_title_tier >= tier_kingdom
-			realm_size >= 25
+			realm_size >= 20
 			has_variable = arai_ae
-			var:arai_ae >= 35
+			var:arai_ae >= 30
 		}
 	}
 
-	# Strict EU4 membership rules: independent, non-Empire (no Song/HRE/Byzantium!), genuinely weaker than target (<= 80%),
-	# no alliance, no truce, and opinion < +25 (or actively fighting target)
+	# Strict EU4 membership rules:
+	# Uses trigger_if = { exists = root.var:arai_coalition_target } so create_confederation does NOT reject the founder
+	# before var:arai_coalition_target is attached on the next line!
 	is_valid_member_character = {
-		exists = root.var:arai_coalition_target
 		scope:character = {
 			is_alive = yes
 			is_landed = yes
 			is_independent_ruler = yes
-			highest_held_title_tier < tier_empire
-			max_military_strength <= root.var:arai_coalition_target.arai_coalition_max_member_strength
-			NOT = { this = root.var:arai_coalition_target }
-			NOT = { is_allied_to = root.var:arai_coalition_target }
-			NOT = { has_truce = root.var:arai_coalition_target }
-			OR = {
-				is_at_war_with = root.var:arai_coalition_target
-				opinion = { target = root.var:arai_coalition_target value < 25 }
+		}
+		trigger_if = {
+			limit = { exists = root.var:arai_coalition_target }
+			scope:character = {
+				NOT = { this = root.var:arai_coalition_target }
+				NOT = { is_allied_to = root.var:arai_coalition_target }
+				NOT = { has_truce = root.var:arai_coalition_target }
+				OR = {
+					is_at_war_with = root.var:arai_coalition_target
+					opinion = { target = root.var:arai_coalition_target value < 25 }
+				}
+				# Empires only join when facing an 85+ AE Global Threat whose strength >= 1.33x theirs (<= 75% target strength)
+				trigger_if = {
+					limit = { highest_held_title_tier >= tier_empire }
+					root.var:arai_coalition_target = {
+						has_variable = arai_ae
+						var:arai_ae >= 85
+					}
+					max_military_strength <= root.var:arai_coalition_target.arai_coalition_max_superpower_member_strength
+				}
+				trigger_else = {
+					max_military_strength <= root.var:arai_coalition_target.arai_coalition_max_member_strength
+				}
 			}
 		}
 	}

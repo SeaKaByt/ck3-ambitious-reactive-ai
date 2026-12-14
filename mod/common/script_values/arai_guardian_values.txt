@@ -1,4 +1,4 @@
-# Ambitious & Reactive AI v2.0.0 - CK3-Accurate Weighted Guardian Scoring
+﻿# Ambitious & Reactive AI v2.0.0 - CK3-Accurate Weighted Guardian Scoring
 # Matches CK3's actual education formula: (Primary Stat * 2) + Learning + Intellect traits + Culture/Faith safety + Personality traits.
 # Evaluated on candidate courtier with scope:arai_ward and scope:arai_court_owner set.
 

@@ -1,4 +1,4 @@
-# Ambitious & Reactive AI v2.0.0 - Event-Driven Aggressive Expansion & Coalition Hooks
+﻿# Ambitious & Reactive AI v2.2.0 - Event-Driven EU4-Style Aggressive Expansion & Coalition Hooks
 # Hooks on_war_won_attacker and on_death additively (ZERO vanilla overwrite).
 
 on_war_won_attacker = {
@@ -14,6 +14,7 @@ on_death = {
 }
 
 # Add EU4-style Aggressive Expansion immediately when an independent ruler wins an offensive war
+# AE scales by defender title tier + defender capital prosperity/special district + CB legitimacy (conquest/holy war vs claim)
 arai_on_offensive_war_won_ae = {
 	trigger = {
 		has_game_rule = arai_threat_coalition_on
@@ -30,30 +31,52 @@ arai_on_offensive_war_won_ae = {
 	}
 
 	effect = {
+		scope:defender = { save_scope_as = arai_defeated_target }
 		scope:attacker = {
+			save_scope_as = arai_conqueror
 			if = {
 				limit = { NOT = { has_variable = arai_ae } }
 				set_variable = { name = arai_ae value = 0 }
 			}
+			set_variable = { name = arai_last_ae_gain value = 0 }
 
-			# Base AE by defeated defender's title tier (v2.1.0: requires sustained 3-4 conquest chain, never 1-2 normal wars)
+			# 1. Base AE by defeated defender's primary title tier
 			if = {
 				limit = { scope:defender.primary_title.tier >= tier_empire }
-				change_variable = { name = arai_ae add = 35 }
+				change_variable = { name = arai_last_ae_gain add = 35 }
 			}
 			else_if = {
 				limit = { scope:defender.primary_title.tier = tier_kingdom }
-				change_variable = { name = arai_ae add = 24 }
+				change_variable = { name = arai_last_ae_gain add = 24 }
 			}
 			else_if = {
 				limit = { scope:defender.primary_title.tier = tier_duchy }
-				change_variable = { name = arai_ae add = 15 }
+				change_variable = { name = arai_last_ae_gain add = 15 }
 			}
 			else = {
-				change_variable = { name = arai_ae add = 8 }
+				change_variable = { name = arai_last_ae_gain add = 8 }
 			}
 
-			# Extra alarm for unprovoked Conquest or Holy War CBs
+			# 2. Conquered realm land value (CK3 1.21 prosperity_level + has_special_district)
+			if = {
+				limit = { exists = scope:defender.capital_county }
+				scope:defender.capital_county = {
+					if = {
+						limit = { prosperity_level >= 60 }
+						scope:attacker = { change_variable = { name = arai_last_ae_gain add = 10 } }
+					}
+					else_if = {
+						limit = { prosperity_level >= 40 }
+						scope:attacker = { change_variable = { name = arai_last_ae_gain add = 5 } }
+					}
+					if = {
+						limit = { any_county_province = { has_special_district = yes } }
+						scope:attacker = { change_variable = { name = arai_last_ae_gain add = 6 } }
+					}
+				}
+			}
+
+			# 3. CB Legitimacy: bare Conquest / Holy War alarms neighbors (+8); legal Claims / De Jure add +0 extra
 			if = {
 				limit = {
 					scope:war = {
@@ -63,8 +86,10 @@ arai_on_offensive_war_won_ae = {
 						}
 					}
 				}
-				change_variable = { name = arai_ae add = 6 }
+				change_variable = { name = arai_last_ae_gain add = 8 }
 			}
+
+			change_variable = { name = arai_ae add = var:arai_last_ae_gain }
 
 			# Cap AE at 120
 			if = {
@@ -72,28 +97,69 @@ arai_on_offensive_war_won_ae = {
 				set_variable = { name = arai_ae value = 120 }
 			}
 
-			# Sync visible AE character modifier (tier 1 / 2 / 3)
+			# Sync visible AE character modifier (25-49 / 50-84 / 85+)
 			arai_sync_ae_modifiers_effect = yes
 
-			# Neighbors immediately react with decaying Aggressive Expansion opinion penalty
+			# 4. Per-country distance + faith shock:
+			#    Ring 1 same-faith neighbors take -24; Ring 1 different-faith take -12;
+			#    Ring 2 co-religionists (same faith as defeated defender) take -10 (collected once via list)
 			every_neighboring_and_across_water_top_liege_realm_owner = {
 				limit = {
 					NOT = { this = scope:attacker }
 					NOT = { this = scope:defender }
 					NOT = { is_allied_to = scope:attacker }
 				}
-				add_opinion = {
-					target = scope:attacker
-					modifier = arai_aggressive_expansion_opinion
+				if = {
+					limit = { faith = scope:arai_defeated_target.faith }
+					add_opinion = {
+						target = scope:attacker
+						modifier = arai_ae_opinion_same_faith
+					}
+				}
+				else = {
+					add_opinion = {
+						target = scope:attacker
+						modifier = arai_ae_opinion_neighbor
+					}
+				}
+				# Collect Ring 2 co-religionists
+				every_neighboring_and_across_water_top_liege_realm_owner = {
+					limit = {
+						NOT = { this = scope:attacker }
+						NOT = { this = scope:defender }
+						NOT = { is_allied_to = scope:attacker }
+						NOT = { any_neighboring_and_across_water_top_liege_realm_owner = { this = scope:attacker } }
+						faith = scope:arai_defeated_target.faith
+					}
+					add_to_list = arai_ring2_alarmed
 				}
 			}
 
-			# Immediately evaluate Coalition formation/expansion if a true Kingdom+ (25+ realm) hegemon hits 60+ AE
+			every_in_list = {
+				list = arai_ring2_alarmed
+				add_opinion = {
+					target = scope:attacker
+					modifier = arai_ae_opinion_distant_faith
+				}
+			}
+
+			# Clear transparency feedback to human conqueror after every offensive win
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = msg_joined_confederation
+					title = arai_msg_ae_gained_title
+					desc = arai_msg_ae_gained_desc
+					left_icon = scope:arai_defeated_target
+				}
+			}
+
+			# Immediately evaluate Coalition formation/expansion if a Kingdom+ (20+ realm) conqueror hits 50+ AE
 			if = {
 				limit = {
-					var:arai_ae >= 60
+					var:arai_ae >= 50
 					highest_held_title_tier >= tier_kingdom
-					realm_size >= 25
+					realm_size >= 20
 				}
 				arai_evaluate_coalition_against_hegemon_effect = yes
 			}
@@ -139,6 +205,10 @@ arai_on_ruler_death_ae_inheritance = {
 			}
 		}
 		remove_variable = arai_ae
+		if = {
+			limit = { has_variable = arai_last_ae_gain }
+			remove_variable = arai_last_ae_gain
+		}
 		if = {
 			limit = { has_variable = arai_active_coalition }
 			remove_variable = arai_active_coalition

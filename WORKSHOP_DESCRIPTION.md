@@ -1,13 +1,13 @@
-[h1]Ambitious & Reactive AI (v2.1.0 — EU4 Coalition & Native Rules Overhaul)[/h1]
+[h1]Ambitious & Reactive AI (v2.2.0 — EU4 Coalition & Native Rules Overhaul)[/h1]
 [b]Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 1.21 native engine systems, with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules in their own dedicated tab.[/b]
 
 Vanilla CK3 AI is often too passive: rulers casually give away genius kinsmen in matrilineal marriages, let unrelated foreign lowborns marry noble daughters for zero benefit, never recruit counter-units against your Men-at-Arms spam, ignore high-value trade-good centers, never form real defensive coalitions against rapid conquerors, and treat capable unlanded courtiers like disposable tools.
 
 [b]Ambitious & Reactive AI (ARAI)[/b] upgrades AI behavior purely through native CK3 1.21 scripts and engine systems — no free gold, no free troops, no artificial stat buffs.
 
-[h2]What's New in v2.1.0[/h2]
+[h2]What's New in v2.2.0[/h2]
 [list]
-[*] [b]Target-Named, Rare & Strict Anti-Hegemon Coalitions[/b]: Every coalition is now dynamically named after its exact target ([b]Anti-<Realm> Coalition / 反<國名>包圍網[/b]) on the map and diplomacy UI! Raised coalition trigger to [b]60+ AE[/b] (dissolves below 35) for Kingdom+ (25+ realm) conquerors, capped coalition size at [b]5 members[/b], and strictly excluded Empires/Hegemons and stronger realms (members must be non-Empire and ≤80% of target's strength — superpowers like Song China never join confederation blobs!).
+[*] [b]EU4-Grade AE Formula, Uncapped Distance-Tiered Coalitions & Instant AE Reports[/b]: AE now scales by defender tier, capital prosperity, special districts, and CB legitimacy (Claims +0 vs Conquest/Holy War +8), while Ring-1 co-religionists take double shock (-24) and Ring-2 co-religionists take distant alarm (-10). Conquerors get an instant post-war AE report (+X gained / current total vs 50/85 thresholds). Fixed the confederation creation validation bug so every new coalition forms properly as [b]Anti-<Realm> Coalition / 反<國名>包圍網[/b]! Removed artificial member caps: 50+ AE forms an uncapped Ring-1 Regional Coalition; 85+ AE ("Menace to the Realm") expands to Ring-2 and even weaker Empires (<=75% target strength), dissolving below 30 AE.
 [*] [b]Full Native-Rule Audit & CK3 1.21 Engine Fixes[/b]: Replaced removed pre-1.21 triggers with native CK3 1.21 [i]prosperity_level[/i] and [i]has_special_district[/i] (zero error.log lines!). Dynasty Survival checks Partition laws + [i]take_vows_available_trigger[/i]; Unlanded Talent never breaks families/wards/dynasty/heirs; Auto-Guardians use CK3's true education formula; Ally Withdrawal respects war score (<50%) & family/friend ties with real penalties; Counter-MaA ignores allies & trivial neighbors; Post-Battle Politics scales dynamically; War Chest balanced to 0.55.
 [/list]
 

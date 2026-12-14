@@ -35,15 +35,15 @@ arai_on_yearly_ae_maintenance = {
 
 		arai_sync_ae_modifiers_effect = yes
 
-		# Re-evaluate coalition formation/expansion (e.g. when a neighbor's truce expires)
+		# Re-evaluate coalition formation/expansion (e.g. when a neighbor's truce expires or AE crosses 50 / 85)
 		if = {
 			limit = {
 				has_game_rule = arai_threat_coalition_on
 				is_independent_ruler = yes
 				highest_held_title_tier >= tier_kingdom
-				realm_size >= 25
+				realm_size >= 20
 				has_variable = arai_ae
-				var:arai_ae >= 60
+				var:arai_ae >= 50
 			}
 			arai_evaluate_coalition_against_hegemon_effect = yes
 		}

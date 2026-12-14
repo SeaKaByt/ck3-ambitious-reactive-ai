@@ -1,6 +1,6 @@
 # AGENTS.md — Low-Token Developer Guide (`Ambitious & Reactive AI`)
 
-> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v2.1.0` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v2.2.0` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
 > **Token Rule**: Never scan the whole vanilla `game/` folder or read unrelated mod files. Use the map below to open ONLY the 1–2 files you need.
 
 ---
@@ -51,7 +51,8 @@
 - `add_building` on `province` scope **FAILS** → must be inside `district` scope (`random_built_regular_district` / `holding_district ?= {}`).
 - `tenet_monasticism` → invalid in `1.21`; use native `take_vows_available_trigger = yes` + partition law checks.
 - `independent_ruler_opinion` → invalid modifier key; use `general_opinion` or custom `opinion_modifiers`.
-- **Zero `.gui`, `00_maa_types.txt`, or CB file overwrites.** Load **below** More Interactive Vassals (`2712590542`).
+- **UTF-8 with BOM**: Save BOTH `.yml` AND `.txt` mod files in UTF-8 with BOM (`EF BB BF`) to keep CK3's `error.log` completely clean.
+- **Confederation creation order**: Inside `is_valid_member_character`, always wrap `var:arai_coalition_target` checks in `trigger_if = { limit = { exists = root.var:arai_coalition_target } ... }` so `create_confederation` does not reject the founder before variables are attached!
 
 ---
 

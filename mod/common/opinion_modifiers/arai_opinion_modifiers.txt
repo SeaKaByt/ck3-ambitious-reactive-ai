@@ -1,6 +1,30 @@
-# Ambitious & Reactive AI v2.0.0 - Opinion Modifiers
+﻿# Ambitious & Reactive AI v2.2.0 - Opinion Modifiers
 
-# Neighbors' alarm when a ruler wins offensive expansion wars (EU4-style Aggressive Expansion)
+# Ring 1 neighbor sharing faith with the conquered defender (maximum shock)
+arai_ae_opinion_same_faith = {
+	opinion = -24
+	years = 12
+	decaying = yes
+	stacking = yes
+}
+
+# Ring 1 neighbor of a different faith (guarded alarm)
+arai_ae_opinion_neighbor = {
+	opinion = -12
+	years = 10
+	decaying = yes
+	stacking = yes
+}
+
+# Ring 2 distant co-religionist (two hops away, same faith as defeated defender)
+arai_ae_opinion_distant_faith = {
+	opinion = -10
+	years = 8
+	decaying = yes
+	stacking = yes
+}
+
+# Legacy AE modifier kept for v2.0-v2.1 save compatibility
 arai_aggressive_expansion_opinion = {
 	opinion = -15
 	years = 10
