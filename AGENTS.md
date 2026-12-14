@@ -53,6 +53,7 @@
 - `independent_ruler_opinion` → invalid modifier key; use `general_opinion` or custom `opinion_modifiers`.
 - **UTF-8 with BOM**: Save BOTH `.yml` AND `.txt` mod files in UTF-8 with BOM (`EF BB BF`) to keep CK3's `error.log` completely clean.
 - **Confederation creation order**: Inside `is_valid_member_character`, always wrap `var:arai_coalition_target` checks in `trigger_if = { limit = { exists = root.var:arai_coalition_target } ... }` so `create_confederation` does not reject the founder before variables are attached!
+- **Docs Split**: Keep `WORKSHOP_DESCRIPTION.md` **short & evergreen** (linking to GitHub for details so the user doesn't have to constantly edit Steam Workshop); put all exact numbers, formulas & changelogs in `README.md` on GitHub.
 
 ---
 

@@ -40,3 +40,7 @@
   - Identify at least 2 things to **cut, soften, or simplify** (fight feature creep!).
   - Check second-order effects over 100+ year campaigns (e.g., `PERCENTAGE_INTO_WAR_CHEST = 0.70` starving AI peacetime economic growth).
   - Verify balanced braces, UTF-8 with BOM on `.yml`, valid vanilla icons/triggers, and clean `error.log`.
+
+### 6. Documentation Split: Evergreen Workshop vs. Detailed GitHub
+- **`WORKSHOP_DESCRIPTION.md` stays short, high-level, and evergreen**: summarize core pillars cleanly without fragile tuning numbers, and point players to the GitHub URL for full details so the user never has to manually re-edit the Steam Workshop page on every patch.
+- **`README.md` (on GitHub) holds the full details**: exact numbers, formulas, rules, load order, and changelogs — keep this updated and pushed on every release.
