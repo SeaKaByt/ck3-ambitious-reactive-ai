@@ -3,7 +3,7 @@
 > **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 `1.21 (Florin)` native engine systems, with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v2.0.0-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v2.0.1-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **For Contributors & AI Agents**: Read [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.

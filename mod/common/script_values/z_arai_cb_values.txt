@@ -14,23 +14,23 @@ common_cb_ai_score_mult_additive = {
 			exists = scope:attacker
 			exists = scope:defender.capital_county
 		}
-		# 1. Special Building in Defender's Capital Core (Mines, Universities, Wonders)
+		# 1. Special District in Defender's Capital Core (Mines, Universities, Wonders)
 		if = {
 			limit = {
 				scope:defender.capital_county = {
 					any_county_province = {
-						has_special_building = yes
+						has_special_district = yes
 					}
 				}
 			}
 			add = 0.5
 		}
 
-		# 2. High-Development Capital Center
+		# 2. High-Prosperity Capital Center (CK3 1.21 prosperity_level: 40=medium, 60=good)
 		if = {
 			limit = {
 				scope:defender.capital_county = {
-					development_level >= 35
+					prosperity_level >= 60
 				}
 			}
 			add = 0.5
@@ -38,7 +38,7 @@ common_cb_ai_score_mult_additive = {
 		else_if = {
 			limit = {
 				scope:defender.capital_county = {
-					development_level >= 22
+					prosperity_level >= 40
 				}
 			}
 			add = 0.25
@@ -133,7 +133,7 @@ common_cb_ai_score_mult_additive = {
 				scope:defender = {
 					OR = {
 						monthly_character_income >= 15
-						capital_county = { development_level >= 25 }
+						capital_county = { prosperity_level >= 40 }
 					}
 				}
 			}

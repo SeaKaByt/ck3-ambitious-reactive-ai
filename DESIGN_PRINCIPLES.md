@@ -13,6 +13,10 @@
   - Use CK3 `1.21`'s native `confederation_types` (`create_confederation`, `add_confederation_member`, `member_would_join_war`, `is_valid_confederation`, `is_valid_member_character`) for defensive coalitions — **never** abuse `create_alliance` (which makes permanent offensive+defensive alliances).
   - Use native `take_vows_available_trigger = yes` + actual partition succession law checks (`confederate_partition_succession_law`, etc.) — **never** hardcode religion tags or mutate sons into monks for free.
   - Use real `opinion_modifiers`, prestige/piety costs, and native `send_interface_message` types (`msg_joined_confederation`, `msg_war_ally_removed`, etc.).
+  - **CK3 `1.21 (Florin)` breaking engine renames (NEVER use pre-1.21 syntax)**:
+    - `development_level` was **removed** → use `prosperity_level` (county scope: `40` medium / `60` good / `80` great).
+    - `has_special_building` was **removed** → use `has_special_district = yes` (province scope).
+    - `add_building` on `province` scope **fails** → must be called inside `district` scope (`random_built_regular_district` or `holding_district`).
 
 ### 2. Zero Invisible Systems — Player Visibility & Counterplay Are Mandatory
 - Every gameplay system MUST pass the **Feel & Counterplay Test**:

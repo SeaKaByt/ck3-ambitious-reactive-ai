@@ -267,8 +267,8 @@ arai_on_yearly_ai_pulse = {
 				exists = capital_county
 				capital_county = {
 					OR = {
-						development_level >= 25
-						any_county_province = { has_special_building = yes }
+						prosperity_level >= 40
+						any_county_province = { has_special_district = yes }
 						has_potential_for_trade_good = trade_good_type:trade_good_gold
 						has_potential_for_trade_good = trade_good_type:trade_good_silver
 						has_potential_for_trade_good = trade_good_type:trade_good_gems

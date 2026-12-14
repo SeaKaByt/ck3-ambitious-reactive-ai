@@ -537,9 +537,9 @@ marriage_ai_accept_succession_modifier = {
 			is_independent_ruler = yes
 			any_ally = { count < 2 }
 			OR = {
-				any_sub_realm_county = { development_level >= 25 }
+				any_sub_realm_county = { prosperity_level >= 40 }
 				any_sub_realm_county = {
-					any_county_province = { has_special_building = yes }
+					any_county_province = { has_special_district = yes }
 				}
 				any_sub_realm_county = {
 					OR = {
