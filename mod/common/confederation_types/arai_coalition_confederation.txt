@@ -7,7 +7,7 @@ arai_coalition = {
 
 	confederation_base = character
 
-	# Dissolve the coalition if fewer than 2 members remain, or the hegemon dies / loses independence / cools down below 25 AE
+	# Dissolve if < 2 members, or hegemon dies / loses independence / shrinks below Kingdom+25 realm / cools below 35 AE
 	is_valid_confederation = {
 		any_confederation_member = { count > 1 }
 		exists = var:arai_coalition_target
@@ -15,18 +15,23 @@ arai_coalition = {
 			is_alive = yes
 			is_landed = yes
 			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom
+			realm_size >= 25
 			has_variable = arai_ae
-			var:arai_ae >= 25
+			var:arai_ae >= 35
 		}
 	}
 
-	# EU4 membership rules: must be independent, not the target, no alliance, no truce, and opinion < +25 (or actively fighting target)
+	# Strict EU4 membership rules: independent, non-Empire (no Song/HRE/Byzantium!), genuinely weaker than target (<= 80%),
+	# no alliance, no truce, and opinion < +25 (or actively fighting target)
 	is_valid_member_character = {
 		exists = root.var:arai_coalition_target
 		scope:character = {
 			is_alive = yes
 			is_landed = yes
 			is_independent_ruler = yes
+			highest_held_title_tier < tier_empire
+			max_military_strength <= root.var:arai_coalition_target.arai_coalition_max_member_strength
 			NOT = { this = root.var:arai_coalition_target }
 			NOT = { is_allied_to = root.var:arai_coalition_target }
 			NOT = { has_truce = root.var:arai_coalition_target }

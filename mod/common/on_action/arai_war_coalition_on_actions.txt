@@ -36,21 +36,21 @@ arai_on_offensive_war_won_ae = {
 				set_variable = { name = arai_ae value = 0 }
 			}
 
-			# Base AE by defeated defender's title tier
+			# Base AE by defeated defender's title tier (v2.1.0: requires sustained 3-4 conquest chain, never 1-2 normal wars)
 			if = {
 				limit = { scope:defender.primary_title.tier >= tier_empire }
-				change_variable = { name = arai_ae add = 48 }
-			}
-			else_if = {
-				limit = { scope:defender.primary_title.tier = tier_kingdom }
 				change_variable = { name = arai_ae add = 35 }
 			}
 			else_if = {
+				limit = { scope:defender.primary_title.tier = tier_kingdom }
+				change_variable = { name = arai_ae add = 24 }
+			}
+			else_if = {
 				limit = { scope:defender.primary_title.tier = tier_duchy }
-				change_variable = { name = arai_ae add = 22 }
+				change_variable = { name = arai_ae add = 15 }
 			}
 			else = {
-				change_variable = { name = arai_ae add = 12 }
+				change_variable = { name = arai_ae add = 8 }
 			}
 
 			# Extra alarm for unprovoked Conquest or Holy War CBs
@@ -63,7 +63,7 @@ arai_on_offensive_war_won_ae = {
 						}
 					}
 				}
-				change_variable = { name = arai_ae add = 10 }
+				change_variable = { name = arai_ae add = 6 }
 			}
 
 			# Cap AE at 120
@@ -88,9 +88,13 @@ arai_on_offensive_war_won_ae = {
 				}
 			}
 
-			# Immediately evaluate Coalition formation/expansion on the victory tick!
+			# Immediately evaluate Coalition formation/expansion if a true Kingdom+ (25+ realm) hegemon hits 60+ AE
 			if = {
-				limit = { var:arai_ae >= 40 }
+				limit = {
+					var:arai_ae >= 60
+					highest_held_title_tier >= tier_kingdom
+					realm_size >= 25
+				}
 				arai_evaluate_coalition_against_hegemon_effect = yes
 			}
 		}

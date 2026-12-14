@@ -1,12 +1,13 @@
-# Ambitious & Reactive AI v2.0.0 - EU4-Style Aggressive Expansion & Coalition Effects
+# Ambitious & Reactive AI v2.1.0 - EU4-Style Aggressive Expansion & Coalition Effects
 
 # Sync visible AE character modifiers with var:arai_ae (root = character)
+# v2.1.0 tiers: <30 clean | 30-59 Tier 1 Warning | 60-89 Tier 2 Coalition Eligible | 90+ Tier 3 Menace
 arai_sync_ae_modifiers_effect = {
 	if = {
 		limit = {
 			OR = {
 				NOT = { has_variable = arai_ae }
-				var:arai_ae < 20
+				var:arai_ae < 30
 			}
 		}
 		remove_character_modifier = arai_ae_tier_1
@@ -14,7 +15,7 @@ arai_sync_ae_modifiers_effect = {
 		remove_character_modifier = arai_ae_tier_3
 	}
 	else_if = {
-		limit = { var:arai_ae < 40 }
+		limit = { var:arai_ae < 60 }
 		remove_character_modifier = arai_ae_tier_2
 		remove_character_modifier = arai_ae_tier_3
 		if = {
@@ -23,8 +24,8 @@ arai_sync_ae_modifiers_effect = {
 		}
 	}
 	else_if = {
-		limit = { var:arai_ae < 70 }
-		# Notify player the first time they cross into Coalition-Eligible territory (>= 40 AE)
+		limit = { var:arai_ae < 90 }
+		# Notify player the first time they cross into Coalition-Eligible territory (>= 60 AE)
 		if = {
 			limit = {
 				is_ai = no
@@ -66,7 +67,7 @@ arai_sync_ae_modifiers_effect = {
 	}
 }
 
-# Form or expand an anti-hegemon Confederation against scope:hegemon (root = scope:hegemon)
+# Form or expand a tight, target-named anti-hegemon Confederation against scope:hegemon (root = scope:hegemon)
 arai_evaluate_coalition_against_hegemon_effect = {
 	if = {
 		limit = {
@@ -74,12 +75,14 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			is_alive = yes
 			is_landed = yes
 			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom
+			realm_size >= 25
 			has_variable = arai_ae
-			var:arai_ae >= 40
+			var:arai_ae >= 60
 		}
 		save_scope_as = hegemon
 
-		# Gather eligible independent neighboring / across-water AI rulers
+		# Gather eligible threatened, weaker, non-Empire neighboring AI rulers
 		every_neighboring_and_across_water_top_liege_realm_owner = {
 			limit = {
 				is_ai = yes
@@ -89,22 +92,31 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				is_confederation_member = no
 				is_imprisoned = no
 				highest_held_title_tier >= tier_county
+				highest_held_title_tier < tier_empire
+				max_military_strength <= scope:hegemon.arai_coalition_max_member_strength
 				NOT = { this = scope:hegemon }
 				NOT = { is_allied_to = scope:hegemon }
 				NOT = { has_truce = scope:hegemon }
 				NOT = { is_at_war_with = scope:hegemon }
 				opinion = { target = scope:hegemon value < 0 }
+				OR = {
+					has_opinion_modifier = {
+						modifier = arai_aggressive_expansion_opinion
+						target = scope:hegemon
+					}
+					opinion = { target = scope:hegemon value <= -25 }
+				}
 			}
 			add_to_list = arai_coalition_candidates
 		}
 
-		# Case A: Hegemon already has an active coalition -> invite eligible new members up to cap of 8
+		# Case A: Hegemon already has an active coalition -> invite eligible new members up to tight cap of 5
 		if = {
 			limit = {
 				exists = var:arai_active_coalition
 				var:arai_active_coalition = {
 					any_confederation_member = { count >= 1 }
-					any_confederation_member = { count < 8 }
+					any_confederation_member = { count < 5 }
 				}
 				any_in_list = {
 					list = arai_coalition_candidates
@@ -115,12 +127,12 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			ordered_in_list = {
 				list = arai_coalition_candidates
 				order_by = max_military_strength
-				max = 4
+				max = 3
 				save_scope_as = arai_new_member
 				if = {
 					limit = {
 						scope:existing_coalition = {
-							any_confederation_member = { count < 8 }
+							any_confederation_member = { count < 5 }
 						}
 					}
 					scope:existing_coalition = {
@@ -137,7 +149,7 @@ arai_evaluate_coalition_against_hegemon_effect = {
 					count >= 2
 				}
 				OR = {
-					# At least one anchor state has >= 15% of hegemon's military strength
+					# At least one anchor state has >= 20% of hegemon's military strength
 					any_in_list = {
 						list = arai_coalition_candidates
 						max_military_strength >= scope:hegemon.arai_coalition_min_anchor_strength
@@ -183,7 +195,7 @@ arai_evaluate_coalition_against_hegemon_effect = {
 					list = arai_coalition_candidates
 					limit = { NOT = { this = scope:coalition_founder } }
 					order_by = max_military_strength
-					max = 7
+					max = 4
 					save_scope_as = arai_founding_member
 					scope:formed_coalition = {
 						add_confederation_member = scope:arai_founding_member

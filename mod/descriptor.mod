@@ -1,4 +1,4 @@
-version="2.0.1"
+version="2.1.0"
 tags={
 	"Gameplay"
 	"Balance"
@@ -8,3 +8,4 @@ tags={
 name="Ambitious & Reactive AI"
 picture="thumbnail.png"
 supported_version="1.21.*"
+remote_file_id="3855532713"

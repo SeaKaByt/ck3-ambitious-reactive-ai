@@ -40,8 +40,10 @@ arai_on_yearly_ae_maintenance = {
 			limit = {
 				has_game_rule = arai_threat_coalition_on
 				is_independent_ruler = yes
+				highest_held_title_tier >= tier_kingdom
+				realm_size >= 25
 				has_variable = arai_ae
-				var:arai_ae >= 40
+				var:arai_ae >= 60
 			}
 			arai_evaluate_coalition_against_hegemon_effect = yes
 		}

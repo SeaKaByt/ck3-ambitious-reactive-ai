@@ -3,7 +3,7 @@
 > **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 `1.21 (Florin)` native engine systems, with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v2.0.1-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v2.1.0-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) (low-token quick-start & file map) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.
@@ -24,13 +24,13 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## Core Features (`v2.0.1`)
+## Core Features (`v2.1.0`)
 
-### 1. EU4-Style Aggressive Expansion (AE) & Native Confederation Coalitions (包圍網) — *Rebuilt in v2.0.0*
-- **Conquest-Driven AE (`on_war_won_attacker`)**: Winning offensive expansion wars generates Aggressive Expansion (`+12` County, `+22` Duchy, `+35` Kingdom, `+48` Empire, `+10` extra for Conquest/Holy Wars; civil/defensive wars generate `0` AE). Peaceful large realms are **never** unfairly coalitioned.
-- **Full Visibility & Feedback**: Rulers display visible AE tiers on their character sheet (**Aggressive Expansionist** `20–39`, **Infamous Conqueror** `40–69`, **Menace to the Realm** `70+`), neighbors receive a stacking decaying `Aggressive Expansion` opinion hit, and players receive instant interface alerts when crossing 40 AE or when a coalition forms/expands/dissolves.
-- **Native CK3 `1.21` Defensive Confederation (`arai_coalition`)**: Built directly on CK3 `1.21`'s `confederation_types` engine (not permanent alliances!). Attacking **any** coalition member automatically draws the entire coalition into the defensive war — while 3rd-party wars never drag them in.
-- **Real EU4 Counterplay & Decay**: Neighbors with a **truce**, **alliance**, or **positive opinion (`>= 0` to join, `>= +25` to leave)** cannot stay in the coalition. AE decays yearly (`-5` base, `-2` if Diplomacy `15+`, `-2` at peace), halves on succession, and the coalition dissolves automatically once AE cools below `25`.
+### 1. EU4-Style Aggressive Expansion (AE) & Target-Named Native Confederation Coalitions (包圍網) — *Refined in v2.1.0*
+- **Conquest-Driven AE (`on_war_won_attacker`)**: Winning offensive expansion wars generates Aggressive Expansion (`+8` County, `+15` Duchy, `+24` Kingdom, `+35` Empire, `+6` extra for Conquest/Holy Wars; civil/defensive wars generate `0` AE). Normal 1–2 war campaigns or peaceful large realms are **never** unfairly coalitioned.
+- **Crystal-Clear Visibility**: Rulers display visible AE tiers on their character sheet (**Aggressive Expansionist** `30–59`, **Infamous Conqueror** `60–89`, **Menace to the Realm** `90+`), and every coalition is dynamically named after its exact target (**`Anti-<Realm> Coalition`** / **`反<國名>包圍網`**) right on the map and diplomacy UI!
+- **Strict, Realistic Membership (`v2.1.0`)**: Only **Kingdom+ (`25+` realm size)** conquerors at **`60+` AE** trigger coalitions, and only **non-Empire, genuinely weaker (`<= 80%` strength)** alarmed neighbors (capped at **5 members**) can join — superpowers like Song China, HRE, or Byzantium never get pulled into confederation blobs.
+- **Real EU4 Counterplay & Decay**: Neighbors with a **truce**, **alliance**, or **positive opinion (`>= +25` to leave)** leave automatically. AE decays yearly (`-5` base, `-2` Diplomacy `15+`, `-2` at peace), halves on succession, and the coalition dissolves automatically once AE cools below `35`.
 
 ### 2. Dynastic Ambition, Realistic Marriage Politics & Proposal Quality Gate
 - **Bloodline Guarding**: AI protects male dynasty members, congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching — with realistic exceptions for landed Countess/Duchess/Queen consort matches plus non-linear Title Rarity prestige draws (Duke `+5`, King `+15`, Emperor `+30`, Hegemon `+40`) when offering close family.
