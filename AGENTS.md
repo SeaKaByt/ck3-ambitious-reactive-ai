@@ -1,0 +1,78 @@
+# AGENTS.md — Low-Token Developer Guide (`Ambitious & Reactive AI`)
+
+> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v2.0.1` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+> **Token Rule**: Never scan the whole vanilla `game/` folder or read unrelated mod files. Use the map below to open ONLY the 1–2 files you need.
+
+---
+
+## 1. Exact Local Paths
+
+| Purpose | Path |
+| --- | --- |
+| **Live Mod (edit here)** | `C:\Users\user\Documents\Paradox Interactive\Crusader Kings III\mod\ambitious_reactive_ai` |
+| **Launcher Descriptor** | `C:\Users\user\Documents\Paradox Interactive\Crusader Kings III\mod\ambitious_reactive_ai.mod` |
+| **Git Mirror (`mod/` subdir!)** | `C:\Users\user\.gemini\antigravity\scratch\ck3-ambitious-reactive-ai\mod\` |
+| **Vanilla CK3 `1.21.1.1`** | `D:\SteamLibrary\steamapps\common\Crusader Kings III\game\common\` |
+| **Game Error Log (check FIRST)** | `C:\Users\user\Documents\Paradox Interactive\Crusader Kings III\logs\error.log` |
+
+> **Repo layout rule**: All mod scripts live under `mod/` inside the git repo (`mod/common/`, `mod/localization/`, `mod/descriptor.mod`). Never mirror into the git repo root.
+
+---
+
+## 2. File Responsibility Map (Open Only What You Need)
+
+| File (under `common/` or `localization/`) | Responsibility |
+| --- | --- |
+| `confederation_types/arai_coalition_confederation.txt` | Native CK3 `1.21` defensive Confederation (`arai_coalition`): validity, truce/opinion rules, `member_would_join_war`, alerts |
+| `on_action/arai_war_coalition_on_actions.txt` | `on_war_won_attacker` AE gain + neighbor opinion + instant coalition trigger; `on_death` 50% AE inheritance |
+| `scripted_effects/arai_coalition_effects.txt` | `arai_sync_ae_modifiers_effect` (tier 1–3) + `arai_evaluate_coalition_against_hegemon_effect` |
+| `on_action/arai_yearly_on_actions.txt` | Yearly AE decay (`arai_on_yearly_ae_maintenance`), ally withdrawal, dynasty survival vows, opportunism, homeland defense |
+| `on_action/arai_unlanded_on_actions.txt` | Player auto-guardians trigger, unlanded meritocracy, safe talent leaving, restless claimants, adventurers |
+| `on_action/arai_combat_politics_on_actions.txt` | Post-battle defeat/victory vassal politics (era-scaled, wipe/personal command) |
+| `scripted_modifiers/z_arai_marriage_modifiers.txt` | Bloodline guarding, title rarity prestige, eugenics, rival houses, player proposal quality gate |
+| `script_values/z_arai_maa_values.txt` | Counter-recruiting MaA weights (non-allied neighbors `>= 40%` strength, zero `00_maa_types.txt` overwrite) |
+| `script_values/z_arai_cb_values.txt` | `O(1)` capital-core CB target valuation (`prosperity_level`, `has_special_district`, `1.21` Trade Goods) |
+| `script_values/arai_coalition_values.txt` | Dynamic thresholds (`arai_coalition_min_anchor_strength`, `arai_maa_threat_min_strength`, `arai_battle_scale_threshold`) |
+| `script_values/arai_guardian_values.txt` | CK3-accurate guardian scoring (`stat*2 + learning + intellect + same faith/culture + mentor traits`) |
+| `scripted_effects/arai_guardian_effects.txt` | `arai_assign_best_guardian_to_child` |
+| `modifiers/arai_ai_modifiers.txt` | Character modifiers (`arai_ae_tier_1/2/3`, battle/war/meritocracy modifiers) |
+| `opinion_modifiers/arai_opinion_modifiers.txt` | `arai_aggressive_expansion_opinion` (stacking), `arai_abandoned_ally_opinion`, `arai_forced_monastic_vows_opinion` |
+| `defines/ai/z_arai_ai_defines.txt` | Targeted `NAI` defines (`PERCENTAGE_INTO_WAR_CHEST = 0.55`, stationing, rejection delay) |
+| `game_rules/arai_game_rules.txt` | 11 independent Game Rules in dedicated `arai` tab |
+| `localization/english/arai_l_english.yml` | English loc (**UTF-8 with BOM** required) |
+| `localization/simp_chinese/arai_l_simp_chinese.yml` | **Traditional Chinese** loc (matches user's `[1.21.1]繁體中文` mod; **UTF-8 with BOM** required) |
+
+---
+
+## 3. CK3 `1.21 (Florin)` Engine Gotchas (Do Not Violate)
+
+- `development_level` was **REMOVED** → use `prosperity_level` (county scope: `40` medium / `60` good / `80` great).
+- `has_special_building` was **REMOVED** → use `has_special_district = yes` (province scope).
+- `add_building` on `province` scope **FAILS** → must be inside `district` scope (`random_built_regular_district` / `holding_district ?= {}`).
+- `tenet_monasticism` → invalid in `1.21`; use native `take_vows_available_trigger = yes` + partition law checks.
+- `independent_ruler_opinion` → invalid modifier key; use `general_opinion` or custom `opinion_modifiers`.
+- **Zero `.gui`, `00_maa_types.txt`, or CB file overwrites.** Load **below** More Interactive Vassals (`2712590542`).
+
+---
+
+## 4. Low-Token 3-Step Dev Workflow
+
+1. **Verify before editing (bounded lookup, max 15 lines)**:
+   ```powershell
+   # Check live error.log for any arai_ errors first:
+   Get-Content "$env:USERPROFILE\Documents\Paradox Interactive\Crusader Kings III\logs\error.log" | Select-String "arai_" | Select-Object -First 15
+   # Verify any vanilla CK3 1.21 trigger/effect before using it:
+   Select-String "D:\SteamLibrary\steamapps\common\Crusader Kings III\game\common\scripted_triggers\*.txt" -Pattern "<trigger_name>" | Select-Object -First 10
+   ```
+2. **Edit live mod files** (follow [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md): native systems first, visible UI + counterplay, event-driven hooks, no flat-number era assumptions). Update both `descriptor.mod` and `../ambitious_reactive_ai.mod` when bumping versions.
+3. **Validate & sync to git repo (`mod/`) before finishing**:
+   ```powershell
+   $m='C:\Users\user\Documents\Paradox Interactive\Crusader Kings III\mod\ambitious_reactive_ai'
+   $r='C:\Users\user\.gemini\antigravity\scratch\ck3-ambitious-reactive-ai'
+   Get-ChildItem "$m\common" -Filter *.txt -Recurse | ForEach-Object { $o=0;$c=0; Get-Content $_ | ForEach-Object { $s=($_ -split '#',2)[0]; $o+=([regex]::Matches($s,'\{')).Count; $c+=([regex]::Matches($s,'\}')).Count }; if($o -ne $c){ throw "Brace mismatch: $_ ($o/$c)" } }
+   if (Get-ChildItem "$m\common" -Filter *.txt -Recurse | Select-String "development_level|has_special_building") { throw "Banned pre-1.21 trigger found!" }
+   Get-ChildItem "$m\localization" -Filter *.yml -Recurse | ForEach-Object { $b=[IO.File]::ReadAllBytes($_); if($b[0]-ne 0xEF -or $b[1]-ne 0xBB -or $b[2]-ne 0xBF){ throw "Missing UTF-8 BOM: $_" } }
+   robocopy "$m\common" "$r\mod\common" /MIR /NFL /NDL /NJH /NJS | Out-Null
+   robocopy "$m\localization" "$r\mod\localization" /MIR /NFL /NDL /NJH /NJS | Out-Null
+   Copy-Item "$m\descriptor.mod" "$r\mod\descriptor.mod" -Force
+   ```

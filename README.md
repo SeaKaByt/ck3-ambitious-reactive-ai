@@ -6,7 +6,7 @@
 [![Version](https://img.shields.io/badge/Release-v2.0.1-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **For Contributors & AI Agents**: Read [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.
+> **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) (low-token quick-start & file map) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.
 
 ---
 
@@ -24,7 +24,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## Core Features (`v2.0.0`)
+## Core Features (`v2.0.1`)
 
 ### 1. EU4-Style Aggressive Expansion (AE) & Native Confederation Coalitions (包圍網) — *Rebuilt in v2.0.0*
 - **Conquest-Driven AE (`on_war_won_attacker`)**: Winning offensive expansion wars generates Aggressive Expansion (`+12` County, `+22` Duchy, `+35` Kingdom, `+48` Empire, `+10` extra for Conquest/Holy Wars; civil/defensive wars generate `0` AE). Peaceful large realms are **never** unfairly coalitioned.
@@ -42,7 +42,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - Uses universal `base_type` checks (zero overwrite of `00_maa_types.txt`), so **third-party unit packs work automatically**.
 
 ### 4. Contested High-Value Prizes & CK3 `1.21` Trade-Good Resource Wars
-- **Fast `O(1)` Capital-Core Valuation**: Evaluates defender capitals for special buildings/mines, high development (`22+`/`35+`), fertile farmlands/floodplains, wealthy income (`15+/mo`), rare luxury Trade Goods (**Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry**), and missing strategic military goods (**Iron & Horses**) without late-game full-realm loop lag.
+- **Fast `O(1)` Capital-Core Valuation**: Evaluates defender capitals for special districts/mines (`has_special_district`), high prosperity (`40+`/`60+`, CK3 `1.21` `prosperity_level`), fertile farmlands/floodplains, wealthy income (`15+/mo`), rare luxury Trade Goods (**Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry**), and missing strategic military goods (**Iron & Horses**) without late-game full-realm loop lag.
 - **Homeland Protection**: Rulers holding prized capital cores proactively seek defensive alliances (`+25`) and gain *Defending the Crown Jewels* resolve when invaded.
 
 ### 5. AI Eugenics & CK3-Accurate Weighted Guardian Assignment

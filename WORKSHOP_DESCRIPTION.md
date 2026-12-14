@@ -1,14 +1,14 @@
-[h1]Ambitious & Reactive AI (v2.0.0 — EU4 Coalition & Native Rules Overhaul)[/h1]
+[h1]Ambitious & Reactive AI (v2.0.1 — EU4 Coalition & Native Rules Overhaul)[/h1]
 [b]Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 1.21 native engine systems, with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules in their own dedicated tab.[/b]
 
 Vanilla CK3 AI is often too passive: rulers casually give away genius kinsmen in matrilineal marriages, let unrelated foreign lowborns marry noble daughters for zero benefit, never recruit counter-units against your Men-at-Arms spam, ignore high-value trade-good centers, never form real defensive coalitions against rapid conquerors, and treat capable unlanded courtiers like disposable tools.
 
 [b]Ambitious & Reactive AI (ARAI)[/b] upgrades AI behavior purely through native CK3 1.21 scripts and engine systems — no free gold, no free troops, no artificial stat buffs.
 
-[h2]What's New in v2.0.0[/h2]
+[h2]What's New in v2.0.0 – v2.0.1[/h2]
 [list]
 [*] [b]Brand-New EU4-Style Aggressive Expansion (AE) × Native CK3 1.21 Confederation Coalitions[/b]: Replaced static size-based alliances with true conquest-driven AE (visible on your character sheet at 20 / 40 / 70+ AE), stacking neighbor AE opinion hits, instant coalition formation on conquest victory using CK3 1.21's native defensive [i]Confederation[/i] system (attacking 1 member pulls in the whole coalition; 3rd-party wars never drag them in), full EU4 counterplay (truces, alliances, improving opinion to +25, yearly decay, and succession reset), and clear interface alerts!
-[*] [b]Full Native-Rule Audit & Polish[/b]: Dynasty Survival now checks actual Partition succession laws and native [i]take_vows_available_trigger[/i] with real piety/opinion costs; Unlanded Talent migration never breaks marriages, wards, dynasties, or heirs; Auto-Guardians use CK3's true education formula (same faith/culture priority, Genius/Intelligent traits, primary stat × 2 + Learning, avoiding toxic traits); Ally Withdrawal respects war score (<50%) & family/friend ties and pays real Prestige/Opinion penalties; Counter-MaA ignores allies and trivial neighbors; Post-Battle Politics scales dynamically with realm strength; CB valuation uses fast O(1) capital-core checks; War Chest balanced to 0.55 for healthy peacetime growth.
+[*] [b]Full Native-Rule Audit & CK3 1.21 Engine Fixes (v2.0.1)[/b]: Replaced removed pre-1.21 triggers with native CK3 1.21 [i]prosperity_level[/i] and [i]has_special_district[/i] (zero error.log lines!). Dynasty Survival now checks actual Partition succession laws and native [i]take_vows_available_trigger[/i] with real piety/opinion costs; Unlanded Talent migration never breaks marriages, wards, dynasties, or heirs; Auto-Guardians use CK3's true education formula (same faith/culture priority, Genius/Intelligent traits, primary stat × 2 + Learning, avoiding toxic traits); Ally Withdrawal respects war score (<50%) & family/friend ties and pays real Prestige/Opinion penalties; Counter-MaA ignores allies and trivial neighbors; Post-Battle Politics scales dynamically with realm strength; CB valuation uses fast O(1) capital-core checks; War Chest balanced to 0.55 for healthy peacetime growth.
 [/list]
 
 [h2]Core Features (All Toggleable in the Dedicated "Ambitious & Reactive AI" Game Rules Tab)[/h2]
