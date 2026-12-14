@@ -207,12 +207,12 @@ marriage_ai_accept_succession_modifier = {
 			}
 		}
 		add = {
-			value = -35
+			value = -20
 			if = {
 				limit = { has_game_rule = arai_dynastic_ambition_strict }
-				subtract = 25
+				subtract = 30
 			}
-			# Ambitious, Arrogant, Stubborn, or Dynasty Head fiercely guards bloodline
+			# Ambitious, Arrogant, Stubborn, or Dynasty Head guards bloodline
 			if = {
 				limit = {
 					scope:recipient = {
@@ -224,14 +224,14 @@ marriage_ai_accept_succession_modifier = {
 						}
 					}
 				}
-				subtract = 25
+				subtract = 15
 			}
 			# High Dynasty Splendor
 			if = {
 				limit = {
 					scope:recipient.dynasty = { dynasty_prestige_level >= 3 }
 				}
-				subtract = 20
+				subtract = 10
 			}
 			# Stop effortless congenital/eugenics & talent farming
 			if = {
@@ -253,7 +253,7 @@ marriage_ai_accept_succession_modifier = {
 						}
 					}
 				}
-				subtract = 25
+				subtract = 15
 			}
 			# Nuance: Older (32+) or humble/content unlanded non-heir kinsmen are slightly less rigid
 			if = {
@@ -276,7 +276,7 @@ marriage_ai_accept_succession_modifier = {
 
 	#####################################
 	# ARAI PILLAR 1A-2: REALISTIC EXCEPTION — UNLANDED NOBLE MARRYING A LANDED FEMALE RULER / HIGH FEMALE HEIR
-	# An unlanded younger noble son WILL consider matrilineal marriage to become consort of a landed Duchess/Queen!
+	# An unlanded younger noble son WILL consider matrilineal marriage to become consort of a landed Countess/Duchess/Queen!
 	#####################################
 	modifier = {
 		NOT = { has_game_rule = arai_dynastic_ambition_off }
@@ -295,17 +295,32 @@ marriage_ai_accept_succession_modifier = {
 			OR = {
 				AND = {
 					is_ruler = yes
-					primary_title.tier >= tier_duchy
+					primary_title.tier >= tier_county
 				}
 				AND = {
 					exists = liege
 					is_primary_heir_of = liege
-					liege = { primary_title.tier >= tier_kingdom }
+					liege = { primary_title.tier >= tier_duchy }
 				}
 			}
 		}
 		add = {
-			value = 40
+			value = 25
+			if = {
+				limit = {
+					scope:secondary_actor = {
+						OR = {
+							primary_title.tier >= tier_duchy
+							AND = {
+								exists = liege
+								is_primary_heir_of = liege
+								liege = { primary_title.tier >= tier_kingdom }
+							}
+						}
+					}
+				}
+				add = 15
+			}
 			if = {
 				limit = {
 					scope:secondary_actor = {
@@ -323,6 +338,46 @@ marriage_ai_accept_succession_modifier = {
 			}
 		}
 		desc = arai_consort_opportunity_reason
+	}
+
+	#####################################
+	# ARAI PILLAR 1A-3: TITLE RARITY PRESTIGE DRAW
+	# Rare high titles (King, Emperor, Hegemon) carry non-linear prestige when marrying their own close family!
+	#####################################
+	modifier = {
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+		}
+		scope:puppet_or_actor = {
+			is_ruler = yes
+			primary_title.tier >= tier_duchy
+		}
+		scope:secondary_actor = {
+			OR = {
+				this = scope:puppet_or_actor
+				is_close_family_of = scope:puppet_or_actor
+			}
+		}
+		add = {
+			if = {
+				limit = { scope:puppet_or_actor = { highest_held_title_tier >= tier_hegemony } }
+				value = 40
+			}
+			else_if = {
+				limit = { scope:puppet_or_actor = { highest_held_title_tier = tier_empire } }
+				value = 30
+			}
+			else_if = {
+				limit = { scope:puppet_or_actor = { highest_held_title_tier = tier_kingdom } }
+				value = 15
+			}
+			else = {
+				value = 5
+			}
+		}
+		desc = arai_title_rarity_prestige_reason
 	}
 
 	#####################################

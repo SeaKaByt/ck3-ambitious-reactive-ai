@@ -3,7 +3,7 @@
 > **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v1.6.3-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v1.6.4-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
@@ -22,10 +22,10 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## Core Features (`v1.6.3`)
+## Core Features (`v1.6.4`)
 
 ### 1. Dynastic Ambition, Realistic Marriage Politics & Proposal Quality Gate
-- **Bloodline Guarding**: AI protects male dynasty members (not just 1st–3rd heirs), congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching — with realistic exceptions when an unlanded noble son is offered a prestigious consort match with a landed Duchess/Queen/high female heir (or is 32+ / Humble / Content).
+- **Bloodline Guarding**: AI protects male dynasty members (not just 1st–3rd heirs), congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching — with realistic exceptions for landed Countess/Duchess/Queen consort matches plus non-linear Title Rarity prestige draws (Duke +5, King +15, Emperor +30, Hegemon +40) when offering close family (or is 32+ / Humble / Content).
 - **No Unrelated Foreign Lowborn Exploits**: Foreign rulers can no longer dump unrelated unlanded lowborns with zero alliance value onto noble daughters.
 - **Dynastic Expansion, Rival Great Houses & Grudges**: Prestigious/ambitious houses resist marrying daughters patrilineally to lesser realms; neighboring top-splendor kings/emperors compete; wronged dynasties remember rivals and disputed claims.
 - **AI-to-Player Proposal Quality Gate**: Drastically reduces absurd marriage spam sent to players (36-month rejection cooldown + AI only bothers proposing to players when offering an equal/higher-tier alliance, Tier 2–3 congenital traits, or favorable dynasty lineality).

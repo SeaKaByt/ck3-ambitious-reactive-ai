@@ -112,3 +112,4 @@
  arai_defending_crown_jewel:0 "Defending the Crown Jewels"
  arai_defending_crown_jewel_desc:0 "Determined to protect prized mines, trade hubs, and wealthy homelands from foreign conquest."
  arai_unworthy_proposal_to_player_reason:0 "Offer brings no compelling advantage to you: $VALUE|=+0$"
+ arai_title_rarity_prestige_reason:0 "Prestige of [puppet_or_actor.GetPrimaryTitle.GetNameNoTier] rank: $VALUE|=+0$"
