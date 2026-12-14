@@ -1,0 +1,213 @@
+# Ambitious & Reactive AI v2.0.0 - EU4-Style Aggressive Expansion & Coalition Effects
+
+# Sync visible AE character modifiers with var:arai_ae (root = character)
+arai_sync_ae_modifiers_effect = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = arai_ae }
+				var:arai_ae < 20
+			}
+		}
+		remove_character_modifier = arai_ae_tier_1
+		remove_character_modifier = arai_ae_tier_2
+		remove_character_modifier = arai_ae_tier_3
+	}
+	else_if = {
+		limit = { var:arai_ae < 40 }
+		remove_character_modifier = arai_ae_tier_2
+		remove_character_modifier = arai_ae_tier_3
+		if = {
+			limit = { NOT = { has_character_modifier = arai_ae_tier_1 } }
+			add_character_modifier = { modifier = arai_ae_tier_1 }
+		}
+	}
+	else_if = {
+		limit = { var:arai_ae < 70 }
+		# Notify player the first time they cross into Coalition-Eligible territory (>= 40 AE)
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_character_modifier = arai_ae_tier_2 }
+				NOT = { has_character_modifier = arai_ae_tier_3 }
+			}
+			send_interface_message = {
+				type = msg_joined_confederation
+				title = arai_msg_ae_threshold_title
+				desc = arai_msg_ae_threshold_desc
+			}
+		}
+		remove_character_modifier = arai_ae_tier_1
+		remove_character_modifier = arai_ae_tier_3
+		if = {
+			limit = { NOT = { has_character_modifier = arai_ae_tier_2 } }
+			add_character_modifier = { modifier = arai_ae_tier_2 }
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_character_modifier = arai_ae_tier_2 }
+				NOT = { has_character_modifier = arai_ae_tier_3 }
+			}
+			send_interface_message = {
+				type = msg_joined_confederation
+				title = arai_msg_ae_threshold_title
+				desc = arai_msg_ae_threshold_desc
+			}
+		}
+		remove_character_modifier = arai_ae_tier_1
+		remove_character_modifier = arai_ae_tier_2
+		if = {
+			limit = { NOT = { has_character_modifier = arai_ae_tier_3 } }
+			add_character_modifier = { modifier = arai_ae_tier_3 }
+		}
+	}
+}
+
+# Form or expand an anti-hegemon Confederation against scope:hegemon (root = scope:hegemon)
+arai_evaluate_coalition_against_hegemon_effect = {
+	if = {
+		limit = {
+			has_game_rule = arai_threat_coalition_on
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			has_variable = arai_ae
+			var:arai_ae >= 40
+		}
+		save_scope_as = hegemon
+
+		# Gather eligible independent neighboring / across-water AI rulers
+		every_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_ai = yes
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				is_confederation_member = no
+				is_imprisoned = no
+				highest_held_title_tier >= tier_county
+				NOT = { this = scope:hegemon }
+				NOT = { is_allied_to = scope:hegemon }
+				NOT = { has_truce = scope:hegemon }
+				NOT = { is_at_war_with = scope:hegemon }
+				opinion = { target = scope:hegemon value < 0 }
+			}
+			add_to_list = arai_coalition_candidates
+		}
+
+		# Case A: Hegemon already has an active coalition -> invite eligible new members up to cap of 8
+		if = {
+			limit = {
+				exists = var:arai_active_coalition
+				var:arai_active_coalition = {
+					any_confederation_member = { count >= 1 }
+					any_confederation_member = { count < 8 }
+				}
+				any_in_list = {
+					list = arai_coalition_candidates
+					count >= 1
+				}
+			}
+			var:arai_active_coalition = { save_scope_as = existing_coalition }
+			ordered_in_list = {
+				list = arai_coalition_candidates
+				order_by = max_military_strength
+				max = 4
+				save_scope_as = arai_new_member
+				if = {
+					limit = {
+						scope:existing_coalition = {
+							any_confederation_member = { count < 8 }
+						}
+					}
+					scope:existing_coalition = {
+						add_confederation_member = scope:arai_new_member
+					}
+				}
+			}
+		}
+		# Case B: No active coalition yet -> form a new native Confederation if deterrence is realistic
+		else_if = {
+			limit = {
+				any_in_list = {
+					list = arai_coalition_candidates
+					count >= 2
+				}
+				OR = {
+					# At least one anchor state has >= 15% of hegemon's military strength
+					any_in_list = {
+						list = arai_coalition_candidates
+						max_military_strength >= scope:hegemon.arai_coalition_min_anchor_strength
+					}
+					# Or at least 3 independent neighbors band together
+					any_in_list = {
+						list = arai_coalition_candidates
+						count >= 3
+					}
+				}
+			}
+			ordered_in_list = {
+				list = arai_coalition_candidates
+				order_by = max_military_strength
+				max = 1
+				save_scope_as = coalition_founder
+			}
+
+			scope:coalition_founder = {
+				create_confederation = {
+					name = arai_coalition_name
+					type = confederation_type:arai_coalition
+				}
+			}
+
+			scope:new_confederation ?= {
+				set_coa = scope:coalition_founder.primary_title
+				set_variable = {
+					name = arai_coalition_target
+					value = scope:hegemon
+				}
+				# Suppress individual join spam during initial founding batch; send 1 unified formed alert instead
+				set_variable = {
+					name = arai_suppress_join_alert
+					value = yes
+				}
+				save_scope_as = formed_coalition
+			}
+
+			if = {
+				limit = { exists = scope:formed_coalition }
+				ordered_in_list = {
+					list = arai_coalition_candidates
+					limit = { NOT = { this = scope:coalition_founder } }
+					order_by = max_military_strength
+					max = 7
+					save_scope_as = arai_founding_member
+					scope:formed_coalition = {
+						add_confederation_member = scope:arai_founding_member
+					}
+				}
+				scope:formed_coalition = {
+					remove_variable = arai_suppress_join_alert
+				}
+				scope:hegemon = {
+					set_variable = {
+						name = arai_active_coalition
+						value = scope:formed_coalition
+					}
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = msg_joined_confederation
+							title = arai_msg_coalition_formed_title
+							desc = arai_msg_coalition_formed_desc
+							left_icon = scope:coalition_founder
+						}
+					}
+				}
+			}
+		}
+	}
+}

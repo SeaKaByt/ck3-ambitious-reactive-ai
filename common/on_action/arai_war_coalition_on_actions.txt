@@ -1,0 +1,143 @@
+# Ambitious & Reactive AI v2.0.0 - Event-Driven Aggressive Expansion & Coalition Hooks
+# Hooks on_war_won_attacker and on_death additively (ZERO vanilla overwrite).
+
+on_war_won_attacker = {
+	on_actions = {
+		arai_on_offensive_war_won_ae
+	}
+}
+
+on_death = {
+	on_actions = {
+		arai_on_ruler_death_ae_inheritance
+	}
+}
+
+# Add EU4-style Aggressive Expansion immediately when an independent ruler wins an offensive war
+arai_on_offensive_war_won_ae = {
+	trigger = {
+		has_game_rule = arai_threat_coalition_on
+		exists = scope:attacker
+		exists = scope:defender
+		exists = scope:war
+		scope:war = { using_civil_war_cb_trigger = no }
+		scope:attacker = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+		}
+		scope:attacker.top_liege != scope:defender.top_liege
+	}
+
+	effect = {
+		scope:attacker = {
+			if = {
+				limit = { NOT = { has_variable = arai_ae } }
+				set_variable = { name = arai_ae value = 0 }
+			}
+
+			# Base AE by defeated defender's title tier
+			if = {
+				limit = { scope:defender.primary_title.tier >= tier_empire }
+				change_variable = { name = arai_ae add = 48 }
+			}
+			else_if = {
+				limit = { scope:defender.primary_title.tier = tier_kingdom }
+				change_variable = { name = arai_ae add = 35 }
+			}
+			else_if = {
+				limit = { scope:defender.primary_title.tier = tier_duchy }
+				change_variable = { name = arai_ae add = 22 }
+			}
+			else = {
+				change_variable = { name = arai_ae add = 12 }
+			}
+
+			# Extra alarm for unprovoked Conquest or Holy War CBs
+			if = {
+				limit = {
+					scope:war = {
+						OR = {
+							using_conquest_cb_trigger = yes
+							using_non_ghw_holy_war_cb_trigger = yes
+						}
+					}
+				}
+				change_variable = { name = arai_ae add = 10 }
+			}
+
+			# Cap AE at 120
+			if = {
+				limit = { var:arai_ae > 120 }
+				set_variable = { name = arai_ae value = 120 }
+			}
+
+			# Sync visible AE character modifier (tier 1 / 2 / 3)
+			arai_sync_ae_modifiers_effect = yes
+
+			# Neighbors immediately react with decaying Aggressive Expansion opinion penalty
+			every_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					NOT = { this = scope:attacker }
+					NOT = { this = scope:defender }
+					NOT = { is_allied_to = scope:attacker }
+				}
+				add_opinion = {
+					target = scope:attacker
+					modifier = arai_aggressive_expansion_opinion
+				}
+			}
+
+			# Immediately evaluate Coalition formation/expansion on the victory tick!
+			if = {
+				limit = { var:arai_ae >= 40 }
+				arai_evaluate_coalition_against_hegemon_effect = yes
+			}
+		}
+	}
+}
+
+# On succession, carry over 50% of notorious AE to the primary heir (if >= 15) and reset old coalition pointer
+arai_on_ruler_death_ae_inheritance = {
+	trigger = {
+		has_variable = arai_ae
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = primary_heir
+				primary_heir = {
+					is_alive = yes
+				}
+				var:arai_ae >= 30
+			}
+			save_scope_value_as = {
+				name = inherited_ae
+				value = {
+					value = var:arai_ae
+					multiply = 0.5
+				}
+			}
+			primary_heir = {
+				if = {
+					limit = { NOT = { has_variable = arai_ae } }
+					set_variable = { name = arai_ae value = scope:inherited_ae }
+				}
+				else = {
+					change_variable = { name = arai_ae add = scope:inherited_ae }
+				}
+				if = {
+					limit = { var:arai_ae > 120 }
+					set_variable = { name = arai_ae value = 120 }
+				}
+				arai_sync_ae_modifiers_effect = yes
+			}
+		}
+		remove_variable = arai_ae
+		if = {
+			limit = { has_variable = arai_active_coalition }
+			remove_variable = arai_active_coalition
+		}
+	}
+}

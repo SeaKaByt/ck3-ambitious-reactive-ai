@@ -1,0 +1,23 @@
+# Ambitious & Reactive AI v2.0.0 - Opinion Modifiers
+
+# Neighbors' alarm when a ruler wins offensive expansion wars (EU4-style Aggressive Expansion)
+arai_aggressive_expansion_opinion = {
+	opinion = -15
+	years = 10
+	decaying = yes
+	stacking = yes
+}
+
+# Real diplomatic penalty when a secondary ally withdraws mid-war
+arai_abandoned_ally_opinion = {
+	opinion = -30
+	years = 10
+	decaying = yes
+}
+
+# Resentment when a ruler pressures an adult son into taking monastic vows
+arai_forced_monastic_vows_opinion = {
+	opinion = -25
+	years = 15
+	decaying = yes
+}

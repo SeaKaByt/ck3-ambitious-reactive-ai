@@ -1,0 +1,287 @@
+﻿# Ambitious & Reactive AI v2.0.0 - Additive Yearly Pulses
+# Uses on_actions = { ... } append pattern (ZERO overwrite of yearly_on_actions.txt).
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_ae_maintenance
+		arai_on_yearly_ai_pulse
+	}
+}
+
+# Runs for BOTH player and AI landed rulers with Aggressive Expansion (AE decay + coalition re-evaluation)
+arai_on_yearly_ae_maintenance = {
+	trigger = {
+		has_variable = arai_ae
+		is_alive = yes
+		is_landed = yes
+	}
+
+	effect = {
+		# Base yearly AE decay (-5), faster for skilled diplomats (-2) and peaceful rulers (-2)
+		change_variable = { name = arai_ae subtract = 5 }
+		if = {
+			limit = { diplomacy >= 15 }
+			change_variable = { name = arai_ae subtract = 2 }
+		}
+		if = {
+			limit = { is_at_war = no }
+			change_variable = { name = arai_ae subtract = 2 }
+		}
+
+		if = {
+			limit = { var:arai_ae <= 0 }
+			remove_variable = arai_ae
+		}
+
+		arai_sync_ae_modifiers_effect = yes
+
+		# Re-evaluate coalition formation/expansion (e.g. when a neighbor's truce expires)
+		if = {
+			limit = {
+				has_game_rule = arai_threat_coalition_on
+				is_independent_ruler = yes
+				has_variable = arai_ae
+				var:arai_ae >= 40
+			}
+			arai_evaluate_coalition_against_hegemon_effect = yes
+		}
+	}
+}
+
+# Root = playable AI ruler
+arai_on_yearly_ai_pulse = {
+	trigger = {
+		is_ai = yes
+		is_landed = yes
+		is_adult = yes
+		primary_title.tier >= tier_county
+	}
+
+	effect = {
+		#####################################
+		# 1. SMART HEIR EDUCATION (uses CK3-accurate weighted guardian scoring)
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_eugenics_education_on
+				exists = primary_heir
+				primary_heir = {
+					age >= 6
+					age <= 14
+					is_alive = yes
+					is_imprisoned = no
+					num_of_relation_guardian = 0
+					OR = {
+						is_courtier_of = root
+						host = root
+					}
+				}
+			}
+			primary_heir = { save_scope_as = arai_ward }
+			arai_assign_best_guardian_to_child = yes
+		}
+
+		#####################################
+		# 2. REALISTIC ALLY SELF-PRESERVATION (MID-WAR WITHDRAWAL WITH REAL PENALTIES)
+		# Only withdraws from secondary offensive wars that are NOT already nearly won (< 50% war score),
+		# never abandons close family / friends, and pays prestige + opinion cost for breaking oath!
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_ally_realism_on
+				is_at_war = yes
+				OR = {
+					# Homeland under defensive attack while fighting >= 2 wars
+					AND = {
+						any_character_war = { count >= 2 }
+						any_character_war = {
+							primary_defender = root
+						}
+					}
+					# Deeply bankrupt secondary ally (tier-scaled!) without strong honor traits
+					AND = {
+						NOT = { has_trait = brave }
+						NOT = { has_trait = just }
+						NOT = { has_trait = honest }
+						OR = {
+							AND = { primary_title.tier = tier_county gold < -150 }
+							AND = { primary_title.tier = tier_duchy gold < -300 }
+							AND = { primary_title.tier = tier_kingdom gold < -500 }
+							AND = { primary_title.tier >= tier_empire gold < -800 }
+						}
+					}
+				}
+			}
+			every_character_war = {
+				limit = {
+					NOT = { primary_attacker = root }
+					NOT = { primary_defender = root }
+					is_attacker = root
+					attacker_war_score < 50
+					primary_attacker = {
+						NOT = { is_close_family_of = root }
+						NOT = { has_relation_friend = root }
+						NOT = { has_relation_best_friend = root }
+					}
+				}
+				primary_attacker = { save_scope_as = arai_war_leader }
+				root = { save_scope_as = arai_withdrawing_ally }
+				remove_participant = root
+				root = { add_prestige = -150 }
+				scope:arai_war_leader = {
+					add_opinion = {
+						target = scope:arai_withdrawing_ally
+						modifier = arai_abandoned_ally_opinion
+					}
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = msg_war_ally_removed
+							title = arai_ally_withdrew_title
+							desc = arai_ally_withdrew_desc
+							left_icon = scope:arai_withdrawing_ally
+						}
+					}
+				}
+			}
+		}
+
+		#####################################
+		# 3. DYNASTY SURVIVAL (RESPECTS PARTITION SUCCESSION & NATIVE take_vows_available_trigger)
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_dynasty_survival_on
+				is_at_war = no
+				primary_title.tier >= tier_duchy
+				piety >= 100
+				take_vows_available_trigger = yes
+				OR = {
+					has_realm_law = confederate_partition_succession_law
+					has_realm_law = partition_succession_law
+					has_realm_law = high_partition_succession_law
+					has_realm_law = clan_antagonistic_partition_succession_law
+					has_realm_law = clan_competitive_partition_succession_law
+				}
+				OR = {
+					has_trait = ambitious
+					learning >= 12
+					stewardship >= 14
+				}
+				any_child = {
+					count >= 3
+					is_male = yes
+					is_alive = yes
+					is_adult = yes
+					NOT = { has_trait = devoted }
+				}
+			}
+			random_child = {
+				limit = {
+					is_male = yes
+					is_alive = yes
+					is_adult = yes
+					is_landed = no
+					is_married = no
+					is_imprisoned = no
+					NOT = { this = root.primary_heir }
+					NOT = { has_trait = devoted }
+					NOT = { has_trait = ambitious }
+					NOT = { has_trait = cynical }
+					NOT = { has_trait = arrogant }
+					OR = {
+						has_trait = content
+						has_trait = humble
+						has_trait = zealous
+						has_trait = shy
+						learning >= 12
+					}
+				}
+				add_trait = devoted
+				add_opinion = {
+					target = root
+					modifier = arai_forced_monastic_vows_opinion
+				}
+				root = { add_piety = -50 }
+			}
+		}
+
+		#####################################
+		# 4. OPPORTUNISTIC WARFARE & WAR ECONOMY DISCIPLINE
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_opportunism_on
+				is_independent_ruler = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						gold < -150
+						any_character_war = { count >= 2 }
+					}
+				}
+				remove_character_modifier = arai_opportunistic_ambition
+				add_character_modifier = {
+					modifier = arai_war_exhaustion_caution
+					days = 365
+				}
+			}
+			else_if = {
+				limit = {
+					is_at_war = no
+					gold >= 100
+					NOT = { has_trait = content }
+					NOT = { has_trait = craven }
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { is_allied_to = root }
+						NOT = { has_truce = root }
+						OR = {
+							is_at_war = yes
+							is_adult = no
+							gold < -100
+						}
+						max_military_strength <= {
+							value = root.max_military_strength
+							multiply = 1.15
+						}
+					}
+				}
+				remove_character_modifier = arai_war_exhaustion_caution
+				add_character_modifier = {
+					modifier = arai_opportunistic_ambition
+					days = 365
+				}
+			}
+		}
+
+		#####################################
+		# 5. HIGH-VALUE HOMELAND DEFENSE RESOLVE
+		# Checks capital core first for fast, accurate homeland defense resolve.
+		#####################################
+		if = {
+			limit = {
+				has_game_rule = arai_high_value_targets_on
+				is_at_war = yes
+				any_character_war = { primary_defender = root }
+				exists = capital_county
+				capital_county = {
+					OR = {
+						development_level >= 25
+						any_county_province = { has_special_building = yes }
+						has_potential_for_trade_good = trade_good_type:trade_good_gold
+						has_potential_for_trade_good = trade_good_type:trade_good_silver
+						has_potential_for_trade_good = trade_good_type:trade_good_gems
+						has_potential_for_trade_good = trade_good_type:trade_good_silk
+						has_potential_for_trade_good = trade_good_type:trade_good_spices
+						has_potential_for_trade_good = trade_good_type:trade_good_jade
+					}
+				}
+			}
+			add_character_modifier = {
+				modifier = arai_defending_crown_jewel
+				days = 365
+			}
+		}
+	}
+}

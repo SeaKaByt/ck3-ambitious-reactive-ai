@@ -1,0 +1,89 @@
+# Ambitious & Reactive AI v2.0.0 - Native CK3 1.21 Anti-Hegemon Coalition Confederation
+# Uses CK3 1.21's native confederation_types engine (defensive-only pact, native diplomacy UI icon,
+# automatic dissolution when AE decays or target falls, and automatic member removal on truce/alliance/opinion).
+
+arai_coalition = {
+	diplomatic_icon_frame_index = 5
+
+	confederation_base = character
+
+	# Dissolve the coalition if fewer than 2 members remain, or the hegemon dies / loses independence / cools down below 25 AE
+	is_valid_confederation = {
+		any_confederation_member = { count > 1 }
+		exists = var:arai_coalition_target
+		var:arai_coalition_target = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			has_variable = arai_ae
+			var:arai_ae >= 25
+		}
+	}
+
+	# EU4 membership rules: must be independent, not the target, no alliance, no truce, and opinion < +25 (or actively fighting target)
+	is_valid_member_character = {
+		exists = root.var:arai_coalition_target
+		scope:character = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			NOT = { this = root.var:arai_coalition_target }
+			NOT = { is_allied_to = root.var:arai_coalition_target }
+			NOT = { has_truce = root.var:arai_coalition_target }
+			OR = {
+				is_at_war_with = root.var:arai_coalition_target
+				opinion = { target = root.var:arai_coalition_target value < 25 }
+			}
+		}
+	}
+
+	# Defensive-only pact strictly against the coalition target (vanilla war_on_actions.txt evaluates this automatically!)
+	member_would_join_war = {
+		exists = var:arai_coalition_target
+		scope:enemy = var:arai_coalition_target
+	}
+
+	on_member_character_joined = {
+		save_scope_as = arai_confed
+		scope:character = { save_scope_as = arai_joiner }
+		if = {
+			limit = {
+				exists = var:arai_coalition_target
+				var:arai_coalition_target = { is_ai = no }
+				NOT = { has_variable = arai_suppress_join_alert }
+			}
+			var:arai_coalition_target = {
+				send_interface_message = {
+					type = msg_joined_confederation
+					title = arai_msg_coalition_member_joined_title
+					desc = arai_msg_coalition_member_joined_desc
+					left_icon = scope:arai_joiner
+				}
+			}
+		}
+	}
+
+	on_confederation_destroyed = {
+		save_scope_as = arai_dissolved_confed
+		if = {
+			limit = { exists = var:arai_coalition_target }
+			var:arai_coalition_target = {
+				if = {
+					limit = {
+						exists = var:arai_active_coalition
+						var:arai_active_coalition = scope:arai_dissolved_confed
+					}
+					remove_variable = arai_active_coalition
+				}
+				if = {
+					limit = { is_ai = no }
+					send_interface_message = {
+						type = msg_left_confederation
+						title = arai_msg_coalition_dissolved_title
+						desc = arai_msg_coalition_dissolved_desc
+					}
+				}
+			}
+		}
+	}
+}

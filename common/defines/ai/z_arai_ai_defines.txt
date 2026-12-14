@@ -1,0 +1,29 @@
+﻿# Ambitious & Reactive AI v1.0.0 - Targeted NAI Defines
+# Zero overwrite of 00_ai.txt: overrides only 6 high-impact AI decision parameters (no cheats).
+
+NAI = {
+	# Concentrate building budget on top-scoring military/economic buildings instead of random fillers
+	BUILDING_MIN_SCORE_COMPARED_TO_BEST = 0.90
+
+	# Station best Men-at-Arms where Damage & Toughness modifiers are highest
+	# Order: size, siege, damage, toughness, pursuit, screen, maint_low, maint_high, control, reinforce
+	MEN_AT_ARMS_STATIONED_MODIFIER_SCORE_MULTIPLIER = { 0 0 4.0 3.0 1.5 1.5 0 0 1.5 0 }
+
+	# Save a balanced war chest while leaving healthy budget for peacetime domain investment
+	PERCENTAGE_INTO_WAR_CHEST = 0.55
+
+	# Hire mercenaries decisively when rich and threatened
+	MERC_OVERMATCHING_TARGET = 1.35
+
+	# Search slightly wider court pool to find strong congenital-trait & alliance marriages
+	MAX_NUMBER_OF_COURTS_TO_SEARCH_FOR_SPOUSES = { 0 0 12 24 40 40 40 }
+
+	# More active strategic intrigue / murder plotting by ambitious & high-intrigue rulers
+	MURDER_BASE_CHANCE = 16
+
+	# Stop AI from spamming rejected absurd marriage/diplomatic proposals at the player every year
+	PLAYER_INTERACTION_REJECTION_DELAY_MONTHS = 36
+	MARRIAGE_MALE_DESPERATION_AGE = 30
+	MARRIAGE_FEMALE_DESPERATION_AGE = 28
+	MARRIAGE_DESPERATION_AGE_MULTIPLIER = 30
+}

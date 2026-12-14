@@ -1,0 +1,23 @@
+# Ambitious & Reactive AI v2.0.0 - Dynamic Scaling Thresholds
+# Replaces hardcoded flat numbers (e.g. 1500 soldiers) with era- and realm-scaled values.
+
+# Minimum military strength for a single anchor state in an anti-hegemon coalition (15% of hegemon)
+arai_coalition_min_anchor_strength = {
+	value = max_military_strength
+	multiply = 0.15
+	min = 500
+}
+
+# Minimum military strength for a neighbor to be worth counter-recruiting MaA against (40% of own strength)
+arai_maa_threat_min_strength = {
+	value = max_military_strength
+	multiply = 0.40
+	min = 400
+}
+
+# Era-agnostic major battle threshold (35% of ruler's max military strength, floor 800)
+arai_battle_scale_threshold = {
+	value = max_military_strength
+	multiply = 0.35
+	min = 800
+}

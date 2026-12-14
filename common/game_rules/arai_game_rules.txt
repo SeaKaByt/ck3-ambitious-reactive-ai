@@ -1,0 +1,92 @@
+﻿# Ambitious & Reactive AI v1.4.1 - Game Rules
+# Dedicated 'arai' category tab so all 9 rules are 1 click away in the Game Rules window!
+
+arai_dynastic_ambition_rule = {
+	categories = { arai }
+	default = arai_dynastic_ambition_normal
+
+	arai_dynastic_ambition_normal = {}
+	arai_dynastic_ambition_strict = {}
+	arai_dynastic_ambition_off = {}
+}
+
+arai_counter_maa_rule = {
+	categories = { arai }
+	default = arai_counter_maa_on
+
+	arai_counter_maa_on = {}
+	arai_counter_maa_off = {}
+}
+
+arai_threat_coalition_rule = {
+	categories = { arai }
+	default = arai_threat_coalition_on
+
+	arai_threat_coalition_on = {}
+	arai_threat_coalition_off = {}
+}
+
+arai_eugenics_education_rule = {
+	categories = { arai }
+	default = arai_eugenics_education_on
+
+	arai_eugenics_education_on = {}
+	arai_eugenics_education_off = {}
+}
+
+arai_opportunism_rule = {
+	categories = { arai }
+	default = arai_opportunism_on
+
+	arai_opportunism_on = {}
+	arai_opportunism_off = {}
+}
+
+arai_ally_realism_rule = {
+	categories = { arai }
+	default = arai_ally_realism_on
+
+	arai_ally_realism_on = {}
+	arai_ally_realism_off = {}
+}
+
+arai_dynasty_survival_rule = {
+	categories = { arai }
+	default = arai_dynasty_survival_on
+
+	arai_dynasty_survival_on = {}
+	arai_dynasty_survival_off = {}
+}
+
+arai_vassal_politics_rule = {
+	categories = { arai }
+	default = arai_vassal_politics_on
+
+	arai_vassal_politics_on = {}
+	arai_vassal_politics_off = {}
+}
+
+arai_unlanded_ambition_rule = {
+	categories = { arai }
+	default = arai_unlanded_ambition_on
+
+	arai_unlanded_ambition_on = {}
+	arai_unlanded_ambition_off = {}
+}
+
+arai_auto_guardian_player_rule = {
+	categories = { arai }
+	default = arai_auto_guardian_player_non_heir
+
+	arai_auto_guardian_player_non_heir = {}
+	arai_auto_guardian_player_all = {}
+	arai_auto_guardian_player_off = {}
+}
+
+arai_high_value_targets_rule = {
+	categories = { arai }
+	default = arai_high_value_targets_on
+
+	arai_high_value_targets_on = {}
+	arai_high_value_targets_off = {}
+}

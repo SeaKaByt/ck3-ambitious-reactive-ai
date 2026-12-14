@@ -1,0 +1,104 @@
+# Ambitious & Reactive AI v2.0.0 - CK3-Accurate Weighted Guardian Scoring
+# Matches CK3's actual education formula: (Primary Stat * 2) + Learning + Intellect traits + Culture/Faith safety + Personality traits.
+# Evaluated on candidate courtier with scope:arai_ward and scope:arai_court_owner set.
+
+arai_guardian_base_quality = {
+	value = learning
+
+	# Congenital & learned intellect bonuses (huge impact in CK3 education rolls)
+	if = {
+		limit = { has_trait = intellect_good_3 }
+		add = 25
+	}
+	else_if = {
+		limit = { has_trait = intellect_good_2 }
+		add = 16
+	}
+	else_if = {
+		limit = { has_trait = intellect_good_1 }
+		add = 8
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = intellect_bad_1
+				has_trait = intellect_bad_2
+				has_trait = intellect_bad_3
+			}
+		}
+		add = -20
+	}
+	if = {
+		limit = { has_trait = shrewd }
+		add = 8
+	}
+
+	# Faith & Culture alignment safety (prevents accidental conversion of children)
+	if = {
+		limit = {
+			exists = scope:arai_court_owner
+			faith = scope:arai_court_owner.faith
+		}
+		add = 25
+	}
+	if = {
+		limit = {
+			exists = scope:arai_court_owner
+			culture = scope:arai_court_owner.culture
+		}
+		add = 20
+	}
+
+	# Good mentor traits
+	if = { limit = { has_trait = diligent } add = 6 }
+	if = { limit = { has_trait = just } add = 6 }
+	if = { limit = { has_trait = brave } add = 6 }
+	if = { limit = { has_trait = ambitious } add = 6 }
+	if = { limit = { has_trait = temperate } add = 6 }
+	if = { limit = { has_trait = patient } add = 6 }
+
+	# Avoid toxic traits that CK3 ward events pass onto children
+	if = { limit = { has_trait = sadistic } add = -12 }
+	if = { limit = { has_trait = paranoid } add = -12 }
+	if = { limit = { has_trait = shy } add = -12 }
+	if = { limit = { has_trait = craven } add = -10 }
+	if = { limit = { has_trait = lazy } add = -10 }
+	if = { limit = { has_trait = arbitrary } add = -10 }
+	if = { limit = { has_trait = callous } add = -8 }
+	if = { limit = { has_trait = gluttonous } add = -8 }
+}
+
+arai_guardian_score_martial = {
+	value = arai_guardian_base_quality
+	add = martial
+	add = martial
+}
+
+arai_guardian_score_stewardship = {
+	value = arai_guardian_base_quality
+	add = stewardship
+	add = stewardship
+}
+
+arai_guardian_score_diplomacy = {
+	value = arai_guardian_base_quality
+	add = diplomacy
+	add = diplomacy
+}
+
+arai_guardian_score_intrigue = {
+	value = arai_guardian_base_quality
+	add = intrigue
+	add = intrigue
+}
+
+arai_guardian_score_learning = {
+	value = arai_guardian_base_quality
+	add = learning
+	add = learning
+}
+
+arai_guardian_score_general = {
+	value = arai_guardian_base_quality
+	add = sum_of_all_skills_value
+}

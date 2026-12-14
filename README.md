@@ -1,10 +1,12 @@
 # Ambitious & Reactive AI (Crusader Kings III)
 
-> **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
+> **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 `1.21 (Florin)` native engine systems, with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v1.6.4-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v2.0.0-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+> **For Contributors & AI Agents**: Read [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.
 
 ---
 
@@ -13,62 +15,59 @@
 In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - Rulers casually marry away younger sons and genius kinsmen matrilineally, or let unrelated foreign lowborns marry noble daughters for zero benefit.
 - Neighbors never recruit Men-at-Arms that counter your dominant regiments (e.g., never building Pikemen when you spam Heavy Cavalry).
-- AI war targeting ignores rich mines, high development, and CK3 `1.21` Trade Goods.
-- Weaker neighbors wait to be eaten one by one instead of uniting against a hegemon.
+- Rapid conquerors face zero EU4-style Aggressive Expansion or organized defensive coalitions.
+- AI war targeting ignores rich capital hubs, mines, and CK3 `1.21` Trade Goods.
 - Allies march across the continent to die unconditionally even when their own homeland is burning.
 - Capable unlanded courtiers sit around like disposable tools instead of striving upward.
 
-**Ambitious & Reactive AI (ARAI)** fixes these behaviors purely through **native CK3 scripts** — no free AI gold, no free AI troops, no fake stat buffs, and **100% toggleable via a dedicated `Ambitious & Reactive AI` Game Rules tab**.
+**Ambitious & Reactive AI (ARAI)** fixes these behaviors purely through **native CK3 `1.21` scripts and engine mechanics** — no free AI gold, no free AI troops, no fake stat buffs, and **100% toggleable via a dedicated `Ambitious & Reactive AI` Game Rules tab**.
 
 ---
 
-## Core Features (`v1.6.4`)
+## Core Features (`v2.0.0`)
 
-### 1. Dynastic Ambition, Realistic Marriage Politics & Proposal Quality Gate
-- **Bloodline Guarding**: AI protects male dynasty members (not just 1st–3rd heirs), congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching — with realistic exceptions for landed Countess/Duchess/Queen consort matches plus non-linear Title Rarity prestige draws (Duke +5, King +15, Emperor +30, Hegemon +40) when offering close family (or is 32+ / Humble / Content).
+### 1. EU4-Style Aggressive Expansion (AE) & Native Confederation Coalitions (包圍網) — *Rebuilt in v2.0.0*
+- **Conquest-Driven AE (`on_war_won_attacker`)**: Winning offensive expansion wars generates Aggressive Expansion (`+12` County, `+22` Duchy, `+35` Kingdom, `+48` Empire, `+10` extra for Conquest/Holy Wars; civil/defensive wars generate `0` AE). Peaceful large realms are **never** unfairly coalitioned.
+- **Full Visibility & Feedback**: Rulers display visible AE tiers on their character sheet (**Aggressive Expansionist** `20–39`, **Infamous Conqueror** `40–69`, **Menace to the Realm** `70+`), neighbors receive a stacking decaying `Aggressive Expansion` opinion hit, and players receive instant interface alerts when crossing 40 AE or when a coalition forms/expands/dissolves.
+- **Native CK3 `1.21` Defensive Confederation (`arai_coalition`)**: Built directly on CK3 `1.21`'s `confederation_types` engine (not permanent alliances!). Attacking **any** coalition member automatically draws the entire coalition into the defensive war — while 3rd-party wars never drag them in.
+- **Real EU4 Counterplay & Decay**: Neighbors with a **truce**, **alliance**, or **positive opinion (`>= 0` to join, `>= +25` to leave)** cannot stay in the coalition. AE decays yearly (`-5` base, `-2` if Diplomacy `15+`, `-2` at peace), halves on succession, and the coalition dissolves automatically once AE cools below `25`.
+
+### 2. Dynastic Ambition, Realistic Marriage Politics & Proposal Quality Gate
+- **Bloodline Guarding**: AI protects male dynasty members, congenital-trait kinsmen, and talented courtiers from casual matrilineal poaching — with realistic exceptions for landed Countess/Duchess/Queen consort matches plus non-linear Title Rarity prestige draws (Duke `+5`, King `+15`, Emperor `+30`, Hegemon `+40`) when offering close family.
 - **No Unrelated Foreign Lowborn Exploits**: Foreign rulers can no longer dump unrelated unlanded lowborns with zero alliance value onto noble daughters.
-- **Dynastic Expansion, Rival Great Houses & Grudges**: Prestigious/ambitious houses resist marrying daughters patrilineally to lesser realms; neighboring top-splendor kings/emperors compete; wronged dynasties remember rivals and disputed claims.
-- **AI-to-Player Proposal Quality Gate**: Drastically reduces absurd marriage spam sent to players (36-month rejection cooldown + AI only bothers proposing to players when offering an equal/higher-tier alliance, Tier 2–3 congenital traits, or favorable dynasty lineality).
+- **AI-to-Player Proposal Quality Gate**: Stops absurd marriage spam sent to players (36-month rejection cooldown + quality gate requiring an equal/higher-tier alliance, Tier 2–3 congenital traits, or favorable dynasty lineality).
 
-### 2. Reactive Counter-Recruiting Men-at-Arms AI
-- AI rulers dynamically scan **war enemies, rivals, and threatening neighbors** (`number_maa_regiments_of_base_type`) and boost counter-regiment weights without hurting Siege Weapon ratios:
-  - Heavy / Light Cavalry threats → **Pikemen & Crossbowmen**
-  - Heavy Infantry threats → **Crossbowmen & Archers**
-  - Archer threats → **Light Cavalry**
-  - Pikemen threats → **Heavy Infantry**
+### 3. Reactive Counter-Recruiting Men-at-Arms AI
+- AI rulers scan **war enemies, rivals, and threatening non-allied neighbors (`>= 40%` own strength)** (`number_maa_regiments_of_base_type`) and boost counter-regiment weights without hurting Siege Weapon ratios or wasting slots countering allies/tiny counts.
 - Uses universal `base_type` checks (zero overwrite of `00_maa_types.txt`), so **third-party unit packs work automatically**.
 
-### 3. Contested High-Value Prizes & CK3 `1.21` Trade-Good Resource Wars
-- **Aggression Toward Prizes**: AI strongly prioritizes conquering realms holding special buildings/mines, high-development centers (`25+`/`40+`), fertile farmlands/floodplains, wealthy income (`15+/mo`), rare luxury Trade Goods (**Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry**), or missing strategic military goods (**Iron & Horses**).
-- **Homeland Protection**: Rulers holding prized mines, luxury Trade Goods, or wealthy hubs proactively seek defensive alliances (`+25`) and fight with heightened resolve (`Defending the Crown Jewels`) when invaded.
+### 4. Contested High-Value Prizes & CK3 `1.21` Trade-Good Resource Wars
+- **Fast `O(1)` Capital-Core Valuation**: Evaluates defender capitals for special buildings/mines, high development (`22+`/`35+`), fertile farmlands/floodplains, wealthy income (`15+/mo`), rare luxury Trade Goods (**Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry**), and missing strategic military goods (**Iron & Horses**) without late-game full-realm loop lag.
+- **Homeland Protection**: Rulers holding prized capital cores proactively seek defensive alliances (`+25`) and gain *Defending the Crown Jewels* resolve when invaded.
 
-### 4. Active Anti-Hegemon Coalitions (Encirclement / 包圍網)
-- Applies **equally to AI AND player hegemons**: when any non-allied Kingdom+ / `25+` realm-size power exceeds a neighbor's strength by `1.8x`, threatened independent neighbors proactively forge defensive alliances (`create_alliance`, 10-year cooldown, max 2 allies cap).
-- **5x Mongol-Scale Fear Threshold**: Tiny realms facing a `5x+` military monster won't suicidally join a coalition unless Brave, Ambitious, Stubborn, or Zealous.
+### 5. AI Eugenics & CK3-Accurate Weighted Guardian Assignment
+- AI values Genius/Herculean/Beautiful traits in marriage, avoids negative genetic traits, and assigns guardians using CK3's actual education formula: `(Primary Stat × 2) + Learning + Intellect traits + Same Faith/Culture priority + Mentor traits` (avoiding toxic traits like Sadistic/Paranoid/Shy).
 
-### 5. AI Eugenics & Smart Heir Education
-- AI actively values Genius/Herculean/Beautiful traits in marriage, avoids negative genetic traits, and automatically assigns high-skill guardians to unassigned primary heirs (age 6–14).
+### 6. Realistic Ally Self-Preservation (With Real Oath-Breaking Costs)
+- AI allies pulled into secondary offensive wars withdraw if their **own homeland comes under defensive attack** or they fall into **tier-scaled severe bankruptcy** — **only** when the war is not already nearly won (`< 50%` war score) and **never** abandoning close family or friends. Withdrawing carries real `-150` Prestige and `-30` *Abandoned Me Mid-War* opinion penalties plus a clear player alert.
 
-### 6. Realistic Ally Self-Preservation
-- AI allies pulled into secondary offensive wars withdraw to defend themselves if their **own homeland comes under defensive attack** or they fall into **tier-scaled severe bankruptcy** (Count `-150g`, Duke `-300g`, King `-500g`, Emperor `-800g`, unless Brave/Just/Honest).
+### 7. Dynasty Survival (Native Partition & Vows Rules)
+- Only activates for AI rulers actually under **Partition succession laws** whose faith supports **`take_vows_available_trigger = yes`**, excluding ambitious/cynical/arrogant sons, and paying real piety (`-50`) and opinion (`-25`) costs.
 
-### 7. Dynasty Survival (Anti-Partition)
-- Smart/ambitious Christian & Buddhist AI rulers with 3+ healthy adult sons encourage compliant spare sons to take vows so great dynasties survive across generations.
-
-### 8. Post-Battle Vassal Politics & Opportunism
-- Major defeats or army wipes trigger **Humiliating Battlefield Defeat** (`-15` direct vassal opinion, `+25%` short reign penalty for 2 years); decisive victories grant **Victorious Momentum** (`+8` direct vassal opinion).
-- Healthy AI pounces on weakened neighbors and pays real gold (`50g`) to recruit elite wandering commanders; indebted/multi-front AI becomes cautious.
+### 8. Era-Scaled Post-Battle Vassal Politics & Opportunism
+- Triggers **Humiliating Battlefield Defeat** only on real wartime army wipes or major defeats under **personal command** (scaled dynamically to `35%` of realm strength, floor `800` — works identically in 867 and 1350).
+- Healthy AI pounces on weakened neighbors; indebted or multi-front AI becomes cautious.
 
 ### 9. Unlanded Ambition & Meritocracy
 - **Valued talent climbs**: Respected unlanded councillors and knights (`skill 15+` or `prowess 16+`) steadily gain prestige and *Rising Pillar of the Realm*.
-- **Unappreciated talent leaves**: Elite unlanded courtiers (`skill 17+` or `prowess 18+`) left idle without a council seat, knighthood, court position, friendship, or `40+` opinion depart for wealthier patrons (applies to both player and AI courts!).
+- **Unappreciated talent leaves (safely)**: Elite single unlanded courtiers (`skill 17+` or `prowess 18+`) left idle with `< 40` opinion may depart (`20%`/yr) — **never** breaking marriages, wards, dynasties, or title heirs.
 - **Restless claimants & ambitious adventurers**: Disgruntled claimants flee to rival courts; strong landless adventurers push to conquer land.
 
 ### 10. Optional Player QoL — Smart Auto-Assign Court Guardians
-- Automatically matches unassigned children (age 6–15) in your court with the highest-skill available guardian for their education focus (**defaults to Non-Heir Children Only** so you keep control of your Primary Heir; toggleable to All or Off).
+- Automatically matches unassigned children (age `6–15`) in your court using the same CK3-accurate weighted guardian scoring (same faith/culture priority, intellect traits, mentor personality, primary stat × 2 + learning). Defaults to **Non-Heir Children Only**.
 
-### 11. Smart Economy, Stationing & Intrigue Tuning (`NAI` Defines)
-- Focuses building spend on top-scoring buildings (`0.90`), stations MaA in highest Damage/Toughness provinces, saves healthier war chests (`0.70`), hires mercenaries decisively (`1.35`), and plots more actively (`MURDER_BASE_CHANCE = 16`).
+### 11. Balanced Economy, Stationing & Intrigue Tuning (`NAI` Defines)
+- Focuses building spend on top-scoring buildings (`0.90`), stations MaA in highest Damage/Toughness provinces, maintains a balanced war chest (`0.55` so peacetime economic growth stays strong), hires mercenaries decisively (`1.35`), and plots more actively (`MURDER_BASE_CHANCE = 16`).
 
 ---
 
