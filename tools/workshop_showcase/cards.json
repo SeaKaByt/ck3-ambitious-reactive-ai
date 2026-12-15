@@ -1,0 +1,129 @@
+{
+  "mod": {
+    "name_en": "REALPOLITIK AI",
+    "name_tc": "REALPOLITIK AI · 現實政治",
+    "bg_candidates": [
+      "screenshots/bg_map.png",
+      "screenshots/bg_map.jpg"
+    ]
+  },
+  "cards": [
+    {
+      "id": "01_coalitions",
+      "en": {
+        "title": "Anti-Hegemon Coalitions",
+        "subtitle": "Conquests build Aggressive Expansion and Tension — culminating in Ultimatums and Punitive Wars"
+      },
+      "tc": {
+        "title": "反霸權包圍網與懲戒戰爭",
+        "subtitle": "侵略擴張會累積警戒值與包圍網張力，最終觸發最後通牒與多國懲戒戰爭"
+      },
+      "slots": [
+        {
+          "file": "shot1_ledger.png",
+          "fit": "contain",
+          "crop_hint": "16:10 or 4:3 UI panel crop",
+          "en": {
+            "label": "Strategic Intelligence Ledger",
+            "capture_hint": "Capture the Strategic Intelligence Ledger decision window showing Aggressive Expansion (AE) tiers and Coalition Tension."
+          },
+          "tc": {
+            "label": "戰略情報總覽",
+            "capture_hint": "擷取「戰略情報總覽」決議視窗，顯示侵略擴張警戒值（AE）階級與包圍網張力。"
+          }
+        },
+        {
+          "file": "shot1_ultimatum.png",
+          "fit": "contain",
+          "crop_hint": "16:10 event or confederation badge crop",
+          "en": {
+            "label": "Coalition Ultimatum & Punitive War",
+            "capture_hint": "Capture the Coalition Ultimatum event (arai_coalition.0001), Tension bar, or Anti-Hegemon Confederation badge."
+          },
+          "tc": {
+            "label": "包圍網最後通牒與懲戒戰爭",
+            "capture_hint": "擷取包圍網最後通牒事件（arai_coalition.0001）、張力條或反霸權同盟徽章。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02_grand_ambitions",
+      "en": {
+        "title": "Stateful Grand Ambitions",
+        "subtitle": "Key AI rulers pursue multi-year agendas — coordinating wars, counter-MaA, and Spymaster leaks"
+      },
+      "tc": {
+        "title": "跨年宏圖大志與情報刺探",
+        "subtitle": "重要 AI 領主會訂立多年大戰略，統籌宣戰、針對性擴軍與間諜頭子情報洩密"
+      },
+      "slots": [
+        {
+          "file": "shot2_ambition_tooltip.png",
+          "fit": "contain",
+          "crop_hint": "Tight tooltip crop on dark UI",
+          "en": {
+            "label": "Grand Ambition Modifier Tooltip",
+            "capture_hint": "Capture a Duke+ AI ruler's Grand Ambition modifier tooltip (Consolidator, Dynastic Puppeteer, or Coalition Architect)."
+          },
+          "tc": {
+            "label": "宏圖大志修正提示框",
+            "capture_hint": "擷取公爵以上 AI 領主的「宏圖大志」修正提示框（整合者、王朝傀儡師或包圍網建築師）。"
+          }
+        },
+        {
+          "file": "shot2_foreign_intel.png",
+          "fit": "contain",
+          "crop_hint": "Right-click intel brief window crop",
+          "en": {
+            "label": "Foreign Ruler Intelligence Brief",
+            "capture_hint": "Capture the right-click Foreign Intelligence Brief report or Spymaster Grand Ambition intel leak event."
+          },
+          "tc": {
+            "label": "外國領主情報簡報",
+            "capture_hint": "擷取右鍵「外國情報簡報」報告，或間諜頭子揭露宏圖大志的情報洩密事件。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "03_living_courts",
+      "en": {
+        "title": "Living Courts & MIV Integration",
+        "subtitle": "Paper-Tiger realms invite fifth-column funding, while rising ministers and claimants seek patronage"
+      },
+      "tc": {
+        "title": "鮮活宮廷與 MIV 深度聯動",
+        "subtitle": "外強中乾的霸權會遭第五縱隊煽動，懷才不遇的能臣與流亡宣稱者亦會主動另謀出路"
+      },
+      "slots": [
+        {
+          "file": "shot3_paper_tiger.png",
+          "fit": "contain",
+          "crop_hint": "Modifier tooltip or faction view crop",
+          "en": {
+            "label": "Paper-Tiger & Fifth-Column Detection",
+            "capture_hint": "Capture the Paper-Tiger / Smells Blood / Fifth-Column Backing modifier tooltip on an overextended hegemon."
+          },
+          "tc": {
+            "label": "外強中乾與第五縱隊滲透",
+            "capture_hint": "擷取過度擴張霸權身上的「外強中乾／嗅到血腥／第五縱隊資助」修正提示框。"
+          }
+        },
+        {
+          "file": "shot3_minister_event.png",
+          "fit": "contain",
+          "crop_hint": "Event dialog crop",
+          "en": {
+            "label": "Rising Ministers & Exiled Claimants",
+            "capture_hint": "Capture an Unquiet Talent, Exiled Claimant Bargain, or Free-Company Frontier event (arai_unlanded.0001/0010/0020)."
+          },
+          "tc": {
+            "label": "能臣出走與流亡宣稱者交易",
+            "capture_hint": "擷取「懷才不遇的能臣」、「流亡宣稱者交易」或「邊境自由傭兵團」事件視窗。"
+          }
+        }
+      ]
+    }
+  ]
+}

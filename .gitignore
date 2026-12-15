@@ -1,3 +1,8 @@
 .scratch/
 *.bak
 *.tmp
+tools/workshop_showcase/output/
+tools/workshop_showcase/screenshots/*
+!tools/workshop_showcase/screenshots/.gitkeep
+tools/workshop_showcase/.render_tmp.html
+
