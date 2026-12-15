@@ -1,0 +1,27 @@
+﻿# Ambitious & Reactive AI v0.5.0 - Unlanded Ambition Modifiers
+# Zero free stats, zero stat cheats.
+
+arai_patronized_minister = {
+	icon = stewardship_positive
+	monthly_prestige = 0.4
+	liege_opinion = 15
+}
+
+arai_backed_claimant = {
+	icon = martial_positive
+	monthly_prestige = 0.5
+	ai_boldness = 25
+}
+
+arai_adventurer_warlord_drive = {
+	icon = martial_positive
+	ai_boldness = 30
+	ai_war_chance = 0.30
+}
+
+arai_funded_proxy_company = {
+	icon = martial_positive
+	ai_boldness = 35
+	ai_war_chance = 0.35
+	monthly_prestige = 0.4
+}
