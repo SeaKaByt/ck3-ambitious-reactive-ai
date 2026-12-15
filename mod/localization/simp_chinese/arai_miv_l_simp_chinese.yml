@@ -1,0 +1,21 @@
+﻿l_simp_chinese:
+ # Modifiers (Traditional Chinese for 繁體中文 mod compatibility)
+ arai_miv_fractured_vassals:0 "藩鎮離心（紙老虎）"
+ arai_miv_fractured_vassals_desc:0 "多位強大封臣抗命或加入派系，使外敵看穿本國的內部虛弱，迫使統治者轉入守勢先安內。"
+ arai_miv_smells_blood:0 "嗅到邊境血腥味"
+ arai_miv_smells_blood_desc:0 "這位統治者察覺鄰國封臣離心、外強中乾，正準備趁火打劫。"
+ arai_miv_smells_blood_major:0 "窺見鄰國瀕臨崩解"
+ arai_miv_smells_blood_major_desc:0 "鄰國強藩動盪已成事實，這位野心勃勃的鄰君正虎視眈眈準備出兵。"
+ arai_fifth_column_backing:0 "外國第五縱隊資助"
+ arai_fifth_column_backing_desc:0 "敵對鄰國或包圍網暗中向這位強大封臣輸送金錢與支持，鼓動其架空或背叛宗主。"
+
+ # Opinion Modifiers
+ arai_fifth_column_sponsor_opinion:0 "獲得外國秘密資助"
+ arai_fifth_column_liege_opinion:0 "受外援鼓動而離心"
+ arai_liege_concession_opinion:0 "宗主及時安撫讓步"
+
+ # Interface Alerts
+ arai_msg_paper_tiger_title:0 "鄰國視你為「紙老虎」"
+ arai_msg_paper_tiger_desc:0 "你國內多位強大封臣正處於抗命、入派系或敵對狀態。周邊野心勃勃的鄰君已察覺你的內部裂痕，正蠢蠢欲動！"
+ arai_msg_fifth_column_detected_title:0 "間諜首腦截獲第五縱隊密報"
+ arai_msg_fifth_column_detected_desc:0 "你的間諜首腦查明，[arai_sponsor.GetShortUIName] 暗中向你的封臣 [arai_fifth_column_vassal.GetShortUIName] 輸送黃金，企圖策動內亂！"

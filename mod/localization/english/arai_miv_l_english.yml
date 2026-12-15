@@ -1,0 +1,21 @@
+﻿l_english:
+ # Modifiers
+ arai_miv_fractured_vassals:0 "Fractured Vassals (Paper Tiger)"
+ arai_miv_fractured_vassals_desc:0 "Defiant and faction-aligned powerful vassals have exposed internal weakness, forcing this ruler onto the defensive while emboldening ambitious neighbors."
+ arai_miv_smells_blood:0 "Smells Blood Across the Border"
+ arai_miv_smells_blood_desc:0 "This ruler perceives a neighboring Paper-Tiger realm whose rebellious vassals leave it ripe for opportunistic aggression."
+ arai_miv_smells_blood_major:0 "Senses Imminent Collapse"
+ arai_miv_smells_blood_major_desc:0 "With vassal defiance confirmed on the ground, this opportunistic neighbor is poised to strike a fractured rival."
+ arai_fifth_column_backing:0 "Foreign Fifth-Column Backing"
+ arai_fifth_column_backing_desc:0 "A foreign rival or coalition has secretly subsidized this powerful vassal's treasury and ambitions to undermine their liege."
+
+ # Opinion Modifiers
+ arai_fifth_column_sponsor_opinion:0 "Foreign Fifth-Column Subsidies"
+ arai_fifth_column_liege_opinion:0 "Emboldened by Foreign Backing"
+ arai_liege_concession_opinion:0 "Timely Liege Concessions"
+
+ # Interface Alerts
+ arai_msg_paper_tiger_title:0 "Neighbors See a Paper Tiger"
+ arai_msg_paper_tiger_desc:0 "Multiple powerful vassals in your realm are defiant, faction-aligned, or openly hostile. Neighboring rulers perceive your realm as fractured and ripe for opportunistic attack."
+ arai_msg_fifth_column_detected_title:0 "Foreign Fifth-Column Plot Uncovered"
+ arai_msg_fifth_column_detected_desc:0 "Your Spymaster has intercepted word that [arai_sponsor.GetShortUIName] secretly sent gold to [arai_fifth_column_vassal.GetShortUIName] to stoke defiance within your realm!"
