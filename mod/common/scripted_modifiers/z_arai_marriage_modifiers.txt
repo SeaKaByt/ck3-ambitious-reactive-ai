@@ -763,4 +763,63 @@ marriage_ai_accept_succession_modifier = {
 		add = -45
 		desc = arai_unworthy_proposal_to_player_reason
 	}
+
+	#####################################
+	# ARAI v0.4.0: GRAND AMBITIONS MARRIAGE STEERING
+	#####################################
+	modifier = {
+		has_game_rule = arai_grand_ambitions_on
+		scope:recipient = {
+			is_ai = yes
+			has_variable = arai_ambition_target
+			OR = {
+				var:arai_ambition_archetype ?= flag:consolidator
+				var:arai_ambition_archetype ?= flag:coalition_architect
+			}
+		}
+		scope:puppet_or_actor = scope:recipient.var:arai_ambition_target
+		add = -40
+		desc = arai_ambition_marriage_reason
+	}
+
+	modifier = {
+		has_game_rule = arai_grand_ambitions_on
+		scope:recipient = {
+			is_ai = yes
+			has_variable = arai_ambition_target
+			var:arai_ambition_archetype ?= flag:puppeteer
+		}
+		scope:puppet_or_actor = scope:recipient.var:arai_ambition_target
+		scope:secondary_recipient = {
+			exists = dynasty
+			dynasty = scope:recipient.dynasty
+		}
+		OR = {
+			AND = {
+				scope:secondary_recipient = { is_female = yes }
+				always = scope:matrilineal
+			}
+			AND = {
+				scope:secondary_recipient = { is_male = yes }
+				NOT = { always = scope:matrilineal }
+			}
+		}
+		add = 25
+		desc = arai_ambition_marriage_reason
+	}
+
+	modifier = {
+		has_game_rule = arai_grand_ambitions_on
+		scope:recipient = {
+			is_ai = yes
+			has_variable = arai_ambition_target
+			var:arai_ambition_archetype ?= flag:puppeteer
+		}
+		NOT = { scope:puppet_or_actor = scope:recipient.var:arai_ambition_target }
+		scope:puppet_or_actor = {
+			is_allied_to = scope:recipient.var:arai_ambition_target
+		}
+		add = -30
+		desc = arai_ambition_marriage_reason
+	}
 }

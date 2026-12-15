@@ -1,0 +1,27 @@
+﻿l_simp_chinese:
+ # Modifiers (Traditional Chinese)
+ arai_agenda_consolidator:0 "宏圖大志：兼併整合者"
+ arai_agenda_consolidator_desc:0 "這位統治者已立下多年戰略目標，正集中軍備與精力準備吞併選定的宿敵。"
+ arai_agenda_puppeteer:0 "宏圖大志：王朝操盤手"
+ arai_agenda_puppeteer_desc:0 "這位統治者正針對目標家族編織長遠的聯姻陷阱、牽制與陰謀網絡。"
+ arai_agenda_coalition_architect:0 "宏圖大志：合縱策士"
+ arai_agenda_coalition_architect_desc:0 "這位統治者正積極聯絡周邊列強並針對性擴軍，企圖牽制霸權的擴張。"
+ arai_ambition_disrupted:0 "野心網絡受挫"
+ arai_ambition_disrupted_desc:0 "外敵的反間諜行動揭穿了關鍵線人，迫使這位統治者暫緩激進部署。"
+ arai_fortified_against_ambition:0 "嚴陣以待"
+ arai_fortified_against_ambition_desc:0 "在間諜首腦發出警告後，邊境守軍與宮廷戒備已全面升級。"
+
+ # Story Cycle
+ story_arai_grand_ambition:0 "宏圖大志"
+
+ # Marriage Reason
+ arai_ambition_marriage_reason:0 "戰略宏圖考量：$VALUE|=+0$"
+
+ # Spymaster Intel Leak Event
+ arai_ambition.0001.t:0 "間諜首腦截獲外敵長期圖謀"
+ arai_ambition.0001.desc.consolidator:0 "你的間諜首腦截獲密報，[arai_plotter.GetPrimaryTitle.GetNameNoTier]的[arai_plotter.GetTitledFirstName]正以你的領地為首要目標，進行長達數年的整軍經武與兼併部署。"
+ arai_ambition.0001.desc.puppeteer:0 "你的間諜首腦破譯了密函，[arai_plotter.GetPrimaryTitle.GetNameNoTier]的[arai_plotter.GetTitledFirstName]正對你的家族展開長期佈局，企圖透過聯姻、偽造牽制與暗中陰謀奪取利益。"
+ arai_ambition.0001.desc.coalition_architect:0 "你的間諜首腦回報，[arai_plotter.GetPrimaryTitle.GetNameNoTier]的[arai_plotter.GetTitledFirstName]正四處奔走合縱連橫，試圖聯合周邊勢力並針對性備戰以圍堵你的擴張。"
+ arai_ambition.0001.a:0 "重金收買線人，揭發並瓦解其部署。"
+ arai_ambition.0001.b:0 "加固邊防要塞，做好萬全準備。"
+ arai_ambition.0001.c:0 "不過是宮廷流言，無須理會。"

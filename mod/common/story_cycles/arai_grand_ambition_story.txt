@@ -1,0 +1,203 @@
+﻿# Ambitious & Reactive AI v0.4.0 - Stateful Multi-Year Grand Ambitions Story Cycle
+
+story_arai_grand_ambition = {
+	visible = yes
+
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+
+	on_setup = {
+		if = {
+			limit = { NOT = { has_game_rule = arai_grand_ambitions_on } }
+			end_story = yes
+		}
+		else = {
+			if = {
+				limit = { NOT = { exists = global_var:arai_active_grand_ambitions } }
+				set_global_variable = {
+					name = arai_active_grand_ambitions
+					value = 1
+				}
+			}
+			else = {
+				change_global_variable = {
+					name = arai_active_grand_ambitions
+					add = 1
+				}
+			}
+
+			set_variable = { name = arai_ambition_age value = 0 }
+
+			story_owner = {
+				arai_select_grand_ambition_effect = yes
+			}
+
+			if = {
+				limit = {
+					story_owner = {
+						NOT = { has_variable = arai_ambition_target }
+					}
+				}
+				end_story = yes
+			}
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { exists = global_var:arai_active_grand_ambitions }
+			if = {
+				limit = { global_var:arai_active_grand_ambitions > 0 }
+				change_global_variable = {
+					name = arai_active_grand_ambitions
+					add = -1
+				}
+			}
+			else = {
+				set_global_variable = {
+					name = arai_active_grand_ambitions
+					value = 0
+				}
+			}
+		}
+
+		story_owner = {
+			if = {
+				limit = { is_alive = yes }
+				arai_cleanup_grand_ambition_owner_effect = yes
+			}
+		}
+	}
+
+	on_owner_death = {
+		story_owner = {
+			arai_cleanup_grand_ambition_owner_effect = yes
+		}
+		end_story = yes
+	}
+
+	effect_group = {
+		days = 180
+
+		triggered_effect = {
+			trigger = {
+				OR = {
+					NOT = { has_game_rule = arai_grand_ambitions_on }
+					story_owner = {
+						OR = {
+							is_alive = no
+							is_ai = no
+							is_landed = no
+							is_imprisoned = yes
+							NOT = { has_variable = arai_ambition_target }
+						}
+					}
+					AND = {
+						has_variable = arai_ambition_age
+						var:arai_ambition_age >= 20
+					}
+				}
+			}
+			effect = {
+				end_story = yes
+			}
+		}
+
+		triggered_effect = {
+			trigger = {
+				has_game_rule = arai_grand_ambitions_on
+				story_owner = {
+					is_alive = yes
+					is_ai = yes
+					is_landed = yes
+					is_imprisoned = no
+					has_variable = arai_ambition_target
+				}
+			}
+			effect = {
+				change_variable = { name = arai_ambition_age add = 1 }
+
+				# Handle dead target: transfer once to primary_heir if valid, otherwise end story
+				if = {
+					limit = {
+						story_owner.var:arai_ambition_target = { is_alive = no }
+					}
+					if = {
+						limit = {
+							NOT = { has_variable = arai_target_inherited }
+							story_owner.var:arai_ambition_target = {
+								primary_heir ?= {
+									is_alive = yes
+									is_landed = yes
+									NOT = { this = root.story_owner }
+								}
+							}
+						}
+						set_variable = { name = arai_target_inherited value = yes }
+						story_owner.var:arai_ambition_target.primary_heir = { save_scope_as = arai_new_target }
+						story_owner = {
+							set_variable = { name = arai_ambition_target value = scope:arai_new_target }
+							if = {
+								limit = { exists = scope:arai_new_target.primary_title }
+								set_variable = { name = arai_ambition_target_title value = scope:arai_new_target.primary_title }
+							}
+						}
+					}
+					else = {
+						end_story = yes
+					}
+				}
+				else = {
+					story_owner = {
+						arai_execute_grand_ambition_pulse_effect = yes
+					}
+
+					# Spymaster Intel Leak to human targets (strictly once per plotter)
+					if = {
+						limit = {
+							story_owner = {
+								NOT = { has_variable = arai_leaked_to_target }
+								var:arai_ambition_target = {
+									is_ai = no
+									is_alive = yes
+									cp:councillor_spymaster ?= {
+										intrigue >= 10
+									}
+								}
+							}
+						}
+						story_owner = { save_scope_as = arai_plotter }
+						if = {
+							limit = {
+								story_owner.var:arai_ambition_target = {
+									cp:councillor_spymaster ?= { intrigue >= 15 }
+								}
+							}
+							random = {
+								chance = 60
+								story_owner = { set_variable = { name = arai_leaked_to_target value = yes } }
+								story_owner.var:arai_ambition_target = {
+									trigger_event = arai_ambition.0001
+								}
+							}
+						}
+						else = {
+							random = {
+								chance = 35
+								story_owner = { set_variable = { name = arai_leaked_to_target value = yes } }
+								story_owner.var:arai_ambition_target = {
+									trigger_event = arai_ambition.0001
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

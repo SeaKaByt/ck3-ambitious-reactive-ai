@@ -1,0 +1,45 @@
+﻿# Ambitious & Reactive AI v0.4.0 - Grand Ambitions Yearly On-Action Hook
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_grand_ambition_pulse
+	}
+}
+
+arai_on_yearly_grand_ambition_pulse = {
+	trigger = {
+		has_game_rule = arai_grand_ambitions_on
+		is_ai = yes
+		is_alive = yes
+		is_landed = yes
+		is_adult = yes
+		is_imprisoned = no
+		highest_held_title_tier >= tier_duchy
+		NOT = { owns_story_of_type = story_arai_grand_ambition }
+		NOR = {
+			has_trait = content
+			has_trait = craven
+			has_trait = incapable
+		}
+		OR = {
+			has_trait = ambitious
+			has_trait = deceitful
+			has_trait = diligent
+			has_trait = brave
+			martial >= 14
+			intrigue >= 14
+			diplomacy >= 14
+		}
+		OR = {
+			NOT = { exists = global_var:arai_active_grand_ambitions }
+			global_var:arai_active_grand_ambitions < 20
+		}
+	}
+
+	effect = {
+		random = {
+			chance = 25
+			create_story = story_arai_grand_ambition
+		}
+	}
+}

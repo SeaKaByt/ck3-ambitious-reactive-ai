@@ -140,4 +140,28 @@ common_cb_ai_score_mult_additive = {
 			add = 0.3
 		}
 	}
+
+	# ARAI v0.4.0: Grand Ambitions Target Steering (O(1) variable lookup)
+	if = {
+		limit = {
+			has_game_rule = arai_grand_ambitions_on
+			exists = scope:attacker
+			exists = scope:defender
+			scope:attacker = {
+				has_variable = arai_ambition_target
+			}
+		}
+		if = {
+			limit = {
+				scope:defender = scope:attacker.var:arai_ambition_target
+			}
+			add = 1.5
+		}
+		else_if = {
+			limit = {
+				scope:attacker.var:arai_ambition_archetype ?= flag:consolidator
+			}
+			add = -0.75
+		}
+	}
 }

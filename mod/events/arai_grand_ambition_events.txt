@@ -1,0 +1,66 @@
+﻿# Ambitious & Reactive AI v0.4.0 - Grand Ambitions Spymaster Intel Leak Events
+
+namespace = arai_ambition
+
+# Spymaster intercepts intelligence on an AI ruler's multi-year Grand Ambition targeting the player
+arai_ambition.0001 = {
+	type = character_event
+	title = arai_ambition.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:arai_plotter.var:arai_ambition_archetype ?= flag:puppeteer
+				}
+				desc = arai_ambition.0001.desc.puppeteer
+			}
+			triggered_desc = {
+				trigger = {
+					scope:arai_plotter.var:arai_ambition_archetype ?= flag:coalition_architect
+				}
+				desc = arai_ambition.0001.desc.coalition_architect
+			}
+			desc = arai_ambition.0001.desc.consolidator
+		}
+	}
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:arai_plotter
+		animation = scheme
+	}
+
+	# Option A: Spend gold to expose & disrupt their network
+	option = {
+		name = arai_ambition.0001.a
+		trigger = {
+			gold >= 75
+		}
+		remove_short_term_gold = 75
+		scope:arai_plotter = {
+			add_character_modifier = {
+				modifier = arai_ambition_disrupted
+				years = 3
+			}
+		}
+		add_prestige = 50
+	}
+
+	# Option B: Fortify border garrisons & prepare defenses
+	option = {
+		name = arai_ambition.0001.b
+		add_character_modifier = {
+			modifier = arai_fortified_against_ambition
+			years = 3
+		}
+	}
+
+	# Option C: Dismiss the intelligence as idle court rumors
+	option = {
+		name = arai_ambition.0001.c
+		add_stress = -10
+	}
+}
