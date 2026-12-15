@@ -772,12 +772,13 @@ marriage_ai_accept_succession_modifier = {
 		scope:recipient = {
 			is_ai = yes
 			has_variable = arai_ambition_target
+			var:arai_ambition_target ?= { is_alive = yes }
 			OR = {
 				var:arai_ambition_archetype ?= flag:consolidator
 				var:arai_ambition_archetype ?= flag:coalition_architect
 			}
 		}
-		scope:puppet_or_actor = scope:recipient.var:arai_ambition_target
+		scope:recipient.var:arai_ambition_target ?= scope:puppet_or_actor
 		add = -40
 		desc = arai_ambition_marriage_reason
 	}
@@ -787,9 +788,10 @@ marriage_ai_accept_succession_modifier = {
 		scope:recipient = {
 			is_ai = yes
 			has_variable = arai_ambition_target
+			var:arai_ambition_target ?= { is_alive = yes }
 			var:arai_ambition_archetype ?= flag:puppeteer
 		}
-		scope:puppet_or_actor = scope:recipient.var:arai_ambition_target
+		scope:recipient.var:arai_ambition_target ?= scope:puppet_or_actor
 		scope:secondary_recipient = {
 			exists = dynasty
 			dynasty = scope:recipient.dynasty
@@ -813,9 +815,10 @@ marriage_ai_accept_succession_modifier = {
 		scope:recipient = {
 			is_ai = yes
 			has_variable = arai_ambition_target
+			var:arai_ambition_target ?= { is_alive = yes }
 			var:arai_ambition_archetype ?= flag:puppeteer
 		}
-		NOT = { scope:puppet_or_actor = scope:recipient.var:arai_ambition_target }
+		NOT = { scope:recipient.var:arai_ambition_target ?= scope:puppet_or_actor }
 		scope:puppet_or_actor = {
 			is_allied_to = scope:recipient.var:arai_ambition_target
 		}

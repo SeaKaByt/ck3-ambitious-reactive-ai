@@ -153,7 +153,7 @@ common_cb_ai_score_mult_additive = {
 		}
 		if = {
 			limit = {
-				scope:defender = scope:attacker.var:arai_ambition_target
+				scope:attacker.var:arai_ambition_target ?= scope:defender
 			}
 			add = 1.5
 		}

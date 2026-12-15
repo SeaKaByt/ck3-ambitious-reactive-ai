@@ -355,7 +355,7 @@ arai_select_coalition_demands_effect = {
 						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
 						OR = {
 							opinion = { target = scope:hegemon value < -15 }
-							is_in_faction = yes
+							is_a_faction_member = yes
 						}
 					}
 					order_by = {

@@ -17,8 +17,8 @@ arai_vassal_is_disloyal_trigger = {
 		has_variable = not_obedient_declined_call
 		has_variable = miv_cw_betrayal_pending
 		AND = {
-			is_in_faction = yes
-			joined_faction = {
+			is_a_faction_member = yes
+			joined_faction ?= {
 				NOT = { faction_is_type = peasant_faction }
 			}
 		}
