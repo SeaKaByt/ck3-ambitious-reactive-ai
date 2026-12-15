@@ -1,0 +1,140 @@
+﻿# Ambitious & Reactive AI v0.5.0 - Unlanded Ambition Scripted Effects
+
+# Expects scope:arai_migrant and scope:arai_patron_liege (former liege)
+arai_minister_defect_to_neighbor_effect = {
+	if = {
+		limit = {
+			scope:arai_patron_liege = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_ai = yes
+					gold >= 150
+					NOT = { this = scope:arai_patron_liege }
+					NOT = { is_allied_to = scope:arai_patron_liege }
+				}
+			}
+		}
+		scope:arai_patron_liege = {
+			random_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					is_ai = yes
+					gold >= 150
+					NOT = { this = scope:arai_patron_liege }
+					NOT = { is_allied_to = scope:arai_patron_liege }
+				}
+				save_scope_as = arai_new_patron
+				add_courtier = scope:arai_migrant
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:arai_patron_liege = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_ai = yes
+					gold >= 100
+					NOT = { this = scope:arai_patron_liege }
+				}
+			}
+		}
+		scope:arai_patron_liege = {
+			random_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					is_ai = yes
+					gold >= 100
+					NOT = { this = scope:arai_patron_liege }
+				}
+				save_scope_as = arai_new_patron
+				add_courtier = scope:arai_migrant
+			}
+		}
+	}
+	else = {
+		scope:arai_migrant = { move_to_pool = yes }
+	}
+	if = {
+		limit = {
+			scope:arai_patron_liege = { is_ai = no }
+		}
+		scope:arai_patron_liege = {
+			send_interface_message = {
+				type = event_generic_bad_text
+				title = arai_talent_left_title
+				desc = arai_talent_left_desc
+				left_icon = scope:arai_migrant
+			}
+		}
+	}
+}
+
+# Deterministic AI resolution for rising ministers (expects root = AI liege, scope:arai_migrant)
+arai_resolve_rising_minister_ai_effect = {
+	save_scope_as = arai_patron_liege
+	if = {
+		limit = {
+			gold >= 150
+			NOT = { has_trait = greedy }
+			OR = {
+				ai_rationality >= 0
+				has_trait = generous
+				has_trait = just
+			}
+		}
+		pay_short_term_gold = {
+			target = scope:arai_migrant
+			gold = 75
+		}
+		scope:arai_migrant = {
+			add_character_modifier = {
+				modifier = arai_patronized_minister
+				years = 10
+			}
+			add_opinion = {
+				target = scope:arai_patron_liege
+				modifier = arai_minister_rewarded_opinion
+			}
+		}
+	}
+	else = {
+		scope:arai_migrant = {
+			add_opinion = {
+				target = scope:arai_patron_liege
+				modifier = arai_spurned_minister_opinion
+			}
+		}
+		arai_minister_defect_to_neighbor_effect = yes
+	}
+}
+
+# Silent AI patronage for wealthy AI lords hosting strong EP3 adventurers (expects this = AI local_lord, scope:arai_adventurer)
+arai_resolve_adventurer_ai_patronage_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			gold >= 300
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				NOT = { is_allied_to = prev }
+				OR = {
+					has_relation_rival = prev
+					has_character_modifier = arai_ae_tier_2
+					has_character_modifier = arai_ae_tier_3
+				}
+			}
+		}
+		pay_short_term_gold = {
+			target = scope:arai_adventurer
+			gold = 150
+		}
+		scope:arai_adventurer = {
+			add_character_modifier = {
+				modifier = arai_funded_proxy_company
+				years = 3
+			}
+			add_opinion = {
+				target = prev
+				modifier = arai_funded_adventurer_opinion
+			}
+		}
+	}
+}

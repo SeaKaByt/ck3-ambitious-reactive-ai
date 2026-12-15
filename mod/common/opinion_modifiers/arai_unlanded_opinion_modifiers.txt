@@ -1,0 +1,49 @@
+﻿# Ambitious & Reactive AI v0.5.0 - Unlanded Ambition Opinion Modifiers
+
+arai_minister_rewarded_opinion = {
+	opinion = 25
+	years = 10
+	decaying = yes
+}
+
+arai_promised_advancement_opinion = {
+	opinion = 15
+	years = 5
+	decaying = yes
+}
+
+arai_spurned_minister_opinion = {
+	opinion = -30
+	years = 10
+	decaying = yes
+}
+
+arai_sponsored_claimant_opinion = {
+	opinion = 40
+	years = 10
+	decaying = yes
+}
+
+arai_claimant_goodwill_opinion = {
+	opinion = 10
+	years = 5
+	decaying = yes
+}
+
+arai_funded_adventurer_opinion = {
+	opinion = 35
+	years = 10
+	decaying = yes
+}
+
+arai_adventurer_hospitality_opinion = {
+	opinion = 15
+	years = 5
+	decaying = yes
+}
+
+arai_expelled_adventurer_opinion = {
+	opinion = -25
+	years = 10
+	decaying = yes
+}
