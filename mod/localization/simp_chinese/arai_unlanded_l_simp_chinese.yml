@@ -4,9 +4,9 @@
  arai_backed_claimant:0 "獲資助的流亡宣稱者"
  arai_backed_claimant_desc:0 "正接受暗中資助與庇護，伺機奪取爭議頭銜。"
  arai_adventurer_warlord_drive:0 "冒險者梟雄之志"
- arai_adventurer_warlord_drive_desc:0 "率領精銳無地武裝，渴望奪取封土自立門戶。"
+ arai_adventurer_warlord_drive_desc:0 "率領精銳無地武裝，渴望奪取封土自立門戶。\n【效果】AI 膽識 +30、開戰傾向 +30%；更積極尋找機會奪取領土自立為王。"
  arai_funded_proxy_company:0 "受雇傭的自由兵團"
- arai_funded_proxy_company_desc:0 "獲得定居領主的金錢資助，專事襲擾並削弱其敵對勢力。"
+ arai_funded_proxy_company_desc:0 "獲得定居領主的金錢資助，專事襲擾並削弱其敵對勢力。\n【效果】AI 膽識 +35、開戰傾向 +35%（並附帶每月威望 +0.4）；受雇主資助主動襲擾敵國。"
 
  arai_minister_rewarded_opinion:0 "賜予俸祿"
  arai_promised_advancement_opinion:0 "許諾重用"

@@ -1,6 +1,6 @@
 # AGENTS.md — Low-Token Developer Guide (`Ambitious & Reactive AI`)
 
-> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v2.3.0` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v1.0.0-rc1` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
 > **Token Rule**: Never scan the whole vanilla `game/` folder or read unrelated mod files. Use the map below to open ONLY the 1–2 files you need.
 
 ---
@@ -21,26 +21,48 @@
 
 ## 2. File Responsibility Map (Open Only What You Need)
 
-| File (under `common/` or `localization/`) | Responsibility |
+| File (under `common/`, `events/`, or `localization/`) | Responsibility |
 | --- | --- |
 | `confederation_types/arai_coalition_confederation.txt` | Native CK3 `1.21` defensive Confederation (`arai_coalition`): validity, truce/opinion rules, `member_would_join_war`, alerts |
-| `on_action/arai_war_coalition_on_actions.txt` | `on_war_won_attacker` AE gain + neighbor opinion + instant coalition trigger; `on_death` 50% AE inheritance |
-| `scripted_effects/arai_coalition_effects.txt` | `arai_sync_ae_modifiers_effect` (tier 1–3) + `arai_evaluate_coalition_against_hegemon_effect` |
+| `story_cycles/arai_coalition_tension_story.txt` | Native Story Cycle tracking `arai_coalition_tension` (0–100), Tension 50/75 warnings, and 100% Coalition Ultimatum trigger |
+| `story_cycles/arai_grand_ambition_story.txt` | Native Story Cycle for stateful multi-year AI Grand Ambitions (Consolidator, Dynastic Puppeteer, Coalition Architect) |
+| `casus_belli_types/arai_coalition_cb.txt` | `arai_coalition_punitive_war` multi-member Punitive Coalition War CB + 4-tier liberation settlement |
+| `character_interactions/arai_coalition_interactions.txt` | Two-way player coalition interactions (`join`, `leave`, `form` Anti-Hegemon Coalition) |
+| `character_interactions/arai_status_interactions.txt` | Right-click Foreign Intelligence Brief interaction to inspect any ruler's AE, Tension, Grand Ambition, or Paper-Tiger state |
+| `decisions/arai_status_decisions.txt` | Zero-cost Strategic Intelligence Decision for on-demand player inspection of AE, Coalition Tension, and active threats |
+| `on_action/arai_war_coalition_on_actions.txt` | `on_war_won_attacker` per-county AE gain + neighbor opinion + recent conquest tagging; `on_death` 50% AE inheritance |
+| `on_action/arai_miv_on_actions.txt` | MIV soft-integration pulse hooks for Paper-Tiger detection and fifth-column vassal funding |
+| `on_action/arai_grand_ambition_on_actions.txt` | Grand Ambitions initialization and pulse hooks (up to 20 key Duke+ AI rulers) |
+| `scripted_effects/arai_coalition_effects.txt` | `arai_sync_ae_modifiers_effect` (tier 1–3), `arai_evaluate_coalition_against_hegemon_effect`, 4-tier liberation helpers |
+| `scripted_effects/arai_miv_effects.txt` | Paper-Tiger detection, vassal appeasement, and fifth-column vassal subsidy effects |
+| `scripted_effects/arai_grand_ambition_effects.txt` | Grand Ambition target selection, 180-day agenda operations, and Spymaster intel leak handling |
+| `scripted_effects/arai_unlanded_effects.txt` | Unlanded meritocracy, safe talent departure, exiled claimant bargaining, and free-company proxy funding |
+| `scripted_triggers/arai_miv_triggers.txt` | `has_global_variable = miv_is_loaded` dynamic MIV detection with clean vanilla fallback |
 | `on_action/arai_yearly_on_actions.txt` | Yearly AE decay (`arai_on_yearly_ae_maintenance`), ally withdrawal, dynasty survival vows, opportunism, homeland defense |
 | `on_action/arai_unlanded_on_actions.txt` | Player auto-guardians trigger, unlanded meritocracy, safe talent leaving, restless claimants, adventurers |
 | `on_action/arai_combat_politics_on_actions.txt` | Post-battle defeat/victory vassal politics (era-scaled, wipe/personal command) |
-| `scripted_modifiers/z_arai_marriage_modifiers.txt` | Bloodline guarding, title rarity prestige, eugenics, rival houses, player proposal quality gate |
-| `script_values/z_arai_maa_values.txt` | Counter-recruiting MaA weights (non-allied neighbors `>= 40%` strength, zero `00_maa_types.txt` overwrite) |
-| `script_values/z_arai_cb_values.txt` | `O(1)` capital-core CB target valuation (`prosperity_level`, `has_special_district`, `1.21` Trade Goods) |
+| `scripted_modifiers/z_arai_marriage_modifiers.txt` | Bloodline guarding, title rarity prestige, eugenics, rival houses, Grand Ambition marriage steering, player proposal quality gate |
+| `script_values/z_arai_maa_values.txt` | Counter-recruiting MaA weights (non-allied neighbors `>= 40%` strength, Grand Ambition weights, zero `00_maa_types.txt` overwrite) |
+| `script_values/z_arai_cb_values.txt` | `O(1)` capital-core CB target valuation (`prosperity_level`, `has_special_district`, `1.21` Trade Goods) + Consolidator CB focus |
 | `script_values/arai_coalition_values.txt` | Dynamic thresholds (`arai_coalition_min_anchor_strength`, `arai_maa_threat_min_strength`, `arai_battle_scale_threshold`) |
 | `script_values/arai_guardian_values.txt` | CK3-accurate guardian scoring (`stat*2 + learning + intellect + same faith/culture + mentor traits`) |
 | `scripted_effects/arai_guardian_effects.txt` | `arai_assign_best_guardian_to_child` |
-| `modifiers/arai_ai_modifiers.txt` | Character modifiers (`arai_ae_tier_1/2/3`, battle/war/meritocracy modifiers) |
+| `modifiers/arai_ai_modifiers.txt` | Core behavioral & AE tier modifiers (`arai_ae_tier_1/2/3`, battle/war/meritocracy modifiers) |
+| `modifiers/arai_coalition_v02_modifiers.txt` | Coalition tension (`rising`/`critical`), `arai_containment_pact`, `arai_crushed_coalition` |
+| `modifiers/arai_miv_modifiers.txt` | MIV soft-integration modifiers (`fractured_vassals`, `smells_blood`, `fifth_column_backing`) |
+| `modifiers/arai_grand_ambition_modifiers.txt` | Grand Ambition postures (`consolidator`, `puppeteer`, `coalition_architect`, `disrupted`, `fortified`) |
+| `modifiers/arai_unlanded_modifiers.txt` | Unlanded & adventurer modifiers (`patronized_minister`, `backed_claimant`, `adventurer_warlord_drive`, `funded_proxy_company`) |
 | `opinion_modifiers/arai_opinion_modifiers.txt` | `arai_aggressive_expansion_opinion` (stacking), `arai_abandoned_ally_opinion`, `arai_forced_monastic_vows_opinion` |
+| `opinion_modifiers/arai_miv_opinion_modifiers.txt` | Fifth-column sponsor/liege opinions and timely liege concession opinions |
+| `opinion_modifiers/arai_unlanded_opinion_modifiers.txt` | Minister patronage, claimant goodwill, and adventurer hospitality/expulsion opinions |
 | `defines/ai/z_arai_ai_defines.txt` | Targeted `NAI` defines (`PERCENTAGE_INTO_WAR_CHEST = 0.55`, stationing, rejection delay) |
-| `game_rules/arai_game_rules.txt` | 11 independent Game Rules in dedicated `arai` tab |
-| `localization/english/arai_l_english.yml` | English loc (**UTF-8 with BOM** required) |
-| `localization/simp_chinese/arai_l_simp_chinese.yml` | **Traditional Chinese** loc (matches user's `[1.21.1]繁體中文` mod; **UTF-8 with BOM** required) |
+| `game_rules/arai_game_rules.txt` | 13 independent Game Rules in dedicated `arai` tab |
+| `events/arai_coalition_events.txt` | Coalition Ultimatum event (`arai_coalition.0001`) |
+| `events/arai_grand_ambition_events.txt` | Spymaster Grand Ambition intel leak event (`arai_ambition.0001`) |
+| `events/arai_unlanded_events.txt` | Unquiet talent, exiled claimant bargain, and free-company frontier events (`arai_unlanded.0001/0010/0020`) |
+| `localization/english/arai_l_english.yml` | Core English loc (**UTF-8 with BOM** required) |
+| `localization/simp_chinese/arai_l_simp_chinese.yml` | Core **Traditional Chinese** loc (matches user's `[1.21.1]繁體中文` mod; **UTF-8 with BOM** required) |
+| `localization/*/arai_{coalition_v02,miv,grand_ambition,unlanded,status}_l_*.yml` | Pillar-specific EN & Traditional Chinese loc (**UTF-8 with BOM** required, 100% EN/TC key parity) |
 
 ---
 
@@ -50,7 +72,9 @@
 - `has_special_building` was **REMOVED** → use `has_special_district = yes` (province scope).
 - `add_building` on `province` scope **FAILS** → must be inside `district` scope (`random_built_regular_district` / `holding_district ?= {}`).
 - `tenet_monasticism` → invalid in `1.21`; use native `take_vows_available_trigger = yes` + partition law checks.
-- `independent_ruler_opinion` → invalid modifier key; use `general_opinion` or custom `opinion_modifiers`.
+- `independent_ruler_opinion` → **IS VALID** in CK3 `1.21.1.1` (use it for AE & Coalition Tension modifiers so foreign independent rulers react without penalizing your own vassals or courtiers!).
+- `is_in_faction` → invalid trigger in `1.21`; use `is_a_faction_member = yes`.
+- `story_cycle` `root` scope → inside `story_cycles/` `effect_group` and `on_setup`/`on_end`, `root` is the **story** itself, NOT the character! Always save `story_owner` to a scope (e.g., `story_owner = { save_scope_as = ... }`) before referencing character scopes.
 - **UTF-8 with BOM**: Save BOTH `.yml` AND `.txt` mod files in UTF-8 with BOM (`EF BB BF`) to keep CK3's `error.log` completely clean.
 - **Confederation creation order**: Inside `is_valid_member_character`, always wrap `var:arai_coalition_target` checks in `trigger_if = { limit = { exists = root.var:arai_coalition_target } ... }` so `create_confederation` does not reject the founder before variables are attached!
 - **Docs Split**: Keep `WORKSHOP_DESCRIPTION.md` **short & evergreen** (linking to GitHub for details so the user doesn't have to constantly edit Steam Workshop); put all exact numbers, formulas & changelogs in `README.md` on GitHub.
