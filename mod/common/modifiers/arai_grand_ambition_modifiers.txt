@@ -1,0 +1,33 @@
+﻿# Ambitious & Reactive AI v0.4.0 - Grand Ambitions Behavioral Modifiers
+# Zero stat cheats: purely behavioral AI weights and visible strategic postures.
+
+arai_agenda_consolidator = {
+	icon = martial_positive
+	ai_boldness = 20
+	ai_war_chance = 0.20
+}
+
+arai_agenda_puppeteer = {
+	icon = intrigue_positive
+	ai_honor = -20
+	ai_rationality = 20
+	ai_greed = 20
+}
+
+arai_agenda_coalition_architect = {
+	icon = diplomacy_positive
+	ai_rationality = 30
+	ai_boldness = 15
+}
+
+arai_ambition_disrupted = {
+	icon = intrigue_negative
+	ai_war_chance = -0.25
+	ai_boldness = -20
+}
+
+arai_fortified_against_ambition = {
+	icon = martial_positive
+	defender_advantage = 3
+	garrison_size = 0.15
+}
