@@ -180,3 +180,32 @@ arai_form_coalition_interaction = {
 		base = 0
 	}
 }
+
+arai_inspect_ruler_intel_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_inspect_ruler_intel_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		NOT = { scope:actor = scope:recipient }
+		scope:recipient = {
+			is_landed = yes
+			OR = {
+				has_variable = arai_ae
+				exists = var:arai_active_coalition
+				has_variable = arai_ambition_target
+				has_character_modifier = arai_miv_fractured_vassals
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = arai_intel_target }
+		scope:actor = { trigger_event = arai_status.0002 }
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

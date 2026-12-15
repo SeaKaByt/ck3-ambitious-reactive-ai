@@ -77,112 +77,122 @@ arai_miv_paper_tiger_effect = {
 # B. Fifth-Column Funding: Wealthy scheming/ambitious/coalition AI subsidizes disloyal powerful vassals
 # Root = independent AI ruler
 arai_miv_fifth_column_effect = {
-	save_scope_as = arai_sponsor
-	random_neighboring_and_across_water_top_liege_realm_owner = {
-		limit = {
-			is_alive = yes
-			is_landed = yes
-			realm_size >= 15
-			NOT = { is_allied_to = scope:arai_sponsor }
-			OR = {
-				has_relation_rival = scope:arai_sponsor
-				has_relation_nemesis = scope:arai_sponsor
-				AND = {
-					has_variable = arai_ae
-					var:arai_ae >= 35
-				}
-				opinion = { target = scope:arai_sponsor value <= -25 }
-				AND = {
-					scope:arai_sponsor = { is_confederation_member = yes }
-					scope:arai_sponsor.confederation.var:arai_coalition_target ?= this
-				}
-			}
-			any_vassal = {
-				is_powerful_vassal = yes
-				arai_vassal_is_disloyal_trigger = yes
-				is_adult = yes
-				is_imprisoned = no
-				NOT = { has_variable = arai_fifth_column_cooldown }
-				NOT = { has_character_modifier = arai_fifth_column_backing }
-			}
-		}
-		save_scope_as = arai_target_liege
-		random_vassal = {
-			limit = {
-				is_powerful_vassal = yes
-				arai_vassal_is_disloyal_trigger = yes
-				is_adult = yes
-				is_imprisoned = no
-				NOT = { has_variable = arai_fifth_column_cooldown }
-				NOT = { has_character_modifier = arai_fifth_column_backing }
-			}
-			save_scope_as = arai_fifth_column_vassal
-		}
-	}
-
 	if = {
-		limit = {
-			exists = scope:arai_target_liege
-			exists = scope:arai_fifth_column_vassal
-		}
-		scope:arai_sponsor = { remove_short_term_gold = 100 }
-		scope:arai_fifth_column_vassal = {
-			add_gold = 100
-			set_variable = {
-				name = arai_fifth_column_cooldown
-				value = yes
-				years = 5
+		limit = { NOT = { has_variable = arai_sponsor_fifth_column_cooldown } }
+		save_scope_as = arai_sponsor
+		random_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				realm_size >= 15
+				NOT = { is_allied_to = scope:arai_sponsor }
+				OR = {
+					has_relation_rival = scope:arai_sponsor
+					has_relation_nemesis = scope:arai_sponsor
+					AND = {
+						has_variable = arai_ae
+						var:arai_ae >= 35
+					}
+					opinion = { target = scope:arai_sponsor value <= -25 }
+					AND = {
+						scope:arai_sponsor = { is_confederation_member = yes }
+						scope:arai_sponsor.confederation.var:arai_coalition_target ?= this
+					}
+				}
+				any_vassal = {
+					is_powerful_vassal = yes
+					arai_vassal_is_disloyal_trigger = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_variable = arai_fifth_column_cooldown }
+					NOT = { has_character_modifier = arai_fifth_column_backing }
+				}
 			}
-			add_character_modifier = {
-				modifier = arai_fifth_column_backing
-				years = 3
-			}
-			add_opinion = {
-				target = scope:arai_sponsor
-				modifier = arai_fifth_column_sponsor_opinion
-			}
-			add_opinion = {
-				target = scope:arai_target_liege
-				modifier = arai_fifth_column_liege_opinion
+			save_scope_as = arai_target_liege
+			random_vassal = {
+				limit = {
+					is_powerful_vassal = yes
+					arai_vassal_is_disloyal_trigger = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_variable = arai_fifth_column_cooldown }
+					NOT = { has_character_modifier = arai_fifth_column_backing }
+				}
+				save_scope_as = arai_fifth_column_vassal
 			}
 		}
 
-		# Spymaster detection alert for human lieges
 		if = {
 			limit = {
-				scope:arai_target_liege = {
-					is_ai = no
-					exists = cp:councillor_spymaster
-					cp:councillor_spymaster = { intrigue >= 12 }
+				exists = scope:arai_target_liege
+				exists = scope:arai_fifth_column_vassal
+			}
+			scope:arai_sponsor = {
+				set_variable = {
+					name = arai_sponsor_fifth_column_cooldown
+					value = yes
+					years = 3
+				}
+				remove_short_term_gold = 100
+			}
+			scope:arai_fifth_column_vassal = {
+				add_gold = 100
+				set_variable = {
+					name = arai_fifth_column_cooldown
+					value = yes
+					years = 5
+				}
+				add_character_modifier = {
+					modifier = arai_fifth_column_backing
+					years = 3
+				}
+				add_opinion = {
+					target = scope:arai_sponsor
+					modifier = arai_fifth_column_sponsor_opinion
+				}
+				add_opinion = {
+					target = scope:arai_target_liege
+					modifier = arai_fifth_column_liege_opinion
 				}
 			}
+
+			# Spymaster detection alert for human lieges
 			if = {
 				limit = {
-					scope:arai_target_liege.cp:councillor_spymaster = { intrigue >= 16 }
-				}
-				random = {
-					chance = 80
 					scope:arai_target_liege = {
-						send_interface_message = {
-							type = event_toast_effect_bad
-							title = arai_msg_fifth_column_detected_title
-							desc = arai_msg_fifth_column_detected_desc
-							left_icon = scope:arai_fifth_column_vassal
-							right_icon = scope:arai_sponsor
+						is_ai = no
+						exists = cp:councillor_spymaster
+						cp:councillor_spymaster = { intrigue >= 12 }
+					}
+				}
+				if = {
+					limit = {
+						scope:arai_target_liege.cp:councillor_spymaster = { intrigue >= 16 }
+					}
+					random = {
+						chance = 80
+						scope:arai_target_liege = {
+							send_interface_message = {
+								type = event_toast_effect_bad
+								title = arai_msg_fifth_column_detected_title
+								desc = arai_msg_fifth_column_detected_desc
+								left_icon = scope:arai_fifth_column_vassal
+								right_icon = scope:arai_sponsor
+							}
 						}
 					}
 				}
-			}
-			else = {
-				random = {
-					chance = 50
-					scope:arai_target_liege = {
-						send_interface_message = {
-							type = event_toast_effect_bad
-							title = arai_msg_fifth_column_detected_title
-							desc = arai_msg_fifth_column_detected_desc
-							left_icon = scope:arai_fifth_column_vassal
-							right_icon = scope:arai_sponsor
+				else = {
+					random = {
+						chance = 50
+						scope:arai_target_liege = {
+							send_interface_message = {
+								type = event_toast_effect_bad
+								title = arai_msg_fifth_column_detected_title
+								desc = arai_msg_fifth_column_detected_desc
+								left_icon = scope:arai_fifth_column_vassal
+								right_icon = scope:arai_sponsor
+							}
 						}
 					}
 				}
