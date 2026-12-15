@@ -12,6 +12,7 @@ arai_cleanup_grand_ambition_owner_effect = {
 
 # Runs in story_owner scope to pick archetype + target
 arai_select_grand_ambition_effect = {
+	save_scope_as = arai_ambition_owner
 	arai_cleanup_grand_ambition_owner_effect = yes
 
 	# 1. Coalition Architect: bordering Hegemon with >= 35 AE or >= 30 realm_size who outpowers us
@@ -19,10 +20,10 @@ arai_select_grand_ambition_effect = {
 		limit = {
 			is_independent_ruler = yes
 			any_neighboring_and_across_water_top_liege_realm_owner = {
-				NOT = { this = root }
-				NOT = { is_allied_to = root }
+				NOT = { this = scope:arai_ambition_owner }
+				NOT = { is_allied_to = scope:arai_ambition_owner }
 				is_alive = yes
-				max_military_strength > root.max_military_strength
+				max_military_strength > scope:arai_ambition_owner.max_military_strength
 				OR = {
 					AND = {
 						has_variable = arai_ae
@@ -34,10 +35,10 @@ arai_select_grand_ambition_effect = {
 		}
 		random_neighboring_and_across_water_top_liege_realm_owner = {
 			limit = {
-				NOT = { this = root }
-				NOT = { is_allied_to = root }
+				NOT = { this = scope:arai_ambition_owner }
+				NOT = { is_allied_to = scope:arai_ambition_owner }
 				is_alive = yes
-				max_military_strength > root.max_military_strength
+				max_military_strength > scope:arai_ambition_owner.max_military_strength
 				OR = {
 					AND = {
 						has_variable = arai_ae
@@ -67,7 +68,7 @@ arai_select_grand_ambition_effect = {
 				has_trait = seducer
 			}
 			any_neighboring_and_across_water_top_liege_realm_owner = {
-				NOT = { this = root }
+				NOT = { this = scope:arai_ambition_owner }
 				is_alive = yes
 				highest_held_title_tier >= tier_duchy
 				OR = {
@@ -84,7 +85,7 @@ arai_select_grand_ambition_effect = {
 		}
 		random_neighboring_and_across_water_top_liege_realm_owner = {
 			limit = {
-				NOT = { this = root }
+				NOT = { this = scope:arai_ambition_owner }
 				is_alive = yes
 				highest_held_title_tier >= tier_duchy
 				OR = {
@@ -112,24 +113,24 @@ arai_select_grand_ambition_effect = {
 	else_if = {
 		limit = {
 			any_neighboring_and_across_water_top_liege_realm_owner = {
-				NOT = { this = root }
-				NOT = { is_allied_to = root }
-				NOT = { has_truce = root }
+				NOT = { this = scope:arai_ambition_owner }
+				NOT = { is_allied_to = scope:arai_ambition_owner }
+				NOT = { has_truce = scope:arai_ambition_owner }
 				is_alive = yes
 				max_military_strength <= {
-					value = root.max_military_strength
+					value = scope:arai_ambition_owner.max_military_strength
 					multiply = 1.35
 				}
 			}
 		}
 		random_neighboring_and_across_water_top_liege_realm_owner = {
 			limit = {
-				NOT = { this = root }
-				NOT = { is_allied_to = root }
-				NOT = { has_truce = root }
+				NOT = { this = scope:arai_ambition_owner }
+				NOT = { is_allied_to = scope:arai_ambition_owner }
+				NOT = { has_truce = scope:arai_ambition_owner }
 				is_alive = yes
 				max_military_strength <= {
-					value = root.max_military_strength
+					value = scope:arai_ambition_owner.max_military_strength
 					multiply = 1.35
 				}
 			}
@@ -147,6 +148,7 @@ arai_select_grand_ambition_effect = {
 
 # Runs in story_owner scope every 180 days
 arai_execute_grand_ambition_pulse_effect = {
+	save_scope_as = arai_ambition_owner
 	if = {
 		limit = {
 			NOT = { has_character_modifier = arai_ambition_disrupted }
@@ -166,7 +168,7 @@ arai_execute_grand_ambition_pulse_effect = {
 					scope:arai_target = {
 						primary_heir ?= {
 							is_alive = yes
-							NOT = { is_allied_to = root }
+							NOT = { is_allied_to = scope:arai_ambition_owner }
 							save_temporary_scope_as = arai_obstacle_heir
 						}
 					}
@@ -219,7 +221,7 @@ arai_execute_grand_ambition_pulse_effect = {
 				}
 				scope:arai_puppet_vassal = {
 					add_opinion = {
-						target = root
+						target = scope:arai_ambition_owner
 						modifier = friendliness_opinion
 						opinion = 20
 					}
@@ -235,7 +237,7 @@ arai_execute_grand_ambition_pulse_effect = {
 				limit = {
 					scope:arai_target = {
 						any_neighboring_and_across_water_top_liege_realm_owner = {
-							NOT = { this = root }
+							NOT = { this = scope:arai_ambition_owner }
 							NOT = { this = scope:arai_target }
 							is_independent_ruler = yes
 							is_alive = yes
@@ -246,7 +248,7 @@ arai_execute_grand_ambition_pulse_effect = {
 				scope:arai_target = {
 					random_neighboring_and_across_water_top_liege_realm_owner = {
 						limit = {
-							NOT = { this = root }
+							NOT = { this = scope:arai_ambition_owner }
 							NOT = { this = scope:arai_target }
 							is_independent_ruler = yes
 							is_alive = yes
@@ -262,7 +264,7 @@ arai_execute_grand_ambition_pulse_effect = {
 				}
 				scope:arai_coalition_ally = {
 					add_opinion = {
-						target = root
+						target = scope:arai_ambition_owner
 						modifier = friendliness_opinion
 						opinion = 15
 					}
