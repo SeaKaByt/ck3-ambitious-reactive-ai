@@ -20,8 +20,14 @@ arai_coalition.0001 = {
 		}
 	}
 	theme = war
-	left_icon = scope:coalition_leader
-	right_icon = scope:arai_primary_demand_target
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:coalition_leader
+		animation = anger
+	}
 
 	immediate = {
 		save_scope_as = hegemon

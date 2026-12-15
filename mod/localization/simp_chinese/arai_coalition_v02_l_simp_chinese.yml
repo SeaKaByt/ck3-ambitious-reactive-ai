@@ -28,6 +28,7 @@
  arai_coalition_punitive_war_victory_desc:0 "包圍網迫使[DEFENDER.GetShortUIName]歸還近期征服的領土、解放邊境附庸、支付賠款，並簽署十年遏制條約。"
  arai_coalition_punitive_war_white_peace_desc:0 "戰爭以無勝負收場，略微緩和了[DEFENDER.GetShortUIName]的侵略擴張度。"
  arai_coalition_punitive_war_defeat_desc:0 "[DEFENDER.GetShortUIName]擊潰了包圍網，迫使同盟解散並索取戰爭賠款。"
+ arai_coalition_punitive_war_invalidated_desc:0 "因戰爭目標不再有效，包圍網懲罰戰爭宣告無效結束。"
 
  arai_join_coalition_interaction:0 "加入反霸權包圍網"
  arai_join_coalition_interaction_desc:0 "加入已成立的防禦與懲罰性包圍網，共同遏制這名征服者。"

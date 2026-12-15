@@ -28,6 +28,7 @@
  arai_coalition_punitive_war_victory_desc:0 "The coalition forces [DEFENDER.GetShortUIName] to return recent conquests, liberate border vassals, pay reparations, and accept a 10-year Containment Pact."
  arai_coalition_punitive_war_white_peace_desc:0 "The war ends inconclusively, slightly cooling [DEFENDER.GetShortUINamePossessive] Aggressive Expansion."
  arai_coalition_punitive_war_defeat_desc:0 "[DEFENDER.GetShortUIName] crushes the coalition, shattering the confederation and claiming reparations."
+ arai_coalition_punitive_war_invalidated_desc:0 "The punitive coalition war ends inconclusively because the target is no longer valid."
 
  arai_join_coalition_interaction:0 "Join Anti-Hegemon Coalition"
  arai_join_coalition_interaction_desc:0 "Join the defensive and punitive coalition formed to contain this conqueror."

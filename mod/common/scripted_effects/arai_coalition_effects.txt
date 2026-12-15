@@ -310,7 +310,7 @@ arai_select_coalition_demands_effect = {
 					is_alive = yes
 					is_landed = yes
 					highest_held_title_tier >= tier_duchy
-					NOT = { capital_county.duchy = scope:hegemon.capital_county.duchy }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
 					NOT = {
 						primary_title = {
 							target_is_de_jure_liege_or_above = scope:hegemon.primary_title
@@ -330,6 +330,7 @@ arai_select_coalition_demands_effect = {
 					}
 				}
 				max = 2
+				check_range_bounds = no
 				if = {
 					limit = { NOT = { exists = scope:demand_vassal_1 } }
 					save_scope_as = demand_vassal_1
@@ -351,7 +352,7 @@ arai_select_coalition_demands_effect = {
 						is_alive = yes
 						is_landed = yes
 						highest_held_title_tier >= tier_county
-						NOT = { capital_county.duchy = scope:hegemon.capital_county.duchy }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
 						OR = {
 							opinion = { target = scope:hegemon value < -15 }
 							is_in_faction = yes
@@ -362,6 +363,7 @@ arai_select_coalition_demands_effect = {
 						subtract = "opinion(scope:hegemon)"
 					}
 					max = 2
+					check_range_bounds = no
 					if = {
 						limit = { NOT = { exists = scope:demand_vassal_1 } }
 						save_scope_as = demand_vassal_1
@@ -387,13 +389,14 @@ arai_select_coalition_demands_effect = {
 						is_alive = yes
 						is_landed = yes
 						highest_held_title_tier >= tier_duchy
-						NOT = { capital_county.duchy = scope:hegemon.capital_county.duchy }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
 					}
 					order_by = {
 						value = 0
 						subtract = "opinion(scope:hegemon)"
 					}
 					max = 1
+					check_range_bounds = no
 					save_scope_as = demand_vassal_1
 				}
 			}
@@ -459,8 +462,18 @@ arai_execute_coalition_liberation_effect = {
 				}
 				resolve_title_and_vassal_change = scope:change
 			}
-			remove_variable = arai_recently_seized_by
-			remove_variable = arai_former_owner
+			if = {
+				limit = { has_variable = arai_recently_seized_by }
+				remove_variable = arai_recently_seized_by
+			}
+			if = {
+				limit = { has_variable = arai_former_owner }
+				remove_variable = arai_former_owner
+			}
+			if = {
+				limit = { exists = scope:arai_return_recipient }
+				clear_saved_scope = arai_return_recipient
+			}
 		}
 	}
 	if = {
@@ -500,8 +513,18 @@ arai_execute_coalition_liberation_effect = {
 				}
 				resolve_title_and_vassal_change = scope:change
 			}
-			remove_variable = arai_recently_seized_by
-			remove_variable = arai_former_owner
+			if = {
+				limit = { has_variable = arai_recently_seized_by }
+				remove_variable = arai_recently_seized_by
+			}
+			if = {
+				limit = { has_variable = arai_former_owner }
+				remove_variable = arai_former_owner
+			}
+			if = {
+				limit = { exists = scope:arai_return_recipient }
+				clear_saved_scope = arai_return_recipient
+			}
 		}
 	}
 	if = {
@@ -541,8 +564,18 @@ arai_execute_coalition_liberation_effect = {
 				}
 				resolve_title_and_vassal_change = scope:change
 			}
-			remove_variable = arai_recently_seized_by
-			remove_variable = arai_former_owner
+			if = {
+				limit = { has_variable = arai_recently_seized_by }
+				remove_variable = arai_recently_seized_by
+			}
+			if = {
+				limit = { has_variable = arai_former_owner }
+				remove_variable = arai_former_owner
+			}
+			if = {
+				limit = { exists = scope:arai_return_recipient }
+				clear_saved_scope = arai_return_recipient
+			}
 		}
 	}
 

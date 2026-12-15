@@ -30,6 +30,7 @@ story_arai_grand_ambition = {
 					add = 1
 				}
 			}
+			set_variable = { name = arai_counted_in_global value = yes }
 
 			set_variable = { name = arai_ambition_age value = 0 }
 
@@ -50,7 +51,11 @@ story_arai_grand_ambition = {
 
 	on_end = {
 		if = {
-			limit = { exists = global_var:arai_active_grand_ambitions }
+			limit = {
+				has_variable = arai_counted_in_global
+				exists = global_var:arai_active_grand_ambitions
+			}
+			remove_variable = arai_counted_in_global
 			if = {
 				limit = { global_var:arai_active_grand_ambitions > 0 }
 				change_global_variable = {

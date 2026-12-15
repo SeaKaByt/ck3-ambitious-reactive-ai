@@ -31,7 +31,7 @@ arai_coalition_punitive_war = {
 
 	on_declaration = {
 		on_declared_war = yes
-		scope:war = { save_scope_as = arai_punitive_war }
+		war = { save_scope_as = arai_punitive_war }
 		if = {
 			limit = {
 				scope:attacker = {
@@ -187,11 +187,31 @@ arai_coalition_punitive_war = {
 		}
 	}
 
+	on_invalidated_desc = {
+		desc = arai_coalition_punitive_war_invalidated_desc
+	}
+
+	on_invalidated = {}
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "arai_coalition_punitive_war_war_name"
+	war_name_base = "arai_coalition_punitive_war_war_name"
+	cb_name = "arai_coalition_punitive_war_name"
+	interface_priority = 90
+
 	attacker_score_from_occupation_scale = 150
+	defender_score_from_occupation_scale = 100
 	attacker_score_from_battles_scale = 150
 	defender_score_from_battles_scale = 150
+	max_attacker_score_from_battles = 150
+	max_defender_score_from_battles = 150
 
-	ai_can_do = {
-		always = yes
+	ai_score_mult = {
+		value = 1
 	}
 }

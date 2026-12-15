@@ -17,7 +17,7 @@ arai_unlanded.0001 = {
 	}
 	right_portrait = {
 		character = scope:arai_migrant
-		animation = personality_ambitious
+		animation = personality_bold
 	}
 
 	trigger = {
@@ -93,7 +93,7 @@ arai_unlanded.0010 = {
 
 	left_portrait = {
 		character = root
-		animation = personality_calculating
+		animation = scheme
 	}
 	right_portrait = {
 		character = scope:arai_exiled_claimant

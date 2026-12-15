@@ -36,6 +36,7 @@ arai_join_coalition_interaction = {
 			}
 		}
 		trigger_else = {
+			scope:recipient.confederation = { exists = var:arai_coalition_target }
 			scope:actor = {
 				NOT = { this = scope:recipient.confederation.var:arai_coalition_target }
 				NOT = { is_allied_to = scope:recipient.confederation.var:arai_coalition_target }
@@ -76,7 +77,7 @@ arai_leave_coalition_interaction = {
 		}
 		OR = {
 			scope:recipient = scope:actor
-			scope:recipient = scope:actor.confederation.var:arai_coalition_target
+			scope:actor.confederation.var:arai_coalition_target ?= scope:recipient
 		}
 	}
 

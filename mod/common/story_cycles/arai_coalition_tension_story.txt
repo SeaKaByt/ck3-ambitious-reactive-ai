@@ -170,6 +170,7 @@ story_arai_coalition_tension = {
 								}
 								order_by = max_military_strength
 								max = 1
+								check_range_bounds = no
 								save_scope_as = coalition_leader
 							}
 						}
