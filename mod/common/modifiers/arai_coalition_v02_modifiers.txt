@@ -2,13 +2,13 @@
 
 arai_coalition_tension_rising = {
 	icon = martial_negative
-	general_opinion = -5
+	independent_ruler_opinion = -5
 	dread_gain_mult = 0.10
 }
 
 arai_coalition_tension_critical = {
 	icon = dread_negative
-	general_opinion = -10
+	independent_ruler_opinion = -10
 	dread_gain_mult = 0.20
 	ai_boldness = -15
 }

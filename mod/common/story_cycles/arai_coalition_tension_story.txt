@@ -1,10 +1,43 @@
 ﻿# Ambitious & Reactive AI v0.2.0 - Coalition Tension Story Cycle (0-100 on Hegemon)
 
 story_arai_coalition_tension = {
+	visible = yes
+
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/armory.dds"
+	}
+
+	visualization = {
+		custom_string_key = "ARAI_COALITION_TENSION_STORY_STRING"
+		basic_counter = {
+			variable_name = "arai_coalition_tension"
+			min = 0
+			max = 100
+			label = "ARAI_TENSION_COUNTER_LABEL"
+			min_label = "ARAI_TENSION_MIN_LABEL"
+			max_label = "ARAI_TENSION_MAX_LABEL"
+		}
+		modifiers = {
+			arai_coalition_tension_rising
+			arai_coalition_tension_critical
+			arai_containment_pact
+		}
+	}
+
 	on_setup = {
 		set_variable = {
 			name = arai_coalition_tension
 			value = 20
+		}
+		story_owner = {
+			set_variable = {
+				name = arai_coalition_tension_display
+				value = root.var:arai_coalition_tension
+			}
 		}
 	}
 
@@ -12,6 +45,10 @@ story_arai_coalition_tension = {
 		story_owner = {
 			remove_character_modifier = arai_coalition_tension_rising
 			remove_character_modifier = arai_coalition_tension_critical
+			if = {
+				limit = { has_variable = arai_coalition_tension_display }
+				remove_variable = arai_coalition_tension_display
+			}
 		}
 	}
 
@@ -82,6 +119,13 @@ story_arai_coalition_tension = {
 					else_if = {
 						limit = { var:arai_coalition_tension > 100 }
 						set_variable = { name = arai_coalition_tension value = 100 }
+					}
+
+					story_owner = {
+						set_variable = {
+							name = arai_coalition_tension_display
+							value = root.var:arai_coalition_tension
+						}
 					}
 
 					# Visibility warnings & modifiers

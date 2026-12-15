@@ -11,6 +11,14 @@ story_arai_grand_ambition = {
 		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
 	}
 
+	visualization = {
+		custom_string_key = "ARAI_GRAND_AMBITION_STORY_STRING"
+		character = {
+			variable_name = "arai_ambition_target"
+			label = "ARAI_AMBITION_TARGET_LABEL"
+		}
+	}
+
 	on_setup = {
 		if = {
 			limit = { NOT = { has_game_rule = arai_grand_ambitions_on } }
@@ -45,6 +53,12 @@ story_arai_grand_ambition = {
 					}
 				}
 				end_story = yes
+			}
+			else = {
+				set_variable = {
+					name = arai_ambition_target
+					value = story_owner.var:arai_ambition_target
+				}
 			}
 		}
 	}
@@ -145,6 +159,7 @@ story_arai_grand_ambition = {
 						}
 						set_variable = { name = arai_target_inherited value = yes }
 						story_owner.var:arai_ambition_target.primary_heir = { save_scope_as = arai_new_target }
+						set_variable = { name = arai_ambition_target value = scope:arai_new_target }
 						story_owner = {
 							set_variable = { name = arai_ambition_target value = scope:arai_new_target }
 							if = {

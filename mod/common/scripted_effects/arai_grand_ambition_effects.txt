@@ -1,10 +1,22 @@
 ﻿# Ambitious & Reactive AI v0.4.0 - Grand Ambitions Scripted Effects
 
 arai_cleanup_grand_ambition_owner_effect = {
-	remove_variable = arai_ambition_target
-	remove_variable = arai_ambition_target_title
-	remove_variable = arai_ambition_archetype
-	remove_variable = arai_leaked_to_target
+	if = {
+		limit = { has_variable = arai_ambition_target }
+		remove_variable = arai_ambition_target
+	}
+	if = {
+		limit = { has_variable = arai_ambition_target_title }
+		remove_variable = arai_ambition_target_title
+	}
+	if = {
+		limit = { has_variable = arai_ambition_archetype }
+		remove_variable = arai_ambition_archetype
+	}
+	if = {
+		limit = { has_variable = arai_leaked_to_target }
+		remove_variable = arai_leaked_to_target
+	}
 	remove_character_modifier = arai_agenda_consolidator
 	remove_character_modifier = arai_agenda_puppeteer
 	remove_character_modifier = arai_agenda_coalition_architect
