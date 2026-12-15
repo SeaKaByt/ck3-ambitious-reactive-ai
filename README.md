@@ -3,10 +3,28 @@
 > **Make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 `1.21 (Florin)` native engine systems, with ZERO cheats, ZERO `.gui` overwrites, and 11 independent Game Rules in their own dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v2.3.0-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Status](https://img.shields.io/badge/Status-Early%20Beta%20(Pre--1.0%20Redesign)-orange)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> [!WARNING]
+> **Early Beta / Pre-1.0 Work-in-Progress Notice:** Even though the current Steam Workshop build carries legacy version number `2.3.0`, this mod is honestly in **Early Beta (Pre-1.0)** and currently undergoing a major architectural redesign.
+>
+> Right now, it provides a clean, `error.log`-verified, zero-overwrite baseline of AI behavioral tuning + a **defensive-only** Coalition prototype (`confederation_types`). It is **not** yet a finished `1.0` grand-strategy AI overhaul — see the active redesign roadmap below for where the mod is headed.
+
 > **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) (low-token quick-start & file map) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding features.
+
+---
+
+## Road to True v1.0 (Active Redesign)
+
+To move beyond shallow, single-tick AI tweaks and build a true `v1.0` strategic AI overhaul, development is focused on **three interlocking flagship pillars**:
+
+1. **Complete Offensive + Defensive Coalition System**:
+   - Upgrade the current defensive-only Confederation prototype with an escalating **Coalition Tension** `story_cycle` (30–60 day pulse), faction-style **Coalition Ultimatum** warnings, a custom **Punitive Coalition War CB** (zero vanilla overwrite), smart non-core / recent-conquest liberation stakes, and two-way player participation & diplomatic counterplay.
+2. **Soft-Compatible *More Interactive Vassals (MIV)* Integration**:
+   - Optional deep bridge that detects MIV (`2712590542`) when loaded together and reads MIV's **Loyalty / Treacherous** vassal states — letting ambitious foreign rulers and coalitions exploit disloyal vassals (while keeping a clean vanilla fallback when MIV is not installed).
+3. **Stateful Multi-Year AI Grand Ambitions (`story_cycle`)**:
+   - Replace disconnected yearly modifiers with persistent multi-stage AI strategic plans (e.g., **Consolidation / Usurpation**, **Habsburg-style Dynastic Succession Plotting**, and **Coalition Architect**) backed by Spymaster intelligence leaks and real player counterplay.
 
 ---
 
@@ -20,11 +38,11 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - Allies march across the continent to die unconditionally even when their own homeland is burning.
 - Capable unlanded courtiers sit around like disposable tools instead of striving upward.
 
-**Ambitious & Reactive AI (ARAI)** fixes these behaviors purely through **native CK3 `1.21` scripts and engine mechanics** — no free AI gold, no free AI troops, no fake stat buffs, and **100% toggleable via a dedicated `Ambitious & Reactive AI` Game Rules tab**.
+**Ambitious & Reactive AI (ARAI)** addresses these behaviors purely through **native CK3 `1.21` scripts and engine mechanics** — no free AI gold, no free AI troops, no fake stat buffs, and **100% toggleable via a dedicated `Ambitious & Reactive AI` Game Rules tab**.
 
 ---
 
-## Core Features (`v2.3.0`)
+## Currently Implemented in Current Workshop Build (`build 2.3.0` — Early Beta Baseline)
 
 ### 1. EU4-Style Aggressive Expansion (AE) & Target-Named Ring-1/Ring-2 Coalitions (包圍網) — *Per-County `target_titles` Formula in v2.3.0*
 - **Actual Conquered-Land AE (`on_war_won_attacker` via `list = target_titles`)**: Instead of penalizing you based on the defender's primary rank (no more `+35` Emperor AE just for taking 1 border county from the HRE!), AE inspects every county inside `target_titles` that actually changed hands:

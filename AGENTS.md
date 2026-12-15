@@ -1,6 +1,6 @@
 # AGENTS.md — Low-Token Developer Guide (`Ambitious & Reactive AI`)
 
-> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v2.3.0` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+> **Target**: CK3 `1.21.* (Florin)` | **Status**: `Early Beta (Pre-1.0 Redesign)` *(legacy Workshop build `2.3.0`)* | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
 > **Token Rule**: Never scan the whole vanilla `game/` folder or read unrelated mod files. Use the map below to open ONLY the 1–2 files you need.
 
 ---

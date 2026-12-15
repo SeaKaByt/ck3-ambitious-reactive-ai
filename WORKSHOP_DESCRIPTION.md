@@ -1,7 +1,9 @@
-[h1]Ambitious & Reactive AI (v2.2.0)[/h1]
-[b]Make CK3 rulers, allies, vassals, and unlanded courtiers act strategically — built on CK3 1.21 native mechanics with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules.[/b]
+[h1]Ambitious & Reactive AI [Early Beta — Pre-1.0][/h1]
+[b]Early Beta Notice:[/b] Even though the current Workshop package carries legacy build number 2.3.0, this mod is currently an [b]Early Beta baseline (Pre-1.0)[/b] undergoing an active architectural redesign. Right now it provides a clean, zero-overwrite foundation of AI behavioral tuning plus a [b]defensive-only[/b] Coalition prototype; upcoming pre-1.0 milestones add offensive Coalition Ultimatums & Punitive Wars, multi-year AI Grand Ambitions, and optional soft integration with [i]More Interactive Vassals[/i].
 
-[h2]Core Features (All Toggleable in Game Rules)[/h2]
+[b]Built on CK3 1.21 native mechanics with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules.[/b]
+
+[h2]Currently Implemented (Early Beta Baseline — All Toggleable in Game Rules)[/h2]
 [list]
 [*] [b]EU4-Style Aggressive Expansion & Native Coalitions (包圍網)[/b]: Offensive conquests generate visible AE and alarm neighboring realms. Rapid conquerors trigger uncapped, target-named defensive Confederations ([i]Anti-<Realm> Coalition[/i]) with full truce, alliance, and opinion counterplay.
 [*] [b]Dynastic Ambition & Marriage Politics[/b]: AI protects male kinsmen and good traits from casual matrilineal poaching, blocks unrelated foreign lowborn exploits, respects rank rarity, and stops spamming absurd offers at players.
