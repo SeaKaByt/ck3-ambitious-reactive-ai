@@ -1,0 +1,181 @@
+﻿# Ambitious & Reactive AI v0.2.0 - Two-Way Player Coalition Diplomatic Interactions
+
+arai_join_coalition_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_join_coalition_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		has_game_rule = arai_threat_coalition_on
+		scope:actor = {
+			is_ai = no
+			is_independent_ruler = yes
+			is_confederation_member = no
+		}
+		scope:recipient = {
+			OR = {
+				exists = var:arai_active_coalition
+				AND = {
+					is_confederation_member = yes
+					confederation.confederation_type ?= confederation_type:arai_coalition
+				}
+			}
+		}
+		NOT = { scope:actor = scope:recipient }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+		}
+		trigger_if = {
+			limit = { scope:recipient = { exists = var:arai_active_coalition } }
+			scope:actor = {
+				NOT = { is_allied_to = scope:recipient }
+				NOT = { has_truce = scope:recipient }
+			}
+		}
+		trigger_else = {
+			scope:actor = {
+				NOT = { this = scope:recipient.confederation.var:arai_coalition_target }
+				NOT = { is_allied_to = scope:recipient.confederation.var:arai_coalition_target }
+				NOT = { has_truce = scope:recipient.confederation.var:arai_coalition_target }
+			}
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { scope:recipient = { exists = var:arai_active_coalition } }
+			scope:recipient.var:arai_active_coalition = {
+				add_confederation_member = scope:actor
+			}
+		}
+		else = {
+			scope:recipient.confederation = {
+				add_confederation_member = scope:actor
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+arai_leave_coalition_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_leave_coalition_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			is_confederation_member = yes
+			confederation.confederation_type ?= confederation_type:arai_coalition
+		}
+		OR = {
+			scope:recipient = scope:actor
+			scope:recipient = scope:actor.confederation.var:arai_coalition_target
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			add_prestige = -50
+			confederation = {
+				remove_confederation_member = scope:actor
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+arai_form_coalition_interaction = {
+	category = interaction_category_hostile
+	desc = arai_form_coalition_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		has_game_rule = arai_threat_coalition_on
+		scope:actor = {
+			is_ai = no
+			is_independent_ruler = yes
+			is_confederation_member = no
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom
+			realm_size >= 20
+			has_variable = arai_ae
+			var:arai_ae >= 50
+			NOT = { exists = var:arai_active_coalition }
+			NOT = { this = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			NOT = { is_allied_to = scope:recipient }
+			NOT = { has_truce = scope:recipient }
+		}
+		scope:recipient = {
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				is_ai = yes
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				is_confederation_member = no
+				is_imprisoned = no
+				NOT = { this = scope:recipient }
+				NOT = { is_allied_to = scope:recipient }
+				NOT = { has_truce = scope:recipient }
+				opinion = { target = scope:recipient value < 0 }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = hegemon }
+		scope:actor = {
+			create_confederation = {
+				name = arai_coalition_name
+				type = confederation_type:arai_coalition
+			}
+		}
+		scope:new_confederation ?= {
+			set_coa = scope:actor.primary_title
+			set_variable = {
+				name = arai_coalition_target
+				value = scope:hegemon
+			}
+			save_scope_as = formed_coalition
+		}
+		if = {
+			limit = { exists = scope:formed_coalition }
+			scope:hegemon = {
+				set_variable = {
+					name = arai_active_coalition
+					value = scope:formed_coalition
+				}
+				arai_evaluate_coalition_against_hegemon_effect = yes
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

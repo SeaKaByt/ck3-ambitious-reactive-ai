@@ -248,5 +248,373 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				}
 			}
 		}
+
+		# v0.2.0: Start Coalition Tension story cycle on the Hegemon if offensive coalitions are enabled
+		if = {
+			limit = {
+				has_game_rule = arai_coalition_war_on
+				exists = scope:hegemon.var:arai_active_coalition
+				scope:hegemon.var:arai_active_coalition = {
+					any_confederation_member = { count >= 2 }
+				}
+				scope:hegemon = {
+					NOT = { any_owned_story = { story_type = story_arai_coalition_tension } }
+					NOT = { has_character_modifier = arai_containment_pact }
+				}
+			}
+			scope:hegemon = {
+				create_story = story_arai_coalition_tension
+			}
+		}
+	}
+}
+
+# 4-Tier Core vs. Non-Core Liberation Selector (requires scope:hegemon; optional scope:coalition_leader)
+arai_select_coalition_demands_effect = {
+	if = {
+		limit = {
+			exists = scope:hegemon
+			scope:hegemon = {
+				is_alive = yes
+				is_landed = yes
+			}
+		}
+		set_local_variable = { name = arai_demands_selected value = yes }
+
+		# Priority 1: Recent Conquests (up to 3 counties seized by hegemon in last 15 years, excluding capital duchy)
+		scope:hegemon = {
+			every_sub_realm_county = {
+				limit = {
+					has_variable = arai_recently_seized_by
+					var:arai_recently_seized_by = scope:hegemon
+					NOT = { this = scope:hegemon.capital_county }
+					NOT = { duchy = scope:hegemon.capital_county.duchy }
+				}
+				if = {
+					limit = { NOT = { exists = scope:demand_county_1 } }
+					save_scope_as = demand_county_1
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:demand_county_2 } }
+					save_scope_as = demand_county_2
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:demand_county_3 } }
+					save_scope_as = demand_county_3
+				}
+			}
+
+			# Priority 2: Non-De-Jure Border Vassals (up to 2 Duke/King vassals outside primary de jure)
+			ordered_vassal = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					highest_held_title_tier >= tier_duchy
+					NOT = { capital_county.duchy = scope:hegemon.capital_county.duchy }
+					NOT = {
+						primary_title = {
+							target_is_de_jure_liege_or_above = scope:hegemon.primary_title
+						}
+					}
+				}
+				order_by = {
+					value = 0
+					subtract = "opinion(scope:hegemon)"
+					if = {
+						limit = { NOT = { faith = scope:hegemon.faith } }
+						add = 50
+					}
+					if = {
+						limit = { NOT = { culture = scope:hegemon.culture } }
+						add = 25
+					}
+				}
+				max = 2
+				if = {
+					limit = { NOT = { exists = scope:demand_vassal_1 } }
+					save_scope_as = demand_vassal_1
+				}
+				else_if = {
+					limit = {
+						NOT = { exists = scope:demand_vassal_2 }
+						NOT = { this = scope:demand_vassal_1 }
+					}
+					save_scope_as = demand_vassal_2
+				}
+			}
+
+			# Priority 3: Disloyal Non-Core Powerful Vassals (if no non-de-jure vassal selected yet)
+			if = {
+				limit = { NOT = { exists = scope:demand_vassal_1 } }
+				ordered_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						highest_held_title_tier >= tier_county
+						NOT = { capital_county.duchy = scope:hegemon.capital_county.duchy }
+						OR = {
+							opinion = { target = scope:hegemon value < -15 }
+							is_in_faction = yes
+						}
+					}
+					order_by = {
+						value = 0
+						subtract = "opinion(scope:hegemon)"
+					}
+					max = 2
+					if = {
+						limit = { NOT = { exists = scope:demand_vassal_1 } }
+						save_scope_as = demand_vassal_1
+					}
+					else_if = {
+						limit = {
+							NOT = { exists = scope:demand_vassal_2 }
+							NOT = { this = scope:demand_vassal_1 }
+						}
+						save_scope_as = demand_vassal_2
+					}
+				}
+			}
+
+			# Priority 4: Fully De-Jure Fallback (1 lowest-opinion non-capital Duke/King vassal)
+			if = {
+				limit = {
+					NOT = { exists = scope:demand_county_1 }
+					NOT = { exists = scope:demand_vassal_1 }
+				}
+				ordered_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						highest_held_title_tier >= tier_duchy
+						NOT = { capital_county.duchy = scope:hegemon.capital_county.duchy }
+					}
+					order_by = {
+						value = 0
+						subtract = "opinion(scope:hegemon)"
+					}
+					max = 1
+					save_scope_as = demand_vassal_1
+				}
+			}
+		}
+
+		# Save primary display target for Ultimatum event localization & right_icon
+		if = {
+			limit = { exists = scope:demand_vassal_1 }
+			scope:demand_vassal_1 = { save_scope_as = arai_primary_demand_target }
+		}
+		else_if = {
+			limit = { exists = scope:demand_county_1 }
+			scope:demand_county_1 = { save_scope_as = arai_primary_demand_target }
+		}
+		else = {
+			scope:hegemon = { save_scope_as = arai_primary_demand_target }
+		}
+	}
+}
+
+# Execute 4-Tier Liberation + Reparations + Containment Pact (requires scope:hegemon; optional scope:coalition_leader)
+arai_execute_coalition_liberation_effect = {
+	if = {
+		limit = { NOT = { has_local_variable = arai_demands_selected } }
+		arai_select_coalition_demands_effect = yes
+	}
+
+	# 1. Return Priority 1 recently conquered counties
+	if = {
+		limit = {
+			exists = scope:demand_county_1
+			scope:demand_county_1.holder.top_liege = scope:hegemon
+		}
+		scope:demand_county_1 = {
+			if = {
+				limit = {
+					exists = var:arai_former_owner
+					var:arai_former_owner = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { top_liege = scope:hegemon }
+					}
+				}
+				var:arai_former_owner = { save_scope_as = arai_return_recipient }
+			}
+			else_if = {
+				limit = {
+					exists = scope:coalition_leader
+					scope:coalition_leader = { is_alive = yes is_landed = yes }
+				}
+				scope:coalition_leader = { save_scope_as = arai_return_recipient }
+			}
+			if = {
+				limit = { exists = scope:arai_return_recipient }
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:arai_return_recipient
+					change = scope:change
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+			remove_variable = arai_recently_seized_by
+			remove_variable = arai_former_owner
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:demand_county_2
+			scope:demand_county_2.holder.top_liege = scope:hegemon
+		}
+		scope:demand_county_2 = {
+			if = {
+				limit = {
+					exists = var:arai_former_owner
+					var:arai_former_owner = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { top_liege = scope:hegemon }
+					}
+				}
+				var:arai_former_owner = { save_scope_as = arai_return_recipient }
+			}
+			else_if = {
+				limit = {
+					exists = scope:coalition_leader
+					scope:coalition_leader = { is_alive = yes is_landed = yes }
+				}
+				scope:coalition_leader = { save_scope_as = arai_return_recipient }
+			}
+			if = {
+				limit = { exists = scope:arai_return_recipient }
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:arai_return_recipient
+					change = scope:change
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+			remove_variable = arai_recently_seized_by
+			remove_variable = arai_former_owner
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:demand_county_3
+			scope:demand_county_3.holder.top_liege = scope:hegemon
+		}
+		scope:demand_county_3 = {
+			if = {
+				limit = {
+					exists = var:arai_former_owner
+					var:arai_former_owner = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { top_liege = scope:hegemon }
+					}
+				}
+				var:arai_former_owner = { save_scope_as = arai_return_recipient }
+			}
+			else_if = {
+				limit = {
+					exists = scope:coalition_leader
+					scope:coalition_leader = { is_alive = yes is_landed = yes }
+				}
+				scope:coalition_leader = { save_scope_as = arai_return_recipient }
+			}
+			if = {
+				limit = { exists = scope:arai_return_recipient }
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:arai_return_recipient
+					change = scope:change
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+			remove_variable = arai_recently_seized_by
+			remove_variable = arai_former_owner
+		}
+	}
+
+	# 2. Liberate Priority 2/3/4 vassals
+	if = {
+		limit = {
+			exists = scope:demand_vassal_1
+			scope:demand_vassal_1 = {
+				is_alive = yes
+				is_landed = yes
+				top_liege = scope:hegemon
+			}
+		}
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		scope:demand_vassal_1 = {
+			change_liege_or_become_independent = {
+				CHANGE = scope:change
+				VASSAL = this
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+	if = {
+		limit = {
+			exists = scope:demand_vassal_2
+			scope:demand_vassal_2 = {
+				is_alive = yes
+				is_landed = yes
+				top_liege = scope:hegemon
+			}
+		}
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		scope:demand_vassal_2 = {
+			change_liege_or_become_independent = {
+				CHANGE = scope:change
+				VASSAL = this
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+
+	# 3. War reparations & 10-year Containment Pact
+	if = {
+		limit = {
+			exists = scope:coalition_leader
+			scope:coalition_leader = { is_alive = yes }
+			scope:hegemon = { gold >= 50 }
+		}
+		scope:hegemon = {
+			pay_short_term_gold = {
+				target = scope:coalition_leader
+				gold = {
+					value = scope:hegemon.yearly_character_income
+					multiply = 1.5
+					min = 100
+					max = 500
+				}
+			}
+		}
+	}
+	scope:hegemon = {
+		add_character_modifier = {
+			modifier = arai_containment_pact
+			years = 10
+		}
 	}
 }
