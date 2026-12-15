@@ -74,7 +74,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - **Native Story Cycle Tension Bar**: Tracks Coalition Tension (`0–100%`) directly in the native Story Cycle UI.
 - **Strategic Intelligence Ledger (Decision)**: Zero-cost player decision (`Consult Strategic Intelligence Ledger`) to inspect your exact AE, Coalition Tension, active Coalition threats, MIV bridge status, and Paper-Tiger warnings anytime.
 - **Foreign Ruler Intelligence Brief (Character Interaction)**: Right-click any ruler (`Inspect Strategic Intelligence`) to view their AE, Coalition status, internal stability, and suspected Grand Ambitions.
-- **Transparent Modifier Tooltips**: Every behavioral modifier (`_desc`) in both English and Traditional Chinese explicitly displays its exact `ai_*` weights (`ai_boldness`, `ai_war_chance`, `ai_rationality`, `ai_honor`, `ai_greed`) and scripted mechanics.
+- **Immersive Modifier Tooltips**: Character modifier descriptions (`_desc`) in both English and Traditional Chinese use concise, atmospheric flavor text while letting CK3's native stat lines display naturally — keeping exact numbers inside the on-demand Strategic Intelligence Ledger and Foreign Intelligence Brief.
 
 ---
 

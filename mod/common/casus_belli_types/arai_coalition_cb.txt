@@ -71,34 +71,11 @@ arai_coalition_punitive_war = {
 	on_victory = {
 		scope:attacker = {
 			save_scope_as = coalition_leader
-			add_prestige = 300
+			add_prestige = 500
 		}
 		scope:defender = {
 			save_scope_as = hegemon
-			arai_execute_coalition_liberation_effect = yes
-			if = {
-				limit = { has_variable = arai_ae }
-				change_variable = { name = arai_ae subtract = 45 }
-				if = {
-					limit = { var:arai_ae < 0 }
-					set_variable = { name = arai_ae value = 0 }
-				}
-			}
-			arai_sync_ae_modifiers_effect = yes
-			random_owned_story = {
-				limit = { story_type = story_arai_coalition_tension }
-				end_story = yes
-			}
-		}
-		hidden_effect = {
-			scope:attacker = {
-				add_truce_both_ways = {
-					character = scope:defender
-					days = 3650
-					war = root.war
-					result = victory
-				}
-			}
+			arai_execute_coalition_war_defeat_effect = yes
 		}
 	}
 
@@ -135,27 +112,8 @@ arai_coalition_punitive_war = {
 	}
 
 	on_defeat = {
-		scope:defender = {
-			add_prestige = 350
-			add_character_modifier = {
-				modifier = arai_crushed_coalition
-				years = 5
-			}
-			if = {
-				limit = { has_variable = arai_ae }
-				change_variable = { name = arai_ae subtract = 10 }
-				if = {
-					limit = { var:arai_ae < 0 }
-					set_variable = { name = arai_ae value = 0 }
-				}
-			}
-			arai_sync_ae_modifiers_effect = yes
-			random_owned_story = {
-				limit = { story_type = story_arai_coalition_tension }
-				end_story = yes
-			}
-		}
 		scope:attacker = {
+			save_scope_as = coalition_leader
 			if = {
 				limit = { gold >= 50 }
 				pay_short_term_gold = {
@@ -167,23 +125,25 @@ arai_coalition_punitive_war = {
 					}
 				}
 			}
-			if = {
-				limit = {
-					is_confederation_member = yes
-					confederation.confederation_type ?= confederation_type:arai_coalition
-				}
-				confederation = { disband_confederation = yes }
-			}
 		}
-		hidden_effect = {
-			scope:attacker = {
-				add_truce_both_ways = {
-					character = scope:defender
-					days = 1825
-					war = root.war
-					result = defeat
+		scope:defender = {
+			save_scope_as = hegemon
+			add_prestige = 750
+			add_dread = 25
+			add_character_modifier = {
+				modifier = arai_crushed_coalition
+				years = 5
+			}
+			if = {
+				limit = { has_variable = arai_ae }
+				change_variable = { name = arai_ae subtract = 20 }
+				if = {
+					limit = { var:arai_ae < 0 }
+					set_variable = { name = arai_ae value = 0 }
 				}
 			}
+			arai_sync_ae_modifiers_effect = yes
+			arai_disband_active_coalition_with_truces_effect = yes
 		}
 	}
 

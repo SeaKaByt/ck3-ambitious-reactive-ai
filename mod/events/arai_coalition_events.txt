@@ -62,30 +62,7 @@ arai_coalition.0001 = {
 	option = {
 		name = arai_coalition.0001.a
 
-		arai_execute_coalition_liberation_effect = yes
-		if = {
-			limit = { has_variable = arai_ae }
-			change_variable = { name = arai_ae subtract = 40 }
-			if = {
-				limit = { var:arai_ae < 0 }
-				set_variable = { name = arai_ae value = 0 }
-			}
-		}
-		arai_sync_ae_modifiers_effect = yes
-
-		if = {
-			limit = { exists = scope:coalition_leader }
-			add_truce_both_ways = {
-				character = scope:coalition_leader
-				days = 3650
-				name = TRUCE_ARAI_CONTAINMENT
-			}
-		}
-
-		random_owned_story = {
-			limit = { story_type = story_arai_coalition_tension }
-			end_story = yes
-		}
+		arai_execute_coalition_yield_effect = yes
 		if = {
 			limit = { has_variable = arai_temp_coalition_strength }
 			remove_variable = arai_temp_coalition_strength

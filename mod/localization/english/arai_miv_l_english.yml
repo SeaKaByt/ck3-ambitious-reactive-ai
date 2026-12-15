@@ -1,13 +1,13 @@
 ﻿l_english:
  # Modifiers
  arai_miv_fractured_vassals:0 "Fractured Vassals (Paper Tiger)"
- arai_miv_fractured_vassals_desc:0 "Defiant and faction-aligned powerful vassals have exposed internal weakness, forcing this ruler onto the defensive while emboldening ambitious neighbors.\nEffect: AI War Chance -35%, AI Boldness -20 (forces defensive stabilization & 75-gold vassal appeasement); warns that neighbors smell blood and may fund fifth-column vassals."
+ arai_miv_fractured_vassals_desc:0 "Defiant and faction-aligned powerful vassals have exposed internal weakness, forcing this ruler onto the defensive while emboldening ambitious neighbors."
  arai_miv_smells_blood:0 "Smells Blood Across the Border"
- arai_miv_smells_blood_desc:0 "This ruler perceives a neighboring Paper-Tiger realm whose rebellious vassals leave it ripe for opportunistic aggression.\nEffect: AI Boldness +25, AI War Chance +25%; primes opportunistic strikes against a fractured neighbor."
+ arai_miv_smells_blood_desc:0 "This ruler perceives a neighboring Paper-Tiger realm whose rebellious vassals leave it ripe for opportunistic aggression."
  arai_miv_smells_blood_major:0 "Senses Imminent Collapse"
- arai_miv_smells_blood_major_desc:0 "With vassal defiance confirmed on the ground, this opportunistic neighbor is poised to strike a fractured rival.\nEffect: AI Boldness +40, AI War Chance +40%; MIV vassal defiance confirmed on the target, strongly favoring war."
+ arai_miv_smells_blood_major_desc:0 "With vassal defiance confirmed on the ground, this opportunistic neighbor is poised to strike a fractured rival."
  arai_fifth_column_backing:0 "Foreign Fifth-Column Backing"
- arai_fifth_column_backing_desc:0 "A foreign rival or coalition has secretly subsidized this powerful vassal's treasury and ambitions to undermine their liege.\nEffect: AI Boldness +25 (alongside +0.3 Monthly Prestige & -15 Liege Opinion); funded by a hostile neighbor or coalition."
+ arai_fifth_column_backing_desc:0 "A foreign rival or coalition has secretly subsidized this powerful vassal's treasury and ambitions to undermine their liege."
 
  # Opinion Modifiers
  arai_fifth_column_sponsor_opinion:0 "Foreign Fifth-Column Subsidies"

@@ -1,10 +1,10 @@
 ﻿l_english:
  arai_coalition_tension_rising:0 "Coalition Tension Rising"
- arai_coalition_tension_rising_desc:0 "Neighboring coalition members are actively mobilizing against this ruler's unchecked expansion. Track exact progress in the native Story Cycle Tension bar.\nEffect: Foreign Independent Rulers Opinion -5; Tension 50%+ (75% triggers Critical warning, 100% triggers a Coalition Ultimatum)."
+ arai_coalition_tension_rising_desc:0 "Neighboring coalition members are actively mobilizing against this ruler's unchecked expansion."
  arai_coalition_tension_critical:0 "Coalition Ultimatum Imminent"
- arai_coalition_tension_critical_desc:0 "The anti-hegemon coalition is on the brink of war. Expect an ultimatum demanding territorial concessions or vassal liberation.\nEffect: Foreign Independent Rulers Opinion -10, AI Boldness -15; Tension 75%+ (at 100%, the coalition issues an Ultimatum or launches a Punitive War; tracked in Story Cycle bar)."
+ arai_coalition_tension_critical_desc:0 "The anti-hegemon coalition is on the brink of war. Expect an ultimatum demanding territorial concessions or vassal liberation."
  arai_containment_pact:0 "Containment Pact"
- arai_containment_pact_desc:0 "Bound by a humiliating containment settlement, this ruler is deterred from further aggressive expansion for a decade.\nEffect: AI War Chance -50%, AI Boldness -25; blocks new coalition tension buildup for 10 years."
+ arai_containment_pact_desc:0 "Bound by a humiliating containment settlement, this ruler is deterred from further aggressive expansion for a decade."
  arai_crushed_coalition:0 "Crushed the Coalition"
  arai_crushed_coalition_desc:0 "Having shattered a punitive coalition on the battlefield, this ruler's military prestige and dread stand unchallenged."
 

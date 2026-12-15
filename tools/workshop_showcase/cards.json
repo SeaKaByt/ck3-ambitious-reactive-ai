@@ -2,6 +2,8 @@
   "mod": {
     "name_en": "REALPOLITIK AI",
     "name_tc": "REALPOLITIK AI · 現實政治",
+    "tagline_en": "CK3 1.21 FLORIN  •  NATIVE CONFEDERATIONS  •  ZERO BLOAT",
+    "tagline_tc": "CK3 1.21 FLORIN  •  原生同盟引擎  •  零膨脹高相容",
     "bg_candidates": [
       "screenshots/bg_map.png",
       "screenshots/bg_map.jpg"
@@ -33,16 +35,56 @@
           }
         },
         {
-          "file": "shot1_ultimatum.png",
-          "fit": "contain",
-          "crop_hint": "16:10 event or confederation badge crop",
+          "type": "highlights",
           "en": {
-            "label": "Coalition Ultimatum & Punitive War",
-            "capture_hint": "Capture the Coalition Ultimatum event (arai_coalition.0001), Tension bar, or Anti-Hegemon Confederation badge."
+            "label": "Tier-Scaled Coalition Mechanics",
+            "items": [
+              {
+                "icon": "&#9876;",
+                "title": "EU4-Style Aggressive Expansion",
+                "desc": "Per-county AE scales by faith & proximity, triggering Ring-1 & Ring-2 defensive Confederations at 50+ / 85+ AE."
+              },
+              {
+                "icon": "&#9878;",
+                "title": "Coalition Tension & Ultimatums",
+                "desc": "Native Story Cycle tracks Tension (0–100), firing a Coalition Ultimatum or multi-member Punitive War CB."
+              },
+              {
+                "icon": "&#9819;",
+                "title": "Tier-Scaled Vassal Liberation",
+                "desc": "Yielding or losing liberates non-core Kings, Dukes, or Counts, cuts Crown Authority, and enforces 10-year truces."
+              },
+              {
+                "icon": "&#9998;",
+                "title": "Player Counterplay & Diplomacy",
+                "desc": "Join or leave Coalitions via interactions, cool AE in peacetime, or break pacts with alliances and truces."
+              }
+            ]
           },
           "tc": {
-            "label": "包圍網最後通牒與懲戒戰爭",
-            "capture_hint": "擷取包圍網最後通牒事件（arai_coalition.0001）、張力條或反霸權同盟徽章。"
+            "label": "階級縮放包圍網機制",
+            "items": [
+              {
+                "icon": "&#9876;",
+                "title": "EU4 式侵略擴張警戒值",
+                "desc": "依信仰與距離按伯爵領累積 AE，達 50+／85+ 時自動觸發第一圈與第二圈防禦包圍網。"
+              },
+              {
+                "icon": "&#9878;",
+                "title": "包圍網張力與最後通牒",
+                "desc": "原生故事線追蹤 0–100 張力，滿額即發出最後通牒或發動多國聯軍懲戒戰爭。"
+              },
+              {
+                "icon": "&#9819;",
+                "title": "階級縮放附庸解放懲罰",
+                "desc": "屈服或戰敗將依帝國／王國階級解放非核心國王與公爵、降級王權，並簽訂十年停戰遏制協議。"
+              },
+              {
+                "icon": "&#9998;",
+                "title": "玩家雙向外交與反制",
+                "desc": "玩家可透過互動加入或退出包圍網，亦能藉由聯姻、停戰與和平冷卻瓦解敵對同盟。"
+              }
+            ]
           }
         }
       ]
@@ -72,16 +114,56 @@
           }
         },
         {
-          "file": "shot2_foreign_intel.png",
-          "fit": "contain",
-          "crop_hint": "Right-click intel brief window crop",
+          "type": "highlights",
           "en": {
-            "label": "Foreign Ruler Intelligence Brief",
-            "capture_hint": "Capture the right-click Foreign Intelligence Brief report or Spymaster Grand Ambition intel leak event."
+            "label": "Three Strategic AI Archetypes",
+            "items": [
+              {
+                "icon": "&#9876;",
+                "title": "The Consolidator",
+                "desc": "Focuses CB target selection, counter-MaA recruitment, and war preparations on one rival realm."
+              },
+              {
+                "icon": "&#9813;",
+                "title": "The Dynastic Puppeteer",
+                "desc": "Weaves 180-day marriage steering, hook fabrication, vassal bribery, and covert murder plots."
+              },
+              {
+                "icon": "&#9873;",
+                "title": "The Coalition Architect",
+                "desc": "Builds diplomatic solidarity among neighbors and arms counter-regiments against an overbearing hegemon."
+              },
+              {
+                "icon": "&#128065;",
+                "title": "Spymaster Intel Leaks",
+                "desc": "Skilled Spymasters expose plots to human targets, letting you disrupt networks or fortify borders."
+              }
+            ]
           },
           "tc": {
-            "label": "外國領主情報簡報",
-            "capture_hint": "擷取右鍵「外國情報簡報」報告，或間諜頭子揭露宏圖大志的情報洩密事件。"
+            "label": "三大 AI 大戰略原型",
+            "items": [
+              {
+                "icon": "&#9876;",
+                "title": "整合吞併者（Consolidator）",
+                "desc": "集中宣戰權重、針對性常備軍反制招兵與軍備資源，鎖定單一宿敵發動連環併吞。"
+              },
+              {
+                "icon": "&#9813;",
+                "title": "王朝傀儡師（Dynastic Puppeteer）",
+                "desc": "每 180 天推動聯姻滲透、製造牽制、賄賂敵對附庸與暗殺陰謀，從內部瓦解對手。"
+              },
+              {
+                "icon": "&#9873;",
+                "title": "包圍網建築師（Coalition Architect）",
+                "desc": "積極串聯霸權周邊鄰國提升互信、針對性擴軍，牽制超級強權的無止境擴張。"
+              },
+              {
+                "icon": "&#128065;",
+                "title": "間諜頭子情報洩密",
+                "desc": "高謀略間諜頭子可偵破 AI 陰謀並向玩家預警，讓您花費金幣瓦解線人或加固邊防。"
+              }
+            ]
           }
         }
       ]
@@ -111,16 +193,56 @@
           }
         },
         {
-          "file": "shot3_minister_event.png",
-          "fit": "contain",
-          "crop_hint": "Event dialog crop",
+          "type": "highlights",
           "en": {
-            "label": "Rising Ministers & Exiled Claimants",
-            "capture_hint": "Capture an Unquiet Talent, Exiled Claimant Bargain, or Free-Company Frontier event (arai_unlanded.0001/0010/0020)."
+            "label": "Dynamic Realm & Court Systems",
+            "items": [
+              {
+                "icon": "&#9888;",
+                "title": "MIV Paper-Tiger & Fifth Column",
+                "desc": "Detects fractured vassals (with MIV soft-integration & vanilla fallback), inviting opportunistic strikes and foreign subsidies."
+              },
+              {
+                "icon": "&#9812;",
+                "title": "Unlanded Meritocracy & Claimants",
+                "desc": "Unemployed talent seeks patronage, exiled claimants bargain for backing, and Free Companies raid rival borders."
+              },
+              {
+                "icon": "&#128737;",
+                "title": "Smart Counter-MaA & Crown Jewels",
+                "desc": "AI counters strong neighbors' MaA regiments and fiercely defends Florin Trade Goods and high-prosperity cores."
+              },
+              {
+                "icon": "&#9881;",
+                "title": "12 Modular Game Rules",
+                "desc": "Every pillar can be toggled independently in its own tab, with clean save-safe defaults."
+              }
+            ]
           },
           "tc": {
-            "label": "能臣出走與流亡宣稱者交易",
-            "capture_hint": "擷取「懷才不遇的能臣」、「流亡宣稱者交易」或「邊境自由傭兵團」事件視窗。"
+            "label": "動態朝政與宮廷生態系統",
+            "items": [
+              {
+                "icon": "&#9888;",
+                "title": "MIV 外強中乾與第五縱隊",
+                "desc": "動態偵測 MIV 或原版封臣離心狀態，觸發鄰國趁火打劫與外敵暗中資助叛亂封臣。"
+              },
+              {
+                "icon": "&#9812;",
+                "title": "能臣出走、宣稱者與傭兵團",
+                "desc": "懷才不遇的廷臣另謀高就、流亡宣稱者主動交易換取支持，自由傭兵團亦會受雇襲擾敵境。"
+              },
+              {
+                "icon": "&#128737;",
+                "title": "反制招兵與核心領地防衛",
+                "desc": "AI 會針對強鄰兵種動態招兵反制，並優先死守高繁榮度與 1.21 特產貿易重鎮。"
+              },
+              {
+                "icon": "&#9881;",
+                "title": "12 項獨立遊戲規則",
+                "desc": "專屬分頁內建 12 項開關，可依喜好自由啟閉各大模組支柱，輕量不影響原版平衡。"
+              }
+            ]
           }
         }
       ]

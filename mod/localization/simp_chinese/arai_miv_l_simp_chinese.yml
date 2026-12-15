@@ -1,13 +1,13 @@
 ﻿l_simp_chinese:
  # Modifiers (Traditional Chinese for 繁體中文 mod compatibility)
  arai_miv_fractured_vassals:0 "藩鎮離心（紙老虎）"
- arai_miv_fractured_vassals_desc:0 "多位強大封臣抗命或加入派系，使外敵看穿本國的內部虛弱，迫使統治者轉入守勢先安內。\n【效果】AI 開戰傾向 -35%、膽識 -20（迫使 AI 轉入守勢並花費 75 金幣安撫附庸）；鄰國將趁虛而入並可能暗中資助第五縱隊封臣。"
+ arai_miv_fractured_vassals_desc:0 "多位強大封臣抗命或加入派系，使外敵看穿本國的內部虛弱，迫使統治者轉入守勢先安內。"
  arai_miv_smells_blood:0 "嗅到邊境血腥味"
- arai_miv_smells_blood_desc:0 "這位統治者察覺鄰國封臣離心、外強中乾，正準備趁火打劫。\n【效果】AI 膽識 +25、開戰傾向 +25%；準備對內部分裂的鄰國發動趁火打劫的進攻。"
+ arai_miv_smells_blood_desc:0 "這位統治者察覺鄰國封臣離心、外強中乾，正準備趁火打劫。"
  arai_miv_smells_blood_major:0 "窺見鄰國瀕臨崩解"
- arai_miv_smells_blood_major_desc:0 "鄰國強藩動盪已成事實，這位野心勃勃的鄰君正虎視眈眈準備出兵。\n【效果】AI 膽識 +40、開戰傾向 +40%；已確認目標觸發 MIV 封臣抗命，極可能立即出兵。"
+ arai_miv_smells_blood_major_desc:0 "鄰國強藩動盪已成事實，這位野心勃勃的鄰君正虎視眈眈準備出兵。"
  arai_fifth_column_backing:0 "外國第五縱隊資助"
- arai_fifth_column_backing_desc:0 "敵對鄰國或包圍網暗中向這位強大封臣輸送金錢與支持，鼓動其架空或背叛宗主。\n【效果】AI 膽識 +25（並附帶每月威望 +0.3 與對宗主好感 -15）；受敵對鄰國或包圍網暗中資助。"
+ arai_fifth_column_backing_desc:0 "敵對鄰國或包圍網暗中向這位強大封臣輸送金錢與支持，鼓動其架空或背叛宗主。"
 
  # Opinion Modifiers
  arai_fifth_column_sponsor_opinion:0 "獲得外國秘密資助"

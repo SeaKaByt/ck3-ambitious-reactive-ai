@@ -1,13 +1,13 @@
 ﻿l_english:
  # Modifiers
  arai_agenda_consolidator:0 "Grand Ambition: Consolidator"
- arai_agenda_consolidator_desc:0 "This ruler has committed to a multi-year campaign of conquest and consolidation against a chosen rival.\nEffect: AI Boldness +20, AI War Chance +20%; +1.5 CB focus on chosen target (-0.75 vs distractions), +75 counter-MaA weight, -40 marriage reluctance toward target."
+ arai_agenda_consolidator_desc:0 "This ruler has committed to a multi-year campaign of conquest and consolidation against a chosen rival."
  arai_agenda_puppeteer:0 "Grand Ambition: Dynastic Puppeteer"
- arai_agenda_puppeteer_desc:0 "This ruler is weaving a long-term web of dynastic marriages, hooks, and covert schemes against a rival house.\nEffect: AI Rationality +20, Greed +20, Honor -20; +25 dynastic marriage steering toward target and 180-day murder/hook/vassal-bribe operations (detectable by player Spymaster)."
+ arai_agenda_puppeteer_desc:0 "This ruler is weaving a long-term web of dynastic marriages, hooks, and covert schemes against a rival house."
  arai_agenda_coalition_architect:0 "Grand Ambition: Coalition Architect"
- arai_agenda_coalition_architect_desc:0 "This ruler is actively forging diplomatic solidarity and counter-armaments against an overbearing hegemon.\nEffect: AI Rationality +30, AI Boldness +15; 180-day diplomatic networking (+15 mutual opinion with other neighbors of the target hegemon), +75 counter-MaA weight, -40 marriage reluctance toward hegemon."
+ arai_agenda_coalition_architect_desc:0 "This ruler is actively forging diplomatic solidarity and counter-armaments against an overbearing hegemon."
  arai_ambition_disrupted:0 "Ambition Network Disrupted"
- arai_ambition_disrupted_desc:0 "Foreign counter-intelligence has exposed key agents, forcing this ruler to pause aggressive preparations.\nEffect: AI War Chance -25%, AI Boldness -20; pauses active Grand Ambition pulse actions for 3 years."
+ arai_ambition_disrupted_desc:0 "Foreign counter-intelligence has exposed key agents, forcing this ruler to pause aggressive preparations."
  arai_fortified_against_ambition:0 "Prepared Against Foreign Ambition"
  arai_fortified_against_ambition_desc:0 "Border garrisons and palace guards have been placed on high alert following spymaster warnings."
 

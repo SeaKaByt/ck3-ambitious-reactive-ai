@@ -34,6 +34,10 @@ arai_on_yearly_grand_ambition_pulse = {
 			NOT = { exists = global_var:arai_active_grand_ambitions }
 			global_var:arai_active_grand_ambitions < 20
 		}
+		any_neighboring_and_across_water_top_liege_realm_owner = {
+			is_alive = yes
+			NOT = { this = root }
+		}
 	}
 
 	effect = {

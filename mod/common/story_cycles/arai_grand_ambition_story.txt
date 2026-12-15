@@ -21,10 +21,7 @@ story_arai_grand_ambition = {
 
 	on_setup = {
 		if = {
-			limit = { NOT = { has_game_rule = arai_grand_ambitions_on } }
-			end_story = yes
-		}
-		else = {
+			limit = { has_game_rule = arai_grand_ambitions_on }
 			if = {
 				limit = { NOT = { exists = global_var:arai_active_grand_ambitions } }
 				set_global_variable = {
@@ -49,12 +46,9 @@ story_arai_grand_ambition = {
 			if = {
 				limit = {
 					story_owner = {
-						NOT = { has_variable = arai_ambition_target }
+						has_variable = arai_ambition_target
 					}
 				}
-				end_story = yes
-			}
-			else = {
 				set_variable = {
 					name = arai_ambition_target
 					value = story_owner.var:arai_ambition_target
@@ -98,6 +92,25 @@ story_arai_grand_ambition = {
 			arai_cleanup_grand_ambition_owner_effect = yes
 		}
 		end_story = yes
+	}
+
+	# Deferred cleanup so on_setup never calls end_story synchronously (prevents create_story error log)
+	effect_group = {
+		days = 1
+
+		triggered_effect = {
+			trigger = {
+				OR = {
+					NOT = { has_game_rule = arai_grand_ambitions_on }
+					story_owner = {
+						NOT = { has_variable = arai_ambition_target }
+					}
+				}
+			}
+			effect = {
+				end_story = yes
+			}
+		}
 	}
 
 	effect_group = {

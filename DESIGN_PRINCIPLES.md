@@ -22,7 +22,7 @@
 - Every gameplay system MUST pass the **Feel & Counterplay Test**:
   1. **Can the player see WHY it happened in the UI?** (Visible Character Modifiers like `arai_ae_tier_1/2/3`, native Confederation icons & member lists, decaying opinion modifiers, clear interface alerts.)
   2. **Can the player actively counter or play around it?** (Truces block coalition entry; improving relations to `+25` or allying removes a member; waiting for AE decay cools tension; appointing talented courtiers prevents brain drain.)
-- **Pragmatic Player Inspectability**: Whenever the mod tracks important gameplay state the player needs to plan around (e.g., AE, coalition tension, or suspected AI agendas), provide a reasonable, lightweight, zero-GUI way to check it (native Story Cycle `visualization`, zero-cost Decisions, or right-click Intel Interactions), and explain hidden `ai_*` behavior plainly in modifier descriptions without over-engineering.
+- **Immersive Tooltips + On-Demand Intel Ledger**: Whenever the mod tracks important gameplay state the player needs to plan around (e.g., AE, coalition tension, or suspected AI agendas), provide a lightweight, zero-GUI way to inspect exact numbers on demand (native Story Cycle `visualization`, zero-cost Strategic Intelligence Ledger Decision, and right-click Foreign Intelligence Brief Interaction). Keep character modifier descriptions (`_desc`) concise and evocative in-world flavor text — letting CK3's native stat lines display naturally without cluttering tooltips with raw `ai_*` weight dumps.
 - If a feature fires in the background and a playtester "can't even feel it", **redesign or cut it**.
 
 ### 3. Event-Driven Causality Over Delayed Yearly Pulses
