@@ -1,0 +1,27 @@
+﻿# Ambitious & Reactive AI v0.3.0 - MIV Soft-Integration Modifiers
+# Visible behavioral modifiers for Paper-Tiger realms, opportunistic neighbors, and fifth-column vassals.
+
+arai_miv_fractured_vassals = {
+	icon = martial_negative
+	ai_war_chance = -0.35
+	ai_boldness = -20
+}
+
+arai_miv_smells_blood = {
+	icon = martial_positive
+	ai_boldness = 25
+	ai_war_chance = 0.25
+}
+
+arai_miv_smells_blood_major = {
+	icon = martial_positive
+	ai_boldness = 40
+	ai_war_chance = 0.40
+}
+
+arai_fifth_column_backing = {
+	icon = intrigue_positive
+	monthly_prestige = 0.3
+	ai_boldness = 25
+	liege_opinion = -15
+}
