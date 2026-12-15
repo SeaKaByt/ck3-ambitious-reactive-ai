@@ -1,10 +1,10 @@
 ﻿l_simp_chinese:
  arai_coalition_tension_rising:0 "包圍網緊張局勢升溫"
- arai_coalition_tension_rising_desc:0 "周邊反霸權包圍網成員正在積極動員，以遏制該統治者無止境的擴張。若緊張度達到極限，他們將發出最後通牒。"
+ arai_coalition_tension_rising_desc:0 "周邊反霸權包圍網成員正在積極動員，以遏制該統治者無止境的擴張。可透過原生故事線進度條查看精確張力。\n【效果】外國獨立統治者好感 -5；包圍網張力達 50%+（75% 觸發危機警告，100% 將發出最後通牒）。"
  arai_coalition_tension_critical:0 "包圍網最後通牒迫在眉睫"
- arai_coalition_tension_critical_desc:0 "反霸權包圍網已瀕臨開戰邊緣，隨時可能要求歸還領土或解放附庸。"
+ arai_coalition_tension_critical_desc:0 "反霸權包圍網已瀕臨開戰邊緣，隨時可能要求歸還領土或解放附庸。\n【效果】外國獨立統治者好感 -10、AI 膽識 -15；包圍網張力達 75%+（達 100% 時將發出最後通牒或發動懲罰戰爭，可於故事線進度條追蹤）。"
  arai_containment_pact:0 "遏制條約"
- arai_containment_pact_desc:0 "受限於屈辱的遏制協議，該統治者在未來十年內難以發動新的侵略戰爭。"
+ arai_containment_pact_desc:0 "受限於屈辱的遏制協議，該統治者在未來十年內難以發動新的侵略戰爭。\n【效果】AI 開戰傾向 -50%、膽識 -25；10 年內阻止新的包圍網張力累積。"
  arai_crushed_coalition:0 "粉碎包圍網"
  arai_crushed_coalition_desc:0 "在戰場上擊潰了懲罰性包圍網後，該統治者的軍威與恐懼值無人能敵。"
 

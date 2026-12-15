@@ -22,6 +22,7 @@
 - Every gameplay system MUST pass the **Feel & Counterplay Test**:
   1. **Can the player see WHY it happened in the UI?** (Visible Character Modifiers like `arai_ae_tier_1/2/3`, native Confederation icons & member lists, decaying opinion modifiers, clear interface alerts.)
   2. **Can the player actively counter or play around it?** (Truces block coalition entry; improving relations to `+25` or allying removes a member; waiting for AE decay cools tension; appointing talented courtiers prevents brain drain.)
+- **On-Demand Inspectability Rule**: Whenever the mod tracks hidden variables, counters, or AI agendas (`arai_ae`, `arai_coalition_tension`, `arai_ambition_target`, Paper-Tiger state), players MUST be given a zero-GUI-overwrite way to inspect exact values on demand (native Story Cycle `visualization`, zero-cost player Decisions, right-click Intel Interactions), AND every behavioral modifier `_desc` must state its hidden `ai_*` weights and scripted behavior clearly.
 - If a feature fires in the background and a playtester "can't even feel it", **redesign or cut it**.
 
 ### 3. Event-Driven Causality Over Delayed Yearly Pulses

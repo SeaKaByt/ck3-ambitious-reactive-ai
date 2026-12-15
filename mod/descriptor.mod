@@ -1,4 +1,4 @@
-version="0.5.0-beta"
+version="1.0.0-rc1"
 tags={
 	"Gameplay"
 	"Balance"

@@ -1,15 +1,13 @@
-[h1]Ambitious & Reactive AI (v2.2.0)[/h1]
-[b]Make CK3 rulers, allies, vassals, and unlanded courtiers act strategically — built on CK3 1.21 native mechanics with ZERO cheats, ZERO .gui overwrites, and 11 independent Game Rules.[/b]
+[h1]Ambitious & Reactive AI (v1.0.0-rc1)[/h1]
+[b]Make CK3 rulers, allies, vassals, and unlanded courtiers think and act strategically — built on CK3 1.21 native mechanics with ZERO cheats, ZERO .gui overwrites, and 13 independent Game Rules.[/b]
 
-[h2]Core Features (All Toggleable in Game Rules)[/h2]
+[h2]3-Pillar Architecture + MIV Soft-Integration (All Toggleable)[/h2]
 [list]
-[*] [b]EU4-Style Aggressive Expansion & Native Coalitions (包圍網)[/b]: Offensive conquests generate visible AE and alarm neighboring realms. Rapid conquerors trigger uncapped, target-named defensive Confederations ([i]Anti-<Realm> Coalition[/i]) with full truce, alliance, and opinion counterplay.
-[*] [b]Dynastic Ambition & Marriage Politics[/b]: AI protects male kinsmen and good traits from casual matrilineal poaching, blocks unrelated foreign lowborn exploits, respects rank rarity, and stops spamming absurd offers at players.
-[*] [b]Reactive Counter-Recruiting AI[/b]: AI scans war enemies, rivals, and threatening neighbors to recruit counter Men-at-Arms (supports third-party unit packs automatically).
-[*] [b]Contested Prizes & 1.21 Trade-Good Wars[/b]: AI covets prosperous capitals, special districts, mines, and rare CK3 1.21 Trade Goods — while defenders fight harder to hold them.
-[*] [b]Smart Ally & Vassal Realism[/b]: Secondary allies pull out (with prestige/opinion penalties) when their homeland is burning or they go deeply bankrupt; major defeats shake vassal loyalty.
-[*] [b]AI Eugenics, Dynasty Survival & Unlanded Meritocracy[/b]: AI prioritizes congenital traits, uses monastic vows under Partition faiths, and rewards or loses unlanded talents based on court treatment.
-[*] [b]Optional Player QoL — Auto-Assign Court Guardians[/b]: Matches unassigned court children (age 6–15) with faith/culture-safe, intellect-weighted guardians (defaults to [i]Non-Heirs Only[/i]).
+[*] [b]Pillar 1 — EU4-Style AE & Offensive/Defensive Coalitions (包圍網)[/b]: Offensive conquests generate visible Aggressive Expansion and alarm neighboring realms. Target-named defensive Confederations ([i]Anti-<Realm> Coalition[/i]) build Tension toward a Coalition Ultimatum and multi-member Punitive Coalition War — with full truce, alliance, opinion, and player join/leave/form counterplay.
+[*] [b]Pillar 2 — Stateful Multi-Year AI Grand Ambitions[/b]: Key AI rulers pursue multi-year strategic agendas ([i]Consolidator[/i], [i]Dynastic Puppeteer[/i], or [i]Coalition Architect[/i]) coordinating wars, counter-MaA recruitment, marriage politics, and schemes toward a chosen target — with Spymaster intel leaks for players.
+[*] [b]Pillar 3 — Unlanded Ambition, Meritocracy & Adventurers[/b]: Talented courtiers strive upward, leave unappreciative lords (never breaking families/wards/heirs), exiled claimants bargain for backing, and landless free companies seek sponsors.
+[*] [b]MIV Vassal Loyalty Soft-Integration[/b]: Dynamically detects [i]More Interactive Vassals[/i] (with clean vanilla fallback) so AI recognizes fractured "Paper-Tiger" realms, funds fifth-column vassals, and stabilizes disloyal vassals before expanding.
+[*] [b]Dynastic Ambition, Counter-MaA, Trade-Good Wars & Player QoL[/b]: Bloodline guarding, anti-spam player marriage gate, reactive counter-MaA recruitment (supports third-party unit packs), 1.21 Trade-Good prize wars, realistic ally withdrawal, on-demand Intelligence Briefs, transparent modifier tooltips, and optional Auto-Assign Court Guardians.
 [/list]
 
 [h2]Load Order & Recommended Collection[/h2]

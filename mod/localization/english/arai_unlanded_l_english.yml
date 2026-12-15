@@ -4,9 +4,9 @@
  arai_backed_claimant:0 "Backed Exiled Claimant"
  arai_backed_claimant_desc:0 "Receiving covert gold and shelter to press a disputed claim."
  arai_adventurer_warlord_drive:0 "Adventurer Warlord Ambition"
- arai_adventurer_warlord_drive_desc:0 "Commanding a seasoned host, this landless captain hungers to carve out a realm."
+ arai_adventurer_warlord_drive_desc:0 "Commanding a seasoned host, this landless captain hungers to carve out a realm.\nEffect: AI Boldness +30, AI War Chance +30%; actively seeks to conquer land and establish a domain."
  arai_funded_proxy_company:0 "Sponsored Free Company"
- arai_funded_proxy_company_desc:0 "Backed by a settled lord's gold to raid and destabilize rivals."
+ arai_funded_proxy_company_desc:0 "Backed by a settled lord's gold to raid and destabilize rivals.\nEffect: AI Boldness +35, AI War Chance +35% (+0.4 Monthly Prestige); sponsored to strike and harass rival realms."
 
  arai_minister_rewarded_opinion:0 "Rewarded with Stipend"
  arai_promised_advancement_opinion:0 "Promised High Office"
