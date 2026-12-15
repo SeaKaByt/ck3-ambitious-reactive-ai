@@ -1,6 +1,6 @@
 ﻿l_english:
  # Story Cycle Visualizations
- ARAI_COALITION_TENSION_STORY_STRING:0 "A defensive coalition monitors this realm's conquests. Tension rises with high Aggressive Expansion and falls during peace."
+ ARAI_COALITION_TENSION_STORY_STRING:0 "An anti-hegemon coalition monitors this realm's expansion (Current AE: [Story.GetOwner.MakeScope.Var('arai_ae').GetValue|0] | War Tension: [Story.MakeScope.Var('arai_coalition_tension').GetValue|0]%). Tension rises with high AE and falls during peace."
  ARAI_TENSION_COUNTER_LABEL:0 "Coalition War Tension"
  ARAI_TENSION_MIN_LABEL:0 "0% (Calm)"
  ARAI_TENSION_MAX_LABEL:0 "100% (Ultimatum)"
@@ -19,9 +19,9 @@
 
  # Event 0001: Self Strategic Intelligence Ledger
  arai_status.0001.title:0 "Strategic Intelligence Ledger"
- arai_status.0001.desc.ae_active:0 "Aggressive Expansion (AE): [ROOT.MakeScope.Var('arai_ae').GetValue|0]\n• Thresholds: 25 (Warning) / 50 (Regional Coalition) / 85 (Global Coalition) / <30 (Dissolve)\n• Yearly Decay: -5 base, -2 while at peace, -2 if Diplomacy >= 15"
+ arai_status.0001.desc.ae_active:0 "Aggressive Expansion (AE): [ROOT.Var('arai_ae').GetValue|0]\n• Thresholds: 25 (Warning) / 50 (Regional Coalition) / 85 (Global Coalition) / <30 (Dissolve)\n• Yearly Decay: -5 base, -2 while at peace, -2 if Diplomacy >= 15"
  arai_status.0001.desc.ae_none:0 "Aggressive Expansion (AE): 0\n• Thresholds: 25 (Warning) / 50 (Regional Coalition) / 85 (Global Coalition) / <30 (Dissolve)\n• Yearly Decay: -5 base, -2 while at peace, -2 if Diplomacy >= 15"
- arai_status.0001.desc.coalition_tension:0 "\n\nCoalition Status: Active Coalition against your realm — War Tension at [ROOT.MakeScope.Var('arai_coalition_tension_display').GetValue|0]%."
+ arai_status.0001.desc.coalition_tension:0 "\n\nCoalition Status: Active Coalition against your realm — War Tension at [ROOT.Var('arai_coalition_tension_display').GetValue|0]%."
  arai_status.0001.desc.coalition_no_tension:0 "\n\nCoalition Status: Active Coalition against your realm (Defensive posture; War Tension not escalating)."
  arai_status.0001.desc.coalition_none:0 "\n\nCoalition Status: No active coalition targets your realm."
  arai_status.0001.desc.containment_pact:0 "\n• Containment Pact Active: You are currently bound by an anti-aggression containment truce."

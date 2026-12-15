@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  # Story Cycle Visualizations
- ARAI_COALITION_TENSION_STORY_STRING:0 "一個防禦性反霸權聯盟正在監視此領地的擴張。張力會隨高侵略擴張值上升，並在和平時期下降。"
+ ARAI_COALITION_TENSION_STORY_STRING:0 "反霸權包圍網正監視此領地的擴張（目前 AE：[Story.GetOwner.MakeScope.Var('arai_ae').GetValue|0]｜戰爭張力：[Story.MakeScope.Var('arai_coalition_tension').GetValue|0]%）。張力會隨高 AE 上升，並在和平時期下降。"
  ARAI_TENSION_COUNTER_LABEL:0 "聯盟戰爭張力"
  ARAI_TENSION_MIN_LABEL:0 "0%（平靜）"
  ARAI_TENSION_MAX_LABEL:0 "100%（最後通牒）"
@@ -19,9 +19,9 @@
 
  # Event 0001: Self Strategic Intelligence Ledger
  arai_status.0001.title:0 "戰略情報帳冊"
- arai_status.0001.desc.ae_active:0 "侵略擴張值（AE）：[ROOT.MakeScope.Var('arai_ae').GetValue|0]\n• 門檻：25（警告）／50（區域聯盟）／85（全球聯盟）／低於 30（解散）\n• 年度衰減：基礎 -5、和平時期額外 -2、外交 >= 15 額外 -2"
+ arai_status.0001.desc.ae_active:0 "侵略擴張值（AE）：[ROOT.Var('arai_ae').GetValue|0]\n• 門檻：25（警告）／50（區域聯盟）／85（全球聯盟）／低於 30（解散）\n• 年度衰減：基礎 -5、和平時期額外 -2、外交 >= 15 額外 -2"
  arai_status.0001.desc.ae_none:0 "侵略擴張值（AE）：0\n• 門檻：25（警告）／50（區域聯盟）／85（全球聯盟）／低於 30（解散）\n• 年度衰減：基礎 -5、和平時期額外 -2、外交 >= 15 額外 -2"
- arai_status.0001.desc.coalition_tension:0 "\n\n聯盟狀態：目前有反對你領地的聯盟存在 — 戰爭張力為 [ROOT.MakeScope.Var('arai_coalition_tension_display').GetValue|0]%。"
+ arai_status.0001.desc.coalition_tension:0 "\n\n聯盟狀態：目前有反對你領地的聯盟存在 — 戰爭張力為 [ROOT.Var('arai_coalition_tension_display').GetValue|0]%。"
  arai_status.0001.desc.coalition_no_tension:0 "\n\n聯盟狀態：目前有反對你領地的聯盟存在（防禦姿態；戰爭張力未在攀升）。"
  arai_status.0001.desc.coalition_none:0 "\n\n聯盟狀態：目前沒有任何針對你領地的聯盟。"
  arai_status.0001.desc.containment_pact:0 "\n• 遏制條約生效中：你目前受限於反侵略遏制停戰協議。"
