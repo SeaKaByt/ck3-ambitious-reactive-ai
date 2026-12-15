@@ -38,11 +38,23 @@
  setting_arai_ally_realism_off:0 "關閉"
  setting_arai_ally_realism_off_desc:0 "恢復原版盟友無條件參戰到底行為。"
 
- rule_arai_dynasty_survival_rule:0 "ARAI：王朝防碎裂（修道院分流）"
- setting_arai_dynasty_survival_on:0 "開啟"
- setting_arai_dynasty_survival_on_desc:0 "處於分割繼承法且信仰允許立誓修行的聰明／野心 AI，會在擁有 3 名以上成年兒子時付出虔誠與好感代價，鼓勵合適的次子出家，助大王朝跨代延續。"
- setting_arai_dynasty_survival_off:0 "關閉"
- setting_arai_dynasty_survival_off_desc:0 "關閉 AI 防繼承碎裂邏輯。"
+ rule_arai_coalition_war_rule:0 "ARAI：包圍網張力、最後通牒與懲罰戰爭"
+ setting_arai_coalition_war_on:0 "開啟"
+ setting_arai_coalition_war_on_desc:0 "啟動中的反霸權包圍網會透過故事線累積張力（0–100），達標後向霸主發出最後通牒（要求交出近期征服或非核心邊境附庸），拒絕將引發多國懲罰戰爭；玩家亦可透過外交互動加入或離開包圍網。"
+ setting_arai_coalition_war_off:0 "關閉"
+ setting_arai_coalition_war_off_desc:0 "反霸權包圍網僅維持純防禦聯防，不主動發出通牒或宣戰。"
+
+ rule_arai_miv_bridge_rule:0 "ARAI：MIV 附庸忠誠軟整合橋接"
+ setting_arai_miv_bridge_on:0 "開啟"
+ setting_arai_miv_bridge_on_desc:0 "自動偵測《More Interactive Vassals》並具備純原版相容回退：AI 會識破強大附庸離心的「紙老虎」大國、資助敵國叛逆附庸作為第五縱隊，並在自身附庸動盪時暫停盲目外擴先安內。"
+ setting_arai_miv_bridge_off:0 "關閉"
+ setting_arai_miv_bridge_off_desc:0 "關閉 MIV 附庸忠誠與內外聯動邏輯。"
+
+ rule_arai_grand_ambitions_rule:0 "ARAI：跨年 AI 國家戰略野心"
+ setting_arai_grand_ambitions_on:0 "開啟"
+ setting_arai_grand_ambitions_on_desc:0 "全球最多 20 名公爵級以上關鍵 AI 領主會長期鎖定一個核心目標，圍繞「吞併者／篡位者」「哈布斯堡式聯姻傀儡師」「包圍網締造者」三大戰略統籌宣戰、招兵、聯姻與陰謀，並可由玩家間諜首腦截獲情報。"
+ setting_arai_grand_ambitions_off:0 "關閉"
+ setting_arai_grand_ambitions_off_desc:0 "關閉跨年 AI 戰略野心故事線。"
 
  rule_arai_vassal_politics_rule:0 "ARAI：戰後封臣風向與威望動搖"
  setting_arai_vassal_politics_on:0 "開啟"

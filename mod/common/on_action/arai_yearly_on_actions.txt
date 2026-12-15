@@ -148,68 +148,10 @@ arai_on_yearly_ai_pulse = {
 			}
 		}
 
-		#####################################
-		# 3. DYNASTY SURVIVAL (RESPECTS PARTITION SUCCESSION & NATIVE take_vows_available_trigger)
-		#####################################
-		if = {
-			limit = {
-				has_game_rule = arai_dynasty_survival_on
-				is_at_war = no
-				primary_title.tier >= tier_duchy
-				piety >= 100
-				take_vows_available_trigger = yes
-				OR = {
-					has_realm_law = confederate_partition_succession_law
-					has_realm_law = partition_succession_law
-					has_realm_law = high_partition_succession_law
-					has_realm_law = clan_antagonistic_partition_succession_law
-					has_realm_law = clan_competitive_partition_succession_law
-				}
-				OR = {
-					has_trait = ambitious
-					learning >= 12
-					stewardship >= 14
-				}
-				any_child = {
-					count >= 3
-					is_male = yes
-					is_alive = yes
-					is_adult = yes
-					NOT = { has_trait = devoted }
-				}
-			}
-			random_child = {
-				limit = {
-					is_male = yes
-					is_alive = yes
-					is_adult = yes
-					is_landed = no
-					is_married = no
-					is_imprisoned = no
-					NOT = { this = root.primary_heir }
-					NOT = { has_trait = devoted }
-					NOT = { has_trait = ambitious }
-					NOT = { has_trait = cynical }
-					NOT = { has_trait = arrogant }
-					OR = {
-						has_trait = content
-						has_trait = humble
-						has_trait = zealous
-						has_trait = shy
-						learning >= 12
-					}
-				}
-				add_trait = devoted
-				add_opinion = {
-					target = root
-					modifier = arai_forced_monastic_vows_opinion
-				}
-				root = { add_piety = -50 }
-			}
-		}
+		# (v0.1.0 Triage: Forced monastic vows fluff removed to keep ARAI lean and player-visible.)
 
 		#####################################
-		# 4. OPPORTUNISTIC WARFARE & WAR ECONOMY DISCIPLINE
+		# 3. OPPORTUNISTIC WARFARE & WAR ECONOMY DISCIPLINE
 		#####################################
 		if = {
 			limit = {

@@ -38,11 +38,23 @@
  setting_arai_ally_realism_off:0 "Disabled"
  setting_arai_ally_realism_off_desc:0 "Allies remain in secondary wars unconditionally."
 
- rule_arai_dynasty_survival_rule:0 "ARAI: Dynasty Survival (Anti-Partition)"
- setting_arai_dynasty_survival_on:0 "Enabled"
- setting_arai_dynasty_survival_on_desc:0 "Ambitious or scholarly AI rulers under partition succession whose faith supports monastic vows encourage compliant spare sons to take vows (paying real piety and opinion costs)."
- setting_arai_dynasty_survival_off:0 "Disabled"
- setting_arai_dynasty_survival_off_desc:0 "Disable AI anti-partition vow encouragement."
+ rule_arai_coalition_war_rule:0 "ARAI: Offensive Coalition Tension & Punitive Wars"
+ setting_arai_coalition_war_on:0 "Enabled"
+ setting_arai_coalition_war_on_desc:0 "Active Anti-Hegemon Coalitions build Tension (0-100) via a tracked Story Cycle, deliver a Coalition Ultimatum to yield non-core conquests or border vassals, and can launch a multi-member Punitive Coalition War CB. Players can also join or leave coalitions via diplomatic interactions."
+ setting_arai_coalition_war_off:0 "Disabled"
+ setting_arai_coalition_war_off_desc:0 "Keep Anti-Hegemon Coalitions strictly defensive only."
+
+ rule_arai_miv_bridge_rule:0 "ARAI: MIV Vassal Loyalty Soft-Integration"
+ setting_arai_miv_bridge_on:0 "Enabled"
+ setting_arai_miv_bridge_on_desc:0 "Detects More Interactive Vassals (MIV) dynamically with clean vanilla fallback. AI detects Paper-Tiger realms with defiant or faction-aligned powerful vassals, funds fifth-column vassals in hostile realms, and pauses reckless expansion when its own vassals grow disloyal."
+ setting_arai_miv_bridge_off:0 "Disabled"
+ setting_arai_miv_bridge_off_desc:0 "Disable MIV vassal-loyalty soft-integration hooks."
+
+ rule_arai_grand_ambitions_rule:0 "ARAI: Stateful Multi-Year AI Grand Ambitions"
+ setting_arai_grand_ambitions_on:0 "Enabled"
+ setting_arai_grand_ambitions_on_desc:0 "Up to 20 key Duke+ AI rulers pursue a multi-year Grand Ambition (Consolidator/Usurper, Dynastic Puppeteer, or Coalition Architect), coordinating wars, MaA counter-recruitment, marriage politics, and schemes toward one chosen target — with Spymaster intel leaks to players."
+ setting_arai_grand_ambitions_off:0 "Disabled"
+ setting_arai_grand_ambitions_off_desc:0 "Disable multi-year AI Grand Ambition story cycles."
 
  rule_arai_vassal_politics_rule:0 "ARAI: Post-Battle Vassal Politics"
  setting_arai_vassal_politics_on:0 "Enabled"
