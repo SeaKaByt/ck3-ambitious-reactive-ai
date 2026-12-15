@@ -12,39 +12,10 @@ yearly_playable_pulse = {
 arai_on_yearly_unlanded_pulse = {
 	trigger = {
 		is_adult = yes
-		OR = {
-			has_game_rule = arai_unlanded_ambition_on
-			NOT = { has_game_rule = arai_auto_guardian_player_off }
-		}
+		has_game_rule = arai_unlanded_ambition_on
 	}
 
 	effect = {
-		#####################################
-		# 0. PLAYER QoL: AUTO-ASSIGN GUARDIANS FOR UNASSIGNED COURT CHILDREN (AGE 6-15)
-		#####################################
-		if = {
-			limit = {
-				is_ai = no
-				is_landed = yes
-				NOT = { has_game_rule = arai_auto_guardian_player_off }
-			}
-			every_courtier = {
-				limit = {
-					age >= 6
-					age <= 15
-					is_alive = yes
-					is_imprisoned = no
-					num_of_relation_guardian = 0
-					OR = {
-						has_game_rule = arai_auto_guardian_player_all
-						NOT = { is_primary_heir_of = root }
-					}
-				}
-				save_scope_as = arai_ward
-				root = { arai_assign_best_guardian_to_child = yes }
-			}
-		}
-
 		#####################################
 		# A. ARC 3C: SMART LANDLESS ADVENTURERS (EP3 DLC-SAFE, O(1))
 		# Strictly guarded by has_ep3_dlc_trigger = yes so non-DLC users get zero errors.

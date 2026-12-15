@@ -1,6 +1,6 @@
 # CK3 Mod Design & Engineering Principles (Mandatory for Future Sessions)
 
-> **Read this before proposing, implementing, or modifying ANY feature in `Ambitious & Reactive AI` (or companion CK3 mods).**
+> **Read this before proposing, implementing, or modifying ANY feature in `Realpolitik AI` (or companion CK3 mods).**
 > Earlier `v1.x` iterations suffered from shallow, disconnected `yearly_playable_pulse` scripts that bypassed native CK3 mechanics and left players unable to feel or counter what happened (e.g., `v1.4`–`v1.6` "coalitions" that silently forged permanent `create_alliance` pairs on size alone with zero AE, zero truces, and zero visibility). Never repeat that pattern.
 
 ---

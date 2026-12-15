@@ -1,6 +1,6 @@
-# AGENTS.md — Low-Token Developer Guide (`Ambitious & Reactive AI`)
+# AGENTS.md — Low-Token Developer Guide (`Realpolitik AI`)
 
-> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v1.0.0-rc1` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `0.6.0-beta` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
 > **Token Rule**: Never scan the whole vanilla `game/` folder or read unrelated mod files. Use the map below to open ONLY the 1–2 files you need.
 
 ---
@@ -39,7 +39,7 @@
 | `scripted_effects/arai_unlanded_effects.txt` | Unlanded meritocracy, safe talent departure, exiled claimant bargaining, and free-company proxy funding |
 | `scripted_triggers/arai_miv_triggers.txt` | `has_global_variable = miv_is_loaded` dynamic MIV detection with clean vanilla fallback |
 | `on_action/arai_yearly_on_actions.txt` | Yearly AE decay (`arai_on_yearly_ae_maintenance`), ally withdrawal, dynasty survival vows, opportunism, homeland defense |
-| `on_action/arai_unlanded_on_actions.txt` | Player auto-guardians trigger, unlanded meritocracy, safe talent leaving, restless claimants, adventurers |
+| `on_action/arai_unlanded_on_actions.txt` | Unlanded meritocracy, safe talent leaving, restless claimants, adventurers |
 | `on_action/arai_combat_politics_on_actions.txt` | Post-battle defeat/victory vassal politics (era-scaled, wipe/personal command) |
 | `scripted_modifiers/z_arai_marriage_modifiers.txt` | Bloodline guarding, title rarity prestige, eugenics, rival houses, Grand Ambition marriage steering, player proposal quality gate |
 | `script_values/z_arai_maa_values.txt` | Counter-recruiting MaA weights (non-allied neighbors `>= 40%` strength, Grand Ambition weights, zero `00_maa_types.txt` overwrite) |
@@ -56,9 +56,10 @@
 | `opinion_modifiers/arai_miv_opinion_modifiers.txt` | Fifth-column sponsor/liege opinions and timely liege concession opinions |
 | `opinion_modifiers/arai_unlanded_opinion_modifiers.txt` | Minister patronage, claimant goodwill, and adventurer hospitality/expulsion opinions |
 | `defines/ai/z_arai_ai_defines.txt` | Targeted `NAI` defines (`PERCENTAGE_INTO_WAR_CHEST = 0.55`, stationing, rejection delay) |
-| `game_rules/arai_game_rules.txt` | 13 independent Game Rules in dedicated `arai` tab |
+| `game_rules/arai_game_rules.txt` | 12 independent Game Rules in dedicated `arai` tab |
 | `events/arai_coalition_events.txt` | Coalition Ultimatum event (`arai_coalition.0001`) |
 | `events/arai_grand_ambition_events.txt` | Spymaster Grand Ambition intel leak event (`arai_ambition.0001`) |
+| `events/arai_status_events.txt` | Strategic Intelligence Ledger (`arai_status.0001`) and Foreign Ruler Intelligence Brief (`arai_status.0002`) |
 | `events/arai_unlanded_events.txt` | Unquiet talent, exiled claimant bargain, and free-company frontier events (`arai_unlanded.0001/0010/0020`) |
 | `localization/english/arai_l_english.yml` | Core English loc (**UTF-8 with BOM** required) |
 | `localization/simp_chinese/arai_l_simp_chinese.yml` | Core **Traditional Chinese** loc (matches user's `[1.21.1]繁體中文` mod; **UTF-8 with BOM** required) |
