@@ -1,0 +1,197 @@
+﻿# Ambitious & Reactive AI v0.2.0 - Punitive Coalition War CB
+
+arai_coalition_punitive_war = {
+	group = event
+	icon = independence_faction_war
+	combine_into_one = yes
+	should_show_war_goal_subview = no
+
+	allowed_for_character = {
+		has_game_rule = arai_threat_coalition_on
+		has_game_rule = arai_coalition_war_on
+		is_confederation_member = yes
+		confederation.confederation_type ?= confederation_type:arai_coalition
+	}
+
+	allowed_against_character = {
+		exists = scope:attacker.confederation.var:arai_coalition_target
+		this = scope:attacker.confederation.var:arai_coalition_target
+	}
+
+	valid_to_start = {
+		always = yes
+	}
+
+	should_invalidate = {
+		OR = {
+			NOT = { scope:defender = { is_alive = yes } }
+			NOT = { scope:defender = { is_independent_ruler = yes } }
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		scope:war = { save_scope_as = arai_punitive_war }
+		if = {
+			limit = {
+				scope:attacker = {
+					is_confederation_member = yes
+					confederation.confederation_type ?= confederation_type:arai_coalition
+				}
+			}
+			scope:attacker.confederation = {
+				every_confederation_member = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = yes
+						is_imprisoned = no
+						NOT = { this = scope:attacker }
+						NOT = { this = scope:defender }
+						NOT = { is_allied_to = scope:defender }
+						NOT = { has_truce = scope:defender }
+					}
+					save_scope_as = member
+					scope:arai_punitive_war = {
+						if = {
+							limit = { NOT = { is_participant = scope:member } }
+							hidden_effect = { set_called_to = scope:member }
+							add_attacker = scope:member
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_victory_desc = {
+		desc = arai_coalition_punitive_war_victory_desc
+	}
+
+	on_victory = {
+		scope:attacker = {
+			save_scope_as = coalition_leader
+			add_prestige = 300
+		}
+		scope:defender = {
+			save_scope_as = hegemon
+			arai_execute_coalition_liberation_effect = yes
+			if = {
+				limit = { has_variable = arai_ae }
+				change_variable = { name = arai_ae subtract = 45 }
+				if = {
+					limit = { var:arai_ae < 0 }
+					set_variable = { name = arai_ae value = 0 }
+				}
+			}
+			arai_sync_ae_modifiers_effect = yes
+			random_owned_story = {
+				limit = { story_type = story_arai_coalition_tension }
+				end_story = yes
+			}
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 3650
+					war = root.war
+					result = victory
+				}
+			}
+		}
+	}
+
+	on_white_peace_desc = {
+		desc = arai_coalition_punitive_war_white_peace_desc
+	}
+
+	on_white_peace = {
+		scope:defender = {
+			if = {
+				limit = { has_variable = arai_ae }
+				change_variable = { name = arai_ae subtract = 15 }
+				if = {
+					limit = { var:arai_ae < 0 }
+					set_variable = { name = arai_ae value = 0 }
+				}
+			}
+			arai_sync_ae_modifiers_effect = yes
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = white_peace
+				}
+			}
+		}
+	}
+
+	on_defeat_desc = {
+		desc = arai_coalition_punitive_war_defeat_desc
+	}
+
+	on_defeat = {
+		scope:defender = {
+			add_prestige = 350
+			add_character_modifier = {
+				modifier = arai_crushed_coalition
+				years = 5
+			}
+			if = {
+				limit = { has_variable = arai_ae }
+				change_variable = { name = arai_ae subtract = 10 }
+				if = {
+					limit = { var:arai_ae < 0 }
+					set_variable = { name = arai_ae value = 0 }
+				}
+			}
+			arai_sync_ae_modifiers_effect = yes
+			random_owned_story = {
+				limit = { story_type = story_arai_coalition_tension }
+				end_story = yes
+			}
+		}
+		scope:attacker = {
+			if = {
+				limit = { gold >= 50 }
+				pay_short_term_gold = {
+					target = scope:defender
+					gold = {
+						value = scope:attacker.yearly_character_income
+						min = 50
+						max = 300
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_confederation_member = yes
+					confederation.confederation_type ?= confederation_type:arai_coalition
+				}
+				confederation = { disband_confederation = yes }
+			}
+		}
+		hidden_effect = {
+			scope:attacker = {
+				add_truce_both_ways = {
+					character = scope:defender
+					days = 1825
+					war = root.war
+					result = defeat
+				}
+			}
+		}
+	}
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	ai_can_do = {
+		always = yes
+	}
+}

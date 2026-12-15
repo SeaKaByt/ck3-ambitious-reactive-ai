@@ -1,0 +1,37 @@
+﻿l_simp_chinese:
+ arai_coalition_tension_rising:0 "包圍網緊張局勢升溫"
+ arai_coalition_tension_rising_desc:0 "周邊反霸權包圍網成員正在積極動員，以遏制該統治者無止境的擴張。若緊張度達到極限，他們將發出最後通牒。"
+ arai_coalition_tension_critical:0 "包圍網最後通牒迫在眉睫"
+ arai_coalition_tension_critical_desc:0 "反霸權包圍網已瀕臨開戰邊緣，隨時可能要求歸還領土或解放附庸。"
+ arai_containment_pact:0 "遏制條約"
+ arai_containment_pact_desc:0 "受限於屈辱的遏制協議，該統治者在未來十年內難以發動新的侵略戰爭。"
+ arai_crushed_coalition:0 "粉碎包圍網"
+ arai_crushed_coalition_desc:0 "在戰場上擊潰了懲罰性包圍網後，該統治者的軍威與恐懼值無人能敵。"
+
+ arai_msg_tension_50_title:0 "包圍網正在動員"
+ arai_msg_tension_50_desc:0 "針對你的反霸權包圍網緊張度已達 50%。鄰國領主正準備聯手遏制你的擴張。"
+ arai_msg_tension_75_title:0 "包圍網最後通牒迫在眉睫"
+ arai_msg_tension_75_desc:0 "針對你的反霸權包圍網緊張度已達 75%！若不迅速緩和局勢或展開外交斡旋，全面戰爭幾乎無法避免。"
+
+ TRUCE_ARAI_CONTAINMENT:0 "包圍網遏制協議"
+
+ arai_coalition.0001.t:0 "包圍網最後通牒"
+ arai_coalition.0001.desc_vassal:0 "[coalition_leader.GetTitledFirstName]代表反霸權包圍網向你發出通牒，要求你立即停止擴張、解放[demand_vassal_1.GetTitledFirstName]並支付戰爭賠款。若敢拒絕，整個包圍網將聯軍討伐！"
+ arai_coalition.0001.desc_county:0 "[coalition_leader.GetTitledFirstName]代表反霸權包圍網向你發出通牒，要求你立即歸還[demand_county_1.GetName]並支付戰爭賠款，以遏制你的擴張。若敢拒絕，整個包圍網將聯軍討伐！"
+ arai_coalition.0001.desc_fallback:0 "[coalition_leader.GetTitledFirstName]代表反霸權包圍網向你發出通牒，要求你支付戰爭賠款並簽署十年遏制條約。若敢拒絕，整個包圍網將聯軍討伐！"
+ arai_coalition.0001.a:0 "暫時屈服於他們的要求。"
+ arai_coalition.0001.b:0 "絕不退讓！讓他們放馬過來。"
+
+ arai_coalition_punitive_war:0 "包圍網懲罰戰爭"
+ arai_coalition_punitive_war_name:0 "針對[DEFENDER.GetPrimaryTitle.GetNameNoTier]的包圍網懲罰戰爭"
+ arai_coalition_punitive_war_war_name:0 "針對[DEFENDER.GetPrimaryTitle.GetNameNoTier]的包圍網懲罰戰爭"
+ arai_coalition_punitive_war_victory_desc:0 "包圍網迫使[DEFENDER.GetShortUIName]歸還近期征服的領土、解放邊境附庸、支付賠款，並簽署十年遏制條約。"
+ arai_coalition_punitive_war_white_peace_desc:0 "戰爭以無勝負收場，略微緩和了[DEFENDER.GetShortUIName]的侵略擴張度。"
+ arai_coalition_punitive_war_defeat_desc:0 "[DEFENDER.GetShortUIName]擊潰了包圍網，迫使同盟解散並索取戰爭賠款。"
+
+ arai_join_coalition_interaction:0 "加入反霸權包圍網"
+ arai_join_coalition_interaction_desc:0 "加入已成立的防禦與懲罰性包圍網，共同遏制這名征服者。"
+ arai_leave_coalition_interaction:0 "退出包圍網"
+ arai_leave_coalition_interaction_desc:0 "付出少許威望代價，退出反霸權包圍網。"
+ arai_form_coalition_interaction:0 "組建反霸權包圍網"
+ arai_form_coalition_interaction_desc:0 "號召憂心忡忡的鄰國領主組成正式包圍網，遏制這名危險的征服者。"

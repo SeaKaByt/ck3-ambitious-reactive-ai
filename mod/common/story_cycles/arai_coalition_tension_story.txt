@@ -1,0 +1,187 @@
+﻿# Ambitious & Reactive AI v0.2.0 - Coalition Tension Story Cycle (0-100 on Hegemon)
+
+story_arai_coalition_tension = {
+	on_setup = {
+		set_variable = {
+			name = arai_coalition_tension
+			value = 20
+		}
+	}
+
+	on_end = {
+		story_owner = {
+			remove_character_modifier = arai_coalition_tension_rising
+			remove_character_modifier = arai_coalition_tension_critical
+		}
+	}
+
+	on_owner_death = {
+		end_story = yes
+	}
+
+	effect_group = {
+		days = 180
+
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				# End story cleanly if rules disabled, coalition dissolved, hegemon no longer valid, AE < 30, or containment pact active
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_game_rule = arai_threat_coalition_on }
+							NOT = { has_game_rule = arai_coalition_war_on }
+							NOT = { exists = story_owner }
+							story_owner = {
+								OR = {
+									is_alive = no
+									is_landed = no
+									is_independent_ruler = no
+									NOT = { exists = var:arai_active_coalition }
+									NOT = { has_variable = arai_ae }
+									var:arai_ae < 30
+									has_character_modifier = arai_containment_pact
+								}
+							}
+						}
+					}
+					end_story = yes
+				}
+				else = {
+					# Update tension based on AE tier, coalition size, and peacetime cooling
+					if = {
+						limit = { story_owner.var:arai_ae >= 85 }
+						change_variable = { name = arai_coalition_tension add = 18 }
+					}
+					else_if = {
+						limit = { story_owner.var:arai_ae >= 65 }
+						change_variable = { name = arai_coalition_tension add = 12 }
+					}
+					else_if = {
+						limit = { story_owner.var:arai_ae >= 50 }
+						change_variable = { name = arai_coalition_tension add = 8 }
+					}
+					else_if = {
+						limit = { story_owner = { is_at_war = no } }
+						change_variable = { name = arai_coalition_tension subtract = 10 }
+					}
+
+					if = {
+						limit = {
+							story_owner.var:arai_active_coalition = {
+								any_confederation_member = { count >= 3 }
+							}
+						}
+						change_variable = { name = arai_coalition_tension add = 6 }
+					}
+
+					if = {
+						limit = { var:arai_coalition_tension < 0 }
+						set_variable = { name = arai_coalition_tension value = 0 }
+					}
+					else_if = {
+						limit = { var:arai_coalition_tension > 100 }
+						set_variable = { name = arai_coalition_tension value = 100 }
+					}
+
+					# Visibility warnings & modifiers
+					if = {
+						limit = { var:arai_coalition_tension < 50 }
+						if = {
+							limit = { has_variable = arai_warned_50 }
+							remove_variable = arai_warned_50
+						}
+						if = {
+							limit = { has_variable = arai_warned_75 }
+							remove_variable = arai_warned_75
+						}
+						story_owner = {
+							remove_character_modifier = arai_coalition_tension_rising
+							remove_character_modifier = arai_coalition_tension_critical
+						}
+					}
+					else_if = {
+						limit = {
+							var:arai_coalition_tension >= 50
+							var:arai_coalition_tension < 75
+						}
+						story_owner = {
+							remove_character_modifier = arai_coalition_tension_critical
+							if = {
+								limit = { NOT = { has_character_modifier = arai_coalition_tension_rising } }
+								add_character_modifier = { modifier = arai_coalition_tension_rising }
+							}
+						}
+						if = {
+							limit = { NOT = { has_variable = arai_warned_50 } }
+							set_variable = { name = arai_warned_50 value = yes }
+							if = {
+								limit = { story_owner = { is_ai = no } }
+								story_owner = {
+									send_interface_message = {
+										type = msg_joined_confederation
+										title = arai_msg_tension_50_title
+										desc = arai_msg_tension_50_desc
+									}
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = { var:arai_coalition_tension >= 75 }
+						story_owner = {
+							remove_character_modifier = arai_coalition_tension_rising
+							if = {
+								limit = { NOT = { has_character_modifier = arai_coalition_tension_critical } }
+								add_character_modifier = { modifier = arai_coalition_tension_critical }
+							}
+						}
+						if = {
+							limit = { NOT = { has_variable = arai_warned_75 } }
+							set_variable = { name = arai_warned_75 value = yes }
+							if = {
+								limit = { story_owner = { is_ai = no } }
+								story_owner = {
+									send_interface_message = {
+										type = msg_joined_confederation
+										title = arai_msg_tension_75_title
+										desc = arai_msg_tension_75_desc
+									}
+								}
+							}
+						}
+					}
+
+					# At 100% Tension: pick strongest eligible coalition member and fire Ultimatum event
+					if = {
+						limit = { var:arai_coalition_tension >= 100 }
+						story_owner = { save_scope_as = hegemon }
+						story_owner.var:arai_active_coalition = {
+							ordered_confederation_member = {
+								limit = {
+									is_alive = yes
+									is_landed = yes
+									is_independent_ruler = yes
+									is_imprisoned = no
+									is_at_war = no
+									NOT = { this = scope:hegemon }
+									NOT = { has_truce = scope:hegemon }
+									NOT = { is_allied_to = scope:hegemon }
+								}
+								order_by = max_military_strength
+								max = 1
+								save_scope_as = coalition_leader
+							}
+						}
+						if = {
+							limit = { exists = scope:coalition_leader }
+							story_owner = {
+								trigger_event = arai_coalition.0001
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
