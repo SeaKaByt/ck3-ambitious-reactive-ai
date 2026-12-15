@@ -15,16 +15,31 @@
 
 ---
 
-## Road to True v1.0 (Active Redesign)
+## Road to True v1.0 (`0.x.y` Redesign Plan)
 
-To move beyond shallow, single-tick AI tweaks and build a true `v1.0` strategic AI overhaul, development is focused on **three interlocking flagship pillars**:
+To earn a real **`v1.0.0`**, ARAI must deliver **at least 3 complete, interconnected systems** that genuinely showcase AI ambition and strategic intelligence across **every tier of CK3 society** — from empires down to unlanded characters — with **zero cheats**:
 
-1. **Complete Offensive + Defensive Coalition System**:
-   - Upgrade the current defensive-only Confederation prototype with an escalating **Coalition Tension** `story_cycle` (30–60 day pulse), faction-style **Coalition Ultimatum** warnings, a custom **Punitive Coalition War CB** (zero vanilla overwrite), smart non-core / recent-conquest liberation stakes, and two-way player participation & diplomatic counterplay.
-2. **Soft-Compatible *More Interactive Vassals (MIV)* Integration**:
-   - Optional deep bridge that detects MIV (`2712590542`) when loaded together and reads MIV's **Loyalty / Treacherous** vassal states — letting ambitious foreign rulers and coalitions exploit disloyal vassals (while keeping a clean vanilla fallback when MIV is not installed).
-3. **Stateful Multi-Year AI Grand Ambitions (`story_cycle`)**:
-   - Replace disconnected yearly modifiers with persistent multi-stage AI strategic plans (e.g., **Consolidation / Usurpation**, **Habsburg-style Dynastic Succession Plotting**, and **Coalition Architect**) backed by Spymaster intelligence leaks and real player counterplay.
+1. **Pillar 1 (Macro — Geopolitics): Complete Offensive + Defensive Coalition System**
+   - Upgrade the current defensive-only Confederation with an escalating **Coalition Tension** `story_cycle` (`0 → 100`, with visible `50%`/`75%` alerts), a faction-style **Coalition Ultimatum**, a custom **Punitive Coalition War CB** (zero vanilla overwrite), fair 4-tier non-core / recent-conquest liberation stakes, and two-way player participation & counterplay.
+2. **Pillar 2 (Meso — Rulers & Vassals): Stateful Multi-Year AI Grand Ambitions + Soft MIV Bridge**
+   - Give key ambitious `Duke+` AI rulers persistent multi-stage `story_cycle` plans (**Consolidator/Usurper**, **Habsburg-Style Dynastic Puppeteer**, **Coalition Architect**) backed by Spymaster intel leaks — unifying counter-MaA, marriage, and CB weights around a single long-term target.
+   - Optional soft-compatible bridge for ***More Interactive Vassals (MIV)*** (`2712590542`) reading Loyalty / `Defiant` / `Treacherous` vassal states for fifth-column subversion & internal crisis awareness (with clean vanilla fallback when MIV is not installed).
+3. **Pillar 3 (Micro — Unlanded): Living Unlanded Ambition & Upward Mobility (Full Remake)**
+   - Replace passive yearly teleports with real unlanded agency: **rising ministers negotiating for land/marriage/rewards** (or defecting to rivals who need them), **exiled claimants pitching deals to hostile patrons**, and **opportunistic Landless Adventurers** (proxy funding & frontier *foederati* settlement where DLC is active).
+
+### Pre-1.0 Semantic Versioning (`0.x.y`)
+
+| Milestone | Scope | Exit Gate |
+| --- | --- | --- |
+| **`v0.1.0`** | **Baseline Reset & Triage** | Re-baseline legacy Workshop build `2.3.0` to `0.1.0`; prune shallow fluff; verify MIV & CK3 `1.21` primitives. |
+| **`v0.2.0`** | **Pillar 1 — Offensive + Defensive Coalition** | Tension `story_cycle` + Ultimatum + Punitive CB + 4-tier non-core liberation + player join/split interactions. |
+| **`v0.3.0`** | **MIV Soft-Integration Bridge** | Zero-error MIV Loyalty/Treacherous integration (with vanilla fallback or tiny optional compatch if needed). |
+| **`v0.4.0`** | **Pillar 2 — AI Grand Ambitions** | Multi-year `story_cycle` agendas driving MaA/marriage/CB weights + Spymaster discovery + FPS-safe cap. |
+| **`v0.5.0`** | **Pillar 3 — Unlanded Ambition Remake** | Minister negotiations, active exiled claimants, and DLC-safe smart Landless Adventurers. |
+| **`v0.9.0`** | **Release Candidate** | 100–200 year observer balance tests (867 & 1066), Game Rules cleanup, `neutral-review` audit, EN/ZH polish. |
+| **`v1.0.0`** | **True v1.0 Release** | All 3 flagship pillars verified, balanced, and `error.log`-clean. |
+
+*(Every milestone is built modularly behind its own Game Rule with a documented fallback Plan B if any CK3 engine or cross-mod constraint arises.)*
 
 ---
 

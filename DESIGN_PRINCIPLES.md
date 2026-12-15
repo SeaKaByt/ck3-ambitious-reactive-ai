@@ -5,7 +5,7 @@
 
 ---
 
-## The 5 Iron Rules
+## The 7 Iron Rules
 
 ### 1. Native Engine Systems First — Never Hack Around Them
 - **Before writing any script**, inspect the actual local CK3 installation (`D:\SteamLibrary\steamapps\common\Crusader Kings III\game\common\`) for native mechanics, triggers, and hooks.
@@ -44,3 +44,9 @@
 ### 6. Documentation Split: Evergreen Workshop vs. Detailed GitHub
 - **`WORKSHOP_DESCRIPTION.md` stays short, high-level, and evergreen**: summarize core pillars cleanly without fragile tuning numbers, and point players to the GitHub URL for full details so the user never has to manually re-edit the Steam Workshop page on every patch.
 - **`README.md` (on GitHub) holds the full details**: exact numbers, formulas, rules, load order, and changelogs — keep this updated and pushed on every release.
+
+### 7. Honest `0.x.y` Pre-1.0 Versioning & Fallback / Stop-Loss Discipline
+- **Do NOT claim `v1.0.0` until all 3 flagship pillars (Macro Coalitions, Meso Grand Ambitions + MIV Bridge, Micro Unlanded Agency) are verified, error-free, and playtested.**
+- **Strict `0.x.y` ladder**: Every `0.x.0` minor release ships **one** complete, self-contained system behind its own Game Rule after passing a `neutral-review` audit and `error.log` check; `0.x.y` patch versions are strictly bugfixes and tuning.
+- **10-Minute Engine Probe Before Deep Coding**: Before implementing any pillar, run a minimal `-debug_mode` prototype to confirm CK3 `1.21` engine support (and MIV variable/script_value safety). If a native wall appears, switch cleanly to the documented **Fallback Plan B** instead of writing fragile hacks.
+- **Modular Isolation & Git Branching**: Develop each `0.x.0` milestone on its own feature branch (`feat/v0.2-coalition`, etc.) so a single blocked or cut feature never destabilizes the playable `main` baseline.
