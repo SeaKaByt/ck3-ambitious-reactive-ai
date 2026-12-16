@@ -34,7 +34,9 @@ arai_on_yearly_miv_bridge_pulse = {
 					intrigue >= 10
 					has_trait = deceitful
 					has_trait = ambitious
-					is_confederation_member = yes
+					any_character_situation = {
+						situation_type = arai_coalition_crisis
+					}
 				}
 			}
 			arai_miv_fifth_column_effect = yes

@@ -15,7 +15,7 @@ arai_check_strategic_status_decision = {
 		is_ai = no
 		OR = {
 			has_variable = arai_ae
-			exists = var:arai_active_coalition
+			exists = var:arai_active_coalition_situation
 			has_character_modifier = arai_miv_fractured_vassals
 			has_character_modifier = arai_containment_pact
 		}

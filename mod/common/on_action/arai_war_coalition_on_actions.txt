@@ -1,6 +1,12 @@
 ﻿# Ambitious & Reactive AI v2.3.0 - Event-Driven EU4-Style Aggressive Expansion & Coalition Hooks
 # Hooks on_war_won_attacker, on_war_won_defender, on_war_white_peace, and on_death additively (ZERO vanilla overwrite).
 
+on_war_started = {
+	on_actions = {
+		arai_on_war_started_coalition_defense
+	}
+}
+
 on_war_won_attacker = {
 	on_actions = {
 		arai_on_offensive_war_won_ae
@@ -357,8 +363,80 @@ arai_on_ruler_death_ae_inheritance = {
 			remove_variable = arai_last_conquered_counties
 		}
 		if = {
-			limit = { has_variable = arai_active_coalition }
-			remove_variable = arai_active_coalition
+			limit = { has_variable = arai_active_coalition_situation }
+			var:arai_active_coalition_situation = {
+				end_situation = yes
+			}
+			remove_variable = arai_active_coalition_situation
+		}
+	}
+}
+
+# Automatic Defensive Coalition Joining when the Hegemon declares war on any Coalition member
+arai_on_war_started_coalition_defense = {
+	trigger = {
+		has_game_rule = arai_threat_coalition_on
+		exists = scope:war
+		exists = scope:attacker
+		exists = scope:defender
+		scope:attacker = {
+			exists = var:arai_active_coalition_situation
+		}
+		scope:attacker.var:arai_active_coalition_situation = {
+			is_manual_participant = scope:defender
+		}
+		NOT = { scope:defender = scope:attacker }
+	}
+
+	effect = {
+		scope:attacker.var:arai_active_coalition_situation = {
+			every_situation_participant = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_independent_ruler = yes
+					is_imprisoned = no
+					NOT = { this = scope:attacker }
+					NOT = { this = scope:defender }
+					NOT = { is_allied_to = scope:attacker }
+					NOT = { has_truce = scope:attacker }
+				}
+				save_scope_as = arai_coalition_defender
+				scope:war = {
+					if = {
+						limit = { NOT = { is_participant = scope:arai_coalition_defender } }
+						hidden_effect = { set_called_to = scope:arai_coalition_defender }
+						add_defender = scope:arai_coalition_defender
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				scope:attacker = { is_ai = no }
+			}
+			scope:attacker = {
+				send_interface_message = {
+					type = msg_joined_confederation
+					title = arai_msg_coalition_defense_joined_title
+					desc = arai_msg_coalition_defense_joined_desc
+					left_icon = scope:defender
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:defender = { is_ai = no }
+			}
+			scope:defender = {
+				send_interface_message = {
+					type = msg_joined_confederation
+					title = arai_msg_coalition_defense_joined_title
+					desc = arai_msg_coalition_defense_joined_desc
+					left_icon = scope:attacker
+				}
+			}
 		}
 	}
 }

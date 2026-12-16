@@ -27,20 +27,20 @@ arai_status.0001 = {
 		# Coalition & Tension
 		triggered_desc = {
 			trigger = {
-				exists = var:arai_active_coalition
+				exists = var:arai_active_coalition_situation
 				has_variable = arai_coalition_tension_display
 			}
 			desc = arai_status.0001.desc.coalition_tension
 		}
 		triggered_desc = {
 			trigger = {
-				exists = var:arai_active_coalition
+				exists = var:arai_active_coalition_situation
 				NOT = { has_variable = arai_coalition_tension_display }
 			}
 			desc = arai_status.0001.desc.coalition_no_tension
 		}
 		triggered_desc = {
-			trigger = { NOT = { exists = var:arai_active_coalition } }
+			trigger = { NOT = { exists = var:arai_active_coalition_situation } }
 			desc = arai_status.0001.desc.coalition_none
 		}
 
@@ -106,7 +106,7 @@ arai_status.0002 = {
 		triggered_desc = {
 			trigger = {
 				scope:arai_intel_target = {
-					exists = var:arai_active_coalition
+					exists = var:arai_active_coalition_situation
 					has_variable = arai_coalition_tension_display
 				}
 			}
@@ -115,7 +115,7 @@ arai_status.0002 = {
 		triggered_desc = {
 			trigger = {
 				scope:arai_intel_target = {
-					exists = var:arai_active_coalition
+					exists = var:arai_active_coalition_situation
 					NOT = { has_variable = arai_coalition_tension_display }
 				}
 			}

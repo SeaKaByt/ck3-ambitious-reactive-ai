@@ -66,8 +66,59 @@ arai_sync_ae_modifiers_effect = {
 	}
 }
 
-# Form or expand an uncapped, distance-tiered, target-named anti-hegemon Confederation against scope:hegemon (root = scope:hegemon)
+# Form, expand, prune, or disband an anti-hegemon Coalition Situation against scope:hegemon (root = scope:hegemon)
 arai_evaluate_coalition_against_hegemon_effect = {
+	save_scope_as = hegemon
+
+	# 0. Prune invalid/reconciled members from existing coalition Situation & disband if <1 member or AE < 30
+	if = {
+		limit = { exists = var:arai_active_coalition_situation }
+		var:arai_active_coalition_situation = {
+			every_situation_participant = {
+				limit = {
+					NOT = { this = scope:hegemon }
+					OR = {
+						is_alive = no
+						is_landed = no
+						is_independent_ruler = no
+						is_allied_to = scope:hegemon
+						has_truce = scope:hegemon
+						opinion = { target = scope:hegemon value >= 25 }
+					}
+				}
+				save_scope_as = arai_pruned_member
+				prev = {
+					remove_manual_participant = scope:arai_pruned_member
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_game_rule = arai_threat_coalition_on }
+					is_alive = no
+					is_landed = no
+					is_independent_ruler = no
+					NOT = { has_variable = arai_ae }
+					var:arai_ae < 30
+					var:arai_active_coalition_situation = {
+						NOT = {
+							any_situation_participant = {
+								is_alive = yes
+								NOT = { this = scope:hegemon }
+							}
+						}
+					}
+				}
+			}
+			var:arai_active_coalition_situation = {
+				end_situation = yes
+			}
+			remove_variable = arai_active_coalition_situation
+		}
+	}
+
 	if = {
 		limit = {
 			has_game_rule = arai_threat_coalition_on
@@ -79,7 +130,6 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			has_variable = arai_ae
 			var:arai_ae >= 50
 		}
-		save_scope_as = hegemon
 
 		# Ring 1: Direct land/across-water neighbors
 		every_neighboring_and_across_water_top_liege_realm_owner = {
@@ -88,13 +138,20 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				is_alive = yes
 				is_landed = yes
 				is_independent_ruler = yes
-				is_confederation_member = no
 				is_imprisoned = no
 				highest_held_title_tier >= tier_county
 				NOT = { this = scope:hegemon }
 				NOT = { is_allied_to = scope:hegemon }
 				NOT = { has_truce = scope:hegemon }
 				NOT = { is_at_war_with = scope:hegemon }
+				trigger_if = {
+					limit = { exists = scope:hegemon.var:arai_active_coalition_situation }
+					NOT = {
+						scope:hegemon.var:arai_active_coalition_situation = {
+							is_manual_participant = prev
+						}
+					}
+				}
 				opinion = { target = scope:hegemon value < 0 }
 				OR = {
 					has_opinion_modifier = { modifier = arai_ae_opinion_same_faith target = scope:hegemon }
@@ -125,13 +182,20 @@ arai_evaluate_coalition_against_hegemon_effect = {
 						is_alive = yes
 						is_landed = yes
 						is_independent_ruler = yes
-						is_confederation_member = no
 						is_imprisoned = no
 						highest_held_title_tier >= tier_county
 						NOT = { this = scope:hegemon }
 						NOT = { is_allied_to = scope:hegemon }
 						NOT = { has_truce = scope:hegemon }
 						NOT = { is_at_war_with = scope:hegemon }
+						trigger_if = {
+							limit = { exists = scope:hegemon.var:arai_active_coalition_situation }
+							NOT = {
+								scope:hegemon.var:arai_active_coalition_situation = {
+									is_manual_participant = prev
+								}
+							}
+						}
 						opinion = { target = scope:hegemon value < 0 }
 						OR = {
 							has_opinion_modifier = { modifier = arai_ae_opinion_distant_faith target = scope:hegemon }
@@ -152,30 +216,28 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			}
 		}
 
-		# Case A: Hegemon already has an active coalition -> add ALL eligible Ring 1 (or Ring 2 at 85+ AE) candidates (NO member cap!)
+		# Case A: Hegemon already has an active coalition Situation -> add ALL eligible Ring 1 / Ring 2 candidates
 		if = {
 			limit = {
-				exists = var:arai_active_coalition
-				var:arai_active_coalition = {
-					any_confederation_member = { count >= 1 }
-				}
+				exists = var:arai_active_coalition_situation
 				any_in_list = {
 					list = arai_coalition_candidates
 					count >= 1
 				}
 			}
-			var:arai_active_coalition = { save_scope_as = existing_coalition }
+			var:arai_active_coalition_situation = { save_scope_as = existing_coalition_sit }
 			every_in_list = {
 				list = arai_coalition_candidates
 				save_scope_as = arai_new_member
-				scope:existing_coalition = {
-					add_confederation_member = scope:arai_new_member
+				scope:existing_coalition_sit = {
+					add_manual_participant = scope:arai_new_member
 				}
 			}
 		}
-		# Case B: No active coalition yet -> form a new native Confederation if deterrence is realistic (NO member cap!)
+		# Case B: No active coalition Situation yet -> start arai_coalition_crisis if deterrence is realistic
 		else_if = {
 			limit = {
+				NOT = { exists = var:arai_active_coalition_situation }
 				any_in_list = {
 					list = arai_coalition_candidates
 					count >= 2
@@ -198,43 +260,34 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				save_scope_as = coalition_founder
 			}
 
-			scope:coalition_founder = {
-				create_confederation = {
-					name = arai_coalition_name
-					type = confederation_type:arai_coalition
-				}
-			}
-
-			scope:new_confederation ?= {
-				set_coa = scope:coalition_founder.primary_title
-				set_variable = {
-					name = arai_coalition_target
-					value = scope:hegemon
-				}
-				set_variable = {
-					name = arai_suppress_join_alert
-					value = yes
-				}
-				save_scope_as = formed_coalition
+			start_situation = {
+				type = arai_coalition_crisis
+				save_scope_as = formed_coalition_sit
 			}
 
 			if = {
-				limit = { exists = scope:formed_coalition }
-				every_in_list = {
-					list = arai_coalition_candidates
-					limit = { NOT = { this = scope:coalition_founder } }
-					save_scope_as = arai_founding_member
-					scope:formed_coalition = {
-						add_confederation_member = scope:arai_founding_member
+				limit = { exists = scope:formed_coalition_sit }
+				scope:formed_coalition_sit = {
+					set_situation_center_province = scope:hegemon.capital_province
+					set_variable = {
+						name = arai_situation_hegemon
+						value = scope:hegemon
+					}
+					add_manual_participant = scope:hegemon
+
+					every_in_list = {
+						list = arai_coalition_candidates
+						save_scope_as = arai_founding_member
+						scope:formed_coalition_sit = {
+							add_manual_participant = scope:arai_founding_member
+						}
 					}
 				}
-				scope:formed_coalition = {
-					remove_variable = arai_suppress_join_alert
-				}
+
 				scope:hegemon = {
 					set_variable = {
-						name = arai_active_coalition
-						value = scope:formed_coalition
+						name = arai_active_coalition_situation
+						value = scope:formed_coalition_sit
 					}
 					if = {
 						limit = { is_ai = no }
@@ -253,9 +306,12 @@ arai_evaluate_coalition_against_hegemon_effect = {
 		if = {
 			limit = {
 				has_game_rule = arai_coalition_war_on
-				exists = scope:hegemon.var:arai_active_coalition
-				scope:hegemon.var:arai_active_coalition = {
-					any_confederation_member = { count >= 2 }
+				exists = scope:hegemon.var:arai_active_coalition_situation
+				scope:hegemon.var:arai_active_coalition_situation = {
+					any_situation_participant = {
+						count >= 2
+						NOT = { this = scope:hegemon }
+					}
 				}
 				scope:hegemon = {
 					NOT = { any_owned_story = { story_type = story_arai_coalition_tension } }
@@ -269,29 +325,13 @@ arai_evaluate_coalition_against_hegemon_effect = {
 	}
 }
 
-# Disband active anti-hegemon coalition, add mutual 10-year truces, and clear tension story/modifiers (root = hegemon)
+# Disband active anti-hegemon coalition Situation, add mutual 10-year truces, and clear tension story/modifiers (root = hegemon)
 arai_disband_active_coalition_with_truces_effect = {
 	save_scope_as = hegemon
 	if = {
-		limit = { exists = var:arai_active_coalition }
-		var:arai_active_coalition = { save_scope_as = arai_disbanding_coalition }
-	}
-	else_if = {
-		limit = {
-			exists = scope:coalition_leader
-			scope:coalition_leader = {
-				is_alive = yes
-				is_confederation_member = yes
-				confederation.confederation_type ?= confederation_type:arai_coalition
-			}
-		}
-		scope:coalition_leader.confederation = { save_scope_as = arai_disbanding_coalition }
-	}
-
-	if = {
-		limit = { exists = scope:arai_disbanding_coalition }
-		scope:arai_disbanding_coalition = {
-			every_confederation_member = {
+		limit = { exists = var:arai_active_coalition_situation }
+		var:arai_active_coalition_situation = {
+			every_situation_participant = {
 				limit = {
 					is_alive = yes
 					NOT = { this = scope:hegemon }
@@ -302,13 +342,13 @@ arai_disband_active_coalition_with_truces_effect = {
 					name = TRUCE_ARAI_CONTAINMENT
 				}
 			}
-			disband_confederation = yes
+			end_situation = yes
 		}
 	}
 
 	if = {
-		limit = { has_variable = arai_active_coalition }
-		remove_variable = arai_active_coalition
+		limit = { has_variable = arai_active_coalition_situation }
+		remove_variable = arai_active_coalition_situation
 	}
 	random_owned_story = {
 		limit = { story_type = story_arai_coalition_tension }

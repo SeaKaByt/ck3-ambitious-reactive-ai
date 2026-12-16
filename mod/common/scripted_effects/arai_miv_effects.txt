@@ -95,8 +95,10 @@ arai_miv_fifth_column_effect = {
 					}
 					opinion = { target = scope:arai_sponsor value <= -25 }
 					AND = {
-						scope:arai_sponsor = { is_confederation_member = yes }
-						scope:arai_sponsor.confederation.var:arai_coalition_target ?= this
+						exists = var:arai_active_coalition_situation
+						var:arai_active_coalition_situation = {
+							is_manual_participant = scope:arai_sponsor
+						}
 					}
 				}
 				any_vassal = {

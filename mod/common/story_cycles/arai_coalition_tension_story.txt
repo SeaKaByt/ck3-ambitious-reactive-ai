@@ -74,7 +74,7 @@ story_arai_coalition_tension = {
 									is_alive = no
 									is_landed = no
 									is_independent_ruler = no
-									NOT = { exists = var:arai_active_coalition }
+									NOT = { exists = var:arai_active_coalition_situation }
 									NOT = { has_variable = arai_ae }
 									var:arai_ae < 30
 									has_character_modifier = arai_containment_pact
@@ -105,8 +105,11 @@ story_arai_coalition_tension = {
 
 					if = {
 						limit = {
-							story_owner.var:arai_active_coalition = {
-								any_confederation_member = { count >= 3 }
+							story_owner.var:arai_active_coalition_situation = {
+								any_situation_participant = {
+									count >= 3
+									NOT = { this = story_owner }
+								}
 							}
 						}
 						change_variable = { name = arai_coalition_tension add = 6 }
@@ -128,7 +131,7 @@ story_arai_coalition_tension = {
 						}
 					}
 
-					# Visibility warnings & modifiers
+					# Visibility warnings, modifiers & Situation phase sync
 					if = {
 						limit = { var:arai_coalition_tension < 50 }
 						if = {
@@ -142,6 +145,12 @@ story_arai_coalition_tension = {
 						story_owner = {
 							remove_character_modifier = arai_coalition_tension_rising
 							remove_character_modifier = arai_coalition_tension_critical
+							var:arai_active_coalition_situation ?= {
+								if = {
+									limit = { NOT = { situation_current_phase = phase_coalition_alert } }
+									situation_top_sub_region = { change_phase = phase_coalition_alert }
+								}
+							}
 						}
 					}
 					else_if = {
@@ -154,6 +163,12 @@ story_arai_coalition_tension = {
 							if = {
 								limit = { NOT = { has_character_modifier = arai_coalition_tension_rising } }
 								add_character_modifier = { modifier = arai_coalition_tension_rising }
+							}
+							var:arai_active_coalition_situation ?= {
+								if = {
+									limit = { NOT = { situation_current_phase = phase_coalition_mobilization } }
+									situation_top_sub_region = { change_phase = phase_coalition_mobilization }
+								}
 							}
 						}
 						if = {
@@ -179,6 +194,12 @@ story_arai_coalition_tension = {
 								limit = { NOT = { has_character_modifier = arai_coalition_tension_critical } }
 								add_character_modifier = { modifier = arai_coalition_tension_critical }
 							}
+							var:arai_active_coalition_situation ?= {
+								if = {
+									limit = { NOT = { situation_current_phase = phase_coalition_ultimatum } }
+									situation_top_sub_region = { change_phase = phase_coalition_ultimatum }
+								}
+							}
 						}
 						if = {
 							limit = { NOT = { has_variable = arai_warned_75 } }
@@ -200,8 +221,8 @@ story_arai_coalition_tension = {
 					if = {
 						limit = { var:arai_coalition_tension >= 100 }
 						story_owner = { save_scope_as = hegemon }
-						story_owner.var:arai_active_coalition = {
-							ordered_confederation_member = {
+						story_owner.var:arai_active_coalition_situation = {
+							ordered_situation_participant = {
 								limit = {
 									is_alive = yes
 									is_landed = yes

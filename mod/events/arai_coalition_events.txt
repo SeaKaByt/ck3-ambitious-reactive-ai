@@ -32,13 +32,14 @@ arai_coalition.0001 = {
 		# Compute combined coalition military strength for AI yield evaluation
 		set_variable = { name = arai_temp_coalition_strength value = 0 }
 		if = {
-			limit = { exists = var:arai_active_coalition }
-			var:arai_active_coalition = {
-				every_confederation_member = {
+			limit = { exists = var:arai_active_coalition_situation }
+			var:arai_active_coalition_situation = {
+				every_situation_participant = {
 					limit = {
 						is_alive = yes
 						is_landed = yes
 						is_independent_ruler = yes
+						NOT = { this = scope:hegemon }
 						NOT = { has_truce = scope:hegemon }
 						NOT = { is_allied_to = scope:hegemon }
 					}

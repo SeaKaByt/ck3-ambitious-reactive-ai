@@ -1,0 +1,76 @@
+﻿# Realpolitik AI v0.7.0-beta - Anti-Hegemon Coalition Situation
+
+arai_coalition_crisis = {
+	is_unique = no
+	situation_group_type = minor
+	gui_window_name = "window_situation"
+	gui_participation_window_name = "window_situation_participation"
+	illustration = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+
+	sub_regions = {
+		coalition_theater = {
+			icon = "gfx/interface/icons/situation_types/arai_coalition_crisis.dds"
+		}
+	}
+
+	participant_groups = {
+		hegemon_target = {
+			icon = "gfx/interface/icons/flat_icons/county_crown.dds"
+			require_realm_in_sub_region = no
+			is_character_valid = {
+				scope:situation = {
+					is_manual_participant = root
+					has_variable = arai_situation_hegemon
+					var:arai_situation_hegemon = root
+				}
+			}
+			map_color = rgb{ 210 45 45 }
+		}
+
+		coalition_member = {
+			icon = "gfx/interface/icons/flat_icons/army.dds"
+			require_realm_in_sub_region = no
+			is_character_valid = {
+				scope:situation = {
+					is_manual_participant = root
+					NOT = { var:arai_situation_hegemon ?= root }
+				}
+			}
+			map_color = rgb{ 55 130 225 }
+		}
+	}
+
+	start_phase = phase_coalition_alert
+
+	phases = {
+		phase_coalition_alert = {
+			icon = "gfx/interface/icons/flat_icons/agitation.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+			max_duration = { years = 25 }
+			future_phases = {
+				phase_coalition_mobilization = {
+					takeover_type = points
+					takeover_points = 100
+				}
+			}
+		}
+
+		phase_coalition_mobilization = {
+			icon = "gfx/interface/icons/flat_icons/army.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/armory.dds"
+			max_duration = { years = 25 }
+			future_phases = {
+				phase_coalition_ultimatum = {
+					takeover_type = points
+					takeover_points = 100
+				}
+			}
+		}
+
+		phase_coalition_ultimatum = {
+			icon = "gfx/interface/icons/flat_icons/declare_war.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/battlefield.dds"
+			max_duration = { years = 25 }
+		}
+	}
+}
