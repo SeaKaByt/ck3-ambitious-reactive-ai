@@ -90,7 +90,7 @@ arai_on_yearly_rivalry_maintenance = {
 						exists = scope:eclipse_rival
 					}
 					send_interface_message = {
-						type = event_toast_effect_good
+						type = event_generic_good_text
 						title = arai_msg_rivalry_eclipsed_title
 						desc = arai_msg_rivalry_eclipsed_desc
 						left_icon = scope:eclipse_rival
@@ -106,7 +106,7 @@ arai_on_yearly_rivalry_maintenance = {
 					}
 					scope:eclipse_rival = {
 						send_interface_message = {
-							type = event_toast_effect_good
+							type = event_generic_good_text
 							title = arai_msg_rivalry_eclipsed_title
 							desc = arai_msg_rivalry_eclipsed_reverse_desc
 							left_icon = scope:self_holder
@@ -209,7 +209,7 @@ arai_on_yearly_rivalry_maintenance = {
 					if = {
 						limit = { is_ai = no }
 						send_interface_message = {
-							type = event_toast_effect_good
+							type = event_generic_good_text
 							title = arai_msg_rivalry_borders_resolved_title
 							desc = arai_msg_rivalry_borders_resolved_desc
 							left_icon = scope:rival_holder
@@ -219,7 +219,7 @@ arai_on_yearly_rivalry_maintenance = {
 						limit = { scope:rival_holder = { is_ai = no } }
 						scope:rival_holder = {
 							send_interface_message = {
-								type = event_toast_effect_good
+								type = event_generic_good_text
 								title = arai_msg_rivalry_borders_resolved_title
 								desc = arai_msg_rivalry_borders_resolved_reverse_desc
 								left_icon = scope:self_holder
@@ -239,7 +239,7 @@ arai_on_yearly_rivalry_maintenance = {
 					if = {
 						limit = { is_ai = no }
 						send_interface_message = {
-							type = event_toast_effect_good
+							type = event_generic_good_text
 							title = arai_msg_rivalry_detente_title
 							desc = arai_msg_rivalry_detente_desc
 							left_icon = scope:rival_holder
@@ -249,7 +249,7 @@ arai_on_yearly_rivalry_maintenance = {
 						limit = { scope:rival_holder = { is_ai = no } }
 						scope:rival_holder = {
 							send_interface_message = {
-								type = event_toast_effect_good
+								type = event_generic_good_text
 								title = arai_msg_rivalry_detente_title
 								desc = arai_msg_rivalry_detente_reverse_desc
 								left_icon = scope:self_holder

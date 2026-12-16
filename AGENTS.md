@@ -1,6 +1,6 @@
 # AGENTS.md — Low-Token Developer Guide (`Realpolitik AI`)
 
-> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `0.6.0-beta` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `0.7.0-beta` | **Architecture Rules**: See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
 > **Token Rule**: Never scan the whole vanilla `game/` folder or read unrelated mod files. Use the map below to open ONLY the 1–2 files you need.
 
 ---
@@ -24,6 +24,7 @@
 | File (under `common/`, `events/`, or `localization/`) | Responsibility |
 | --- | --- |
 | `confederation_types/arai_coalition_confederation.txt` | Native CK3 `1.21` defensive Confederation (`arai_coalition`): validity, truce/opinion rules, `member_would_join_war`, alerts |
+| `situations/arai_coalition_situation.txt` | Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`): `window_situation` HUD, map colors, Escalation Catalyst |
 | `story_cycles/arai_coalition_tension_story.txt` | Native Story Cycle tracking `arai_coalition_tension` (0–100), Tension 50/75 warnings, and 100% Coalition Ultimatum trigger |
 | `story_cycles/arai_grand_ambition_story.txt` | Native Story Cycle for stateful multi-year AI Grand Ambitions (Consolidator, Dynastic Puppeteer, Coalition Architect) |
 | `casus_belli_types/arai_coalition_cb.txt` | `arai_coalition_punitive_war` multi-member Punitive Coalition War CB + 4-tier liberation settlement |
@@ -36,9 +37,12 @@
 | `scripted_effects/arai_coalition_effects.txt` | `arai_sync_ae_modifiers_effect` (tier 1–3), `arai_evaluate_coalition_against_hegemon_effect`, 4-tier liberation helpers |
 | `scripted_effects/arai_miv_effects.txt` | Paper-Tiger detection, vassal appeasement, and fifth-column vassal subsidy effects |
 | `scripted_effects/arai_grand_ambition_effects.txt` | Grand Ambition target selection, 180-day agenda operations, and Spymaster intel leak handling |
-| `scripted_effects/arai_unlanded_effects.txt` | Unlanded meritocracy, safe talent departure, exiled claimant bargaining, and free-company proxy funding |
+| `scripted_effects/arai_unlanded_effects.txt` | Skill-vacancy talent migration, exiled claimant bargaining, free-company proxy funding, and 3-stage fair EP3 adventurer AI |
+| `scripted_effects/arai_rivalry_effects.txt` | Geopolitical Rivalry establishment, dissolution, and Coalition common-foe reconciliation |
 | `scripted_triggers/arai_miv_triggers.txt` | `has_global_variable = miv_is_loaded` dynamic MIV detection with clean vanilla fallback |
+| `scripted_triggers/arai_rivalry_triggers.txt` | `arai_are_geopolitical_rivals_trigger`, `arai_in_same_coalition_against_third_trigger`, spark & eligibility triggers |
 | `on_action/arai_yearly_on_actions.txt` | Yearly AE decay (`arai_on_yearly_ae_maintenance`), ally withdrawal, dynasty survival vows, opportunism, homeland defense |
+| `on_action/arai_rivalry_on_actions.txt` | Yearly Geopolitical Rivalry maintenance (4 exit conditions + organic formation) and war-start peace counter reset |
 | `on_action/arai_unlanded_on_actions.txt` | Unlanded meritocracy, safe talent leaving, restless claimants, adventurers |
 | `on_action/arai_combat_politics_on_actions.txt` | Post-battle defeat/victory vassal politics (era-scaled, wipe/personal command) |
 | `scripted_modifiers/z_arai_marriage_modifiers.txt` | Bloodline guarding, title rarity prestige, eugenics, rival houses, Grand Ambition marriage steering, player proposal quality gate |
@@ -56,7 +60,7 @@
 | `opinion_modifiers/arai_miv_opinion_modifiers.txt` | Fifth-column sponsor/liege opinions and timely liege concession opinions |
 | `opinion_modifiers/arai_unlanded_opinion_modifiers.txt` | Minister patronage, claimant goodwill, and adventurer hospitality/expulsion opinions |
 | `defines/ai/z_arai_ai_defines.txt` | Targeted `NAI` defines (`PERCENTAGE_INTO_WAR_CHEST = 0.55`, stationing, rejection delay) |
-| `game_rules/arai_game_rules.txt` | 12 independent Game Rules in dedicated `arai` tab |
+| `game_rules/arai_game_rules.txt` | 13 independent Game Rules in dedicated `arai` tab |
 | `events/arai_coalition_events.txt` | Coalition Ultimatum event (`arai_coalition.0001`) |
 | `events/arai_grand_ambition_events.txt` | Spymaster Grand Ambition intel leak event (`arai_ambition.0001`) |
 | `events/arai_status_events.txt` | Strategic Intelligence Ledger (`arai_status.0001`) and Foreign Ruler Intelligence Brief (`arai_status.0002`) |

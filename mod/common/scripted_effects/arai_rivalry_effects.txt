@@ -28,7 +28,7 @@ arai_establish_geopolitical_rivalry_effect = {
 		if = {
 			limit = { is_ai = no }
 			send_interface_message = {
-				type = event_toast_effect_bad
+				type = event_generic_bad_text
 				title = arai_msg_rivalry_formed_title
 				desc = arai_msg_rivalry_formed_desc
 				left_icon = scope:rivalry_b
@@ -43,7 +43,7 @@ arai_establish_geopolitical_rivalry_effect = {
 		if = {
 			limit = { is_ai = no }
 			send_interface_message = {
-				type = event_toast_effect_bad
+				type = event_generic_bad_text
 				title = arai_msg_rivalry_formed_title
 				desc = arai_msg_rivalry_formed_reverse_desc
 				left_icon = scope:rivalry_a
@@ -140,7 +140,7 @@ arai_reconcile_rivals_common_foe_effect = {
 		if = {
 			limit = { is_ai = no }
 			send_interface_message = {
-				type = event_toast_effect_good
+				type = event_generic_good_text
 				title = arai_msg_rivalry_common_foe_title
 				desc = arai_msg_rivalry_common_foe_desc
 				left_icon = scope:rivalry_b
@@ -159,7 +159,7 @@ arai_reconcile_rivals_common_foe_effect = {
 		if = {
 			limit = { is_ai = no }
 			send_interface_message = {
-				type = event_toast_effect_good
+				type = event_generic_good_text
 				title = arai_msg_rivalry_common_foe_title
 				desc = arai_msg_rivalry_common_foe_reverse_desc
 				left_icon = scope:rivalry_a

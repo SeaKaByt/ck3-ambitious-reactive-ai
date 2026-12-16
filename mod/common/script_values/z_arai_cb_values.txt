@@ -177,4 +177,57 @@ common_cb_ai_score_mult_additive = {
 		}
 		add = 1.25
 	}
+
+	# ARAI v0.7.0: Active Claimant-War Backing (patrons harboring a rival claimant press their claims)
+	if = {
+		limit = {
+			has_game_rule = arai_unlanded_ambition_on
+			exists = scope:attacker
+			exists = scope:defender
+			scope:attacker = {
+				var:arai_active_claimant_target ?= scope:defender
+			}
+			scope:defender = {
+				OR = {
+					max_military_strength <= scope:attacker.max_military_strength
+					has_character_modifier = arai_miv_fractured_vassals
+					scope:attacker = {
+						arai_are_geopolitical_rivals_trigger = { TARGET = scope:defender }
+					}
+				}
+			}
+		}
+		add = 1.5
+	}
+
+	# ARAI v0.7.0: Ambitious EP3 Adventurers prioritize weakened realms
+	if = {
+		limit = {
+			has_game_rule = arai_unlanded_ambition_on
+			exists = scope:attacker
+			exists = scope:defender
+			scope:attacker = {
+				has_character_modifier = arai_adventurer_warlord_drive
+			}
+			scope:defender = {
+				OR = {
+					has_character_modifier = arai_miv_fractured_vassals
+					has_character_modifier = arai_humiliating_defeat
+					is_at_war = yes
+					gold < 0
+				}
+			}
+		}
+		add = 2.0
+	}
+}
+
+arai_adventurer_relocate_max_prey_strength = {
+	value = current_military_strength
+	multiply = 1.2
+}
+
+arai_adventurer_war_max_prey_strength = {
+	value = current_military_strength
+	multiply = 1.05
 }

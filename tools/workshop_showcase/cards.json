@@ -2,8 +2,8 @@
   "mod": {
     "name_en": "REALPOLITIK AI",
     "name_tc": "REALPOLITIK AI · 現實政治",
-    "tagline_en": "CK3 1.21 FLORIN  •  NATIVE CONFEDERATIONS  •  ZERO BLOAT",
-    "tagline_tc": "CK3 1.21 FLORIN  •  原生同盟引擎  •  零膨脹高相容",
+    "tagline_en": "CK3 1.21 FLORIN  •  SITUATION COALITIONS  •  ZERO BLOAT",
+    "tagline_tc": "CK3 1.21 FLORIN  •  原生局勢包圍網  •  零膨脹高相容",
     "bg_candidates": [
       "screenshots/bg_map.png",
       "screenshots/bg_map.jpg"
@@ -41,13 +41,13 @@
             "items": [
               {
                 "icon": "&#9876;",
-                "title": "EU4-Style Aggressive Expansion",
-                "desc": "Per-county AE scales by faith & proximity, triggering Ring-1 & Ring-2 defensive Confederations at 50+ / 85+ AE."
+                "title": "EU4-Style AE & Situation HUD",
+                "desc": "Per-county AE triggers Ring-1 & Ring-2 Confederations plus a native CK3 1.21 Coalition Situation at 50+ / 85+ AE."
               },
               {
                 "icon": "&#9878;",
-                "title": "Coalition Tension & Ultimatums",
-                "desc": "Native Story Cycle tracks Tension (0–100), firing a Coalition Ultimatum or multi-member Punitive War CB."
+                "title": "Tension, Ultimatums & Rivalries",
+                "desc": "Native Story Cycle tracks Tension (0–100) toward Ultimatums; Geopolitical Rivals reconcile when facing a common foe."
               },
               {
                 "icon": "&#9819;",
@@ -66,13 +66,13 @@
             "items": [
               {
                 "icon": "&#9876;",
-                "title": "EU4 式侵略擴張警戒值",
-                "desc": "依信仰與距離按伯爵領累積 AE，達 50+／85+ 時自動觸發第一圈與第二圈防禦包圍網。"
+                "title": "EU4 式 AE 與局勢地圖包圍網",
+                "desc": "依信仰與距離按伯爵領累積 AE，達 50+／85+ 時自動觸發防禦包圍網與 CK3 1.21 原生局勢介面。"
               },
               {
                 "icon": "&#9878;",
-                "title": "包圍網張力與最後通牒",
-                "desc": "原生故事線追蹤 0–100 張力，滿額即發出最後通牒或發動多國聯軍懲戒戰爭。"
+                "title": "張力通牒與宿敵共同抗敵",
+                "desc": "原生故事線追蹤 0–100 張力並發出最後通牒；雙邊地緣宿敵在加入同一包圍網時會暫時大和解。"
               },
               {
                 "icon": "&#9819;",
@@ -204,8 +204,8 @@
               },
               {
                 "icon": "&#9812;",
-                "title": "Background Court Mobility & Alerts",
-                "desc": "Unappreciated elites quietly depart (excluding realm priests), restless claimants flee with alerts, and EP3 adventurers pursue warlord drive."
+                "title": "Smart Unlanded & EP3 Adventurers",
+                "desc": "Gifted courtiers seek council vacancies, claimants spark wars, and EP3 warlords relocate & invade with real troops."
               },
               {
                 "icon": "&#128737;",
@@ -214,7 +214,7 @@
               },
               {
                 "icon": "&#9881;",
-                "title": "12 Modular Game Rules",
+                "title": "13 Modular Game Rules",
                 "desc": "Every pillar can be toggled independently in its own tab, with clean save-safe defaults."
               }
             ]
@@ -229,8 +229,8 @@
               },
               {
                 "icon": "&#9812;",
-                "title": "背景宮廷流動與宣稱者警報",
-                "desc": "懷才不遇的廷臣悄然出走（排除教區神父）、不滿的宣稱者逃往敵國並發送警報，無地冒險者亦會在背景伺機崛起。"
+                "title": "智能人才流動與無地梟雄",
+                "desc": "懷才廷臣另投有內閣空缺之明主，宣稱者引爆戰爭，EP3 冒險者則以真實兵力遷營並奪取虛弱領地。"
               },
               {
                 "icon": "&#128737;",
@@ -239,8 +239,8 @@
               },
               {
                 "icon": "&#9881;",
-                "title": "12 項獨立遊戲規則",
-                "desc": "專屬分頁內建 12 項開關，可依喜好自由啟閉各大模組支柱，輕量不影響原版平衡。"
+                "title": "13 項獨立遊戲規則",
+                "desc": "專屬分頁內建 13 項開關，可依喜好自由啟閉各大模組支柱，輕量不影響原版平衡。"
               }
             ]
           }

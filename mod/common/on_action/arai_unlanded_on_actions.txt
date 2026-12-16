@@ -17,7 +17,7 @@ arai_on_yearly_unlanded_pulse = {
 
 	effect = {
 		#####################################
-		# A. ARC 3C: SMART LANDLESS ADVENTURERS (EP3 DLC-SAFE, O(1))
+		# A. ARC 3C: AMBITIOUS EP3 LANDLESS ADVENTURER AI (DLC-SAFE, ZERO CHEATS, O(1))
 		# Strictly guarded by has_ep3_dlc_trigger = yes so non-DLC users get zero errors.
 		#####################################
 		if = {
@@ -27,20 +27,7 @@ arai_on_yearly_unlanded_pulse = {
 				is_ai = yes
 				is_landless_adventurer = yes
 			}
-			if = {
-				limit = {
-					max_military_strength >= 1200
-					OR = {
-						has_trait = ambitious
-						has_trait = brave
-						martial >= 15
-					}
-				}
-				add_character_modifier = {
-					modifier = arai_adventurer_warlord_drive
-					days = 365
-				}
-			}
+			arai_ep3_adventurer_ai_progression_effect = yes
 			if = {
 				limit = {
 					max_military_strength >= 1000
@@ -141,11 +128,11 @@ arai_on_yearly_unlanded_pulse = {
 								has_any_court_position = no
 								opinion = { target = root value < 40 }
 								OR = {
-									martial >= 17
-									stewardship >= 17
-									diplomacy >= 17
-									intrigue >= 17
-									learning >= 17
+									martial >= 16
+									stewardship >= 16
+									diplomacy >= 16
+									intrigue >= 16
+									learning >= 16
 									prowess >= 18
 								}
 								OR = {
@@ -191,11 +178,11 @@ arai_on_yearly_unlanded_pulse = {
 								has_any_court_position = no
 								opinion = { target = root value < 40 }
 								OR = {
-									martial >= 17
-									stewardship >= 17
-									diplomacy >= 17
-									intrigue >= 17
-									learning >= 17
+									martial >= 16
+									stewardship >= 16
+									diplomacy >= 16
+									intrigue >= 16
+									learning >= 16
 									prowess >= 18
 								}
 								OR = {
@@ -281,6 +268,15 @@ arai_on_yearly_unlanded_pulse = {
 						}
 						save_scope_as = arai_hostile_patron
 						add_courtier = scope:arai_claimant
+						set_variable = {
+							name = arai_active_claimant_target
+							value = root
+							years = 5
+						}
+						add_character_modifier = {
+							modifier = arai_harboring_rival_claimant
+							years = 5
+						}
 					}
 					if = {
 						limit = { is_ai = no }

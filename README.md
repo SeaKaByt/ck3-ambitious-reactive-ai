@@ -1,9 +1,9 @@
 # Realpolitik AI (Crusader Kings III)
 
-> **Coalitions, Grand Ambitions & Living Courts — make CK3 AI rulers, allies, vassals, and unlanded courtiers think and act strategically, built on CK3 `1.21 (Florin)` native engine systems with ZERO cheats, ZERO `.gui` overwrites, and 12 independent Game Rules in a dedicated tab.**
+> **Coalitions, Geopolitical Rivalries, Grand Ambitions & Living Courts — make CK3 AI rulers, allies, vassals, unlanded talents, and EP3 adventurers think and act strategically, built on CK3 `1.21 (Florin)` native engine systems with ZERO cheats, ZERO `.gui` overwrites, and 13 independent Game Rules in a dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v0.6.0--beta-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v0.7.0--beta-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) (low-token quick-start & file map) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding scripts.
@@ -26,7 +26,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ## Shipped Systems & How They Work
 
-### 1. EU4-Style Aggressive Expansion (AE), Tension Story Cycle & Punitive Coalitions (包圍網)
+### 1. EU4-Style Aggressive Expansion (AE), Native Situation Coalitions & Punitive Wars (包圍網)
 - **Actual Conquered-Land AE (`on_war_won_attacker` via `list = target_titles`)**: Instead of penalizing you based on the defender's primary rank, AE inspects every county inside `target_titles` that actually changed hands:
   - **Each seized county**: `+6` base AE + **that county's own** prosperity (`+2` at `>= 40`, `+4` at `>= 60`) + special district (`+4`).
   - **CB Legitimacy**: `+8` for Conquest/Holy War vs `+0` for Claims/De Jure (single territorial war capped at `55` AE).
@@ -34,32 +34,39 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
   - **Non-territorial CBs** (Tributary, Humiliate, Artifact, and `arai_coalition_punitive_war`): Minimal `+3` AE (or `0` for punitive wars) and zero neighbor opinion shock.
 - **Distance & Faith-Tiered Shock**: Direct Ring-1 neighbors sharing the defeated ruler's faith suffer double shock (`-24`), different-faith Ring-1 neighbors `-12`, and Ring-2 co-religionists two hops away suffer `-10` distant alarm.
 - **Foreign-Only AE Penalties (`independent_ruler_opinion`)**: Visible AE tiers (**Aggressive Expansionist** `25–49` `-5`, **Infamous Conqueror** `50–84` `-15`, **Menace to the Realm** `85+` `-30`) penalize **foreign independent rulers only** — zero penalty to your own vassals or courtiers.
-- **Uncapped, Tiered Defensive Confederations (`50+` Regional / `85+` Global)**:
-  - **50–84 AE (Regional)**: Kingdom+ (`20+` realm) conquerors trigger an uncapped Ring-1 coalition (`Anti-<Realm> Coalition` / `反<國名>包圍網`) of weaker (`<= 80%` strength), non-Empire alarmed neighbors.
-  - **85+ AE (Menace to the Realm)**: Expands to **Ring-2** neighbors and weaker Empires (`<= 75%` target strength) in an uncapped Global Coalition.
+- **Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`) & Defensive Confederations**:
+  - **50–84 AE (Regional)** / **85+ AE (Global)**: Spawns both a native `arai_coalition` defensive Confederation (`Anti-<Realm> Coalition` / `反<國名>包圍網`) AND the native **`arai_coalition_crisis` Situation** (`window_situation` HUD with Red Hegemon vs. Blue Coalition map coloring and Escalation Catalyst progress).
 - **Offensive Coalition Tension Story Cycle, Ultimatum & Punitive War CB**:
   - Active coalitions with `>= 2` members track **Coalition Tension (`0–100`)** via a native Story Cycle (`story_arai_coalition_tension`), firing alerts and visible modifiers at **50%** (`arai_coalition_tension_rising`, `-5` foreign opinion) and **75%** (`arai_coalition_tension_critical`, `-10` foreign opinion, `-15` AI Boldness).
   - At **100% Tension**, the coalition leader issues a **Coalition Ultimatum** (`arai_coalition.0001`) demanding return of recent conquests or liberation of non-de-jure/disloyal border vassals (never stripping your capital duchy or core de-jure heartland) plus a 10-year **Containment Pact** (`-50%` AI War Chance, `-25` AI Boldness). Refusing triggers a multi-member **`arai_coalition_punitive_war`** CB.
 - **Two-Way Player Interactions & Full Counterplay**: Players can **Join**, **Leave**, or **Form** an Anti-Hegemon Coalition via right-click diplomatic interactions. Truces, alliances, or `+25` opinion remove members; losing an offensive war cools `-25` AE; White Peace cools `-10`; yearly decay (`-5` base, `-2` Diplomacy `15+`, `-2` at peace) and 50% succession inheritance dissolve coalitions below `30` AE.
 
-### 2. Stateful Multi-Year AI Grand Ambitions
+### 2. Geopolitical Rivalries (宿敵對峙) & Coalition Synergy
+- **Organic Realm-Anchored Rivalries**: Comparable independent realms (`Kingdom+` or `10+` county Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal rivalry/hostility, or Grand Ambitions) lock into a reciprocal **Geopolitical Rivalry** (`arai_geopolitical_rival_stance`, `+1.25` CB priority, `+60` counter-MaA weight, `-50` marriage reluctance).
+- **4 Natural Exit Conditions**: Rivalries dissolve organically through **Power Eclipse** (`< 35%` strength or vassalization), **Common Greater Threat** (both rivals joining the same anti-hegemon Coalition Situation reconcile for 10 years under `arai_rivalry_common_foe_pact`), **Border & Claim Resolution** (15 years with no border or de jure overlap), or **Generational Détente** (25 continuous years of peace).
+
+### 3. Stateful Multi-Year AI Grand Ambitions
 - Up to **20 key Duke+ AI rulers** run a native Story Cycle (`story_arai_grand_ambition`) pursuing one multi-year strategic agenda toward a chosen target:
   - **Consolidator / Usurper** (`+20` Boldness, `+20%` War Chance): `+1.5` CB focus on chosen target (`-0.75` vs distractions), `+75` counter-MaA weight, `-40` marriage reluctance toward target.
   - **Dynastic Puppeteer** (`+20` Rationality, `+20` Greed, `-20` Honor): `+25` dynastic marriage steering toward target plus 180-day murder/hook/vassal-bribe operations.
   - **Coalition Architect** (`+30` Rationality, `+15` Boldness): 180-day diplomatic networking (`+15` mutual opinion with other neighbors of a hegemon), `+75` counter-MaA weight, `-40` marriage reluctance toward hegemon.
 - **Spymaster Intel Leaks**: Players targeted by an AI's Grand Ambition can receive Spymaster warnings (`arai_ambition.0001`) to spend gold disrupting the network (`arai_ambition_disrupted`, pausing pulse actions for 3 years) or fortify border garrisons (`arai_fortified_against_ambition`).
 
-### 3. Unlanded Ambition, Meritocracy & Adventurers (Background Mobility)
+### 4. Systemic Unlanded Ambition, Claimant Bombs & Fair EP3 Adventurer AI
 - **Valued talent climbs**: Respected unlanded councillors and knights (`skill 15+` or `prowess 16+`) steadily gain prestige and *Rising Pillar of the Realm*.
-- **Unappreciated talent leaves (safely)**: Elite single unlanded courtiers (`skill 17+` or `prowess 18+`) left idle with `< 40` opinion may quietly depart (`20%`/yr) — **never** breaking marriages, wards, dynasties, title heirs, or clergy/realm priests — with a crisp interface alert when departing a player's court.
-- **Restless Claimants & Landless Adventurers**: Disgruntled claimants flee to rival courts (triggering a crisp interface alert for players), while strong landless adventurers (`has_ep3_dlc_trigger`, `is_landless_adventurer = yes`) strive to conquer land (`arai_adventurer_warlord_drive`) or receive AI proxy funding (*Sponsored Free Company*) — all running cleanly in the background with zero filler popups.
+- **Skill-Vacancy Talent Migration**: Elite single unlanded courtiers (`skill 16+` or `prowess 18+`) left idle with `< 40` opinion quietly depart (`20%`/yr, **never** breaking marriages, wards, dynasties, title heirs, or clergy/realm priests) and **seek neighboring lords who actually need their top skill** (`martial`/`stewardship`/`diplomacy`/`intrigue` vacancy or `< 12` councillor), with an interface alert if leaving a player's court.
+- **Active Claimant-War Backing**: Restless claimants fleeing to rival courts (`arai_harboring_rival_claimant`) actively steer their host's CB weights (`+1.5`) toward pressing their claim against weakened or rival realms.
+- **Fair, Zero-Cheat EP3 Landless Adventurer AI (`has_ep3_dlc_trigger`)**: Uses **real recruited troops** and native EP3 mechanics (zero free doomstacks or cheat gold):
+  1. **Warlord Awakening**: Capable adventurers shift from passive camp purposes to `camp_purpose_legitimists` or `camp_purpose_mercenaries` and earn `ep3_lust_for_land_modifier`.
+  2. **Opportunistic Frontier Relocation**: Moves camp (`move_domicile`) toward fractured, indebted, or war-torn border realms (`arai_adventurer_eyeing_weakness`).
+  3. **Real Opportunistic Land-Grab**: Launches native `ep3_laamp_adventurer_county_invasion` or `ep3_laamp_adventurer_duchy_invasion` wars against weakened targets using their real host.
 
-### 4. MIV Vassal Loyalty Soft-Integration
+### 5. Calibrated Paper-Tiger & MIV Vassal Loyalty Soft-Integration
 - Automatically detects *More Interactive Vassals* via `has_global_variable = miv_is_loaded` (with clean vanilla fallback when MIV is absent — zero `error.log` spam).
-- **Paper-Tiger Detection**: Realms with defiant or faction-aligned powerful vassals receive `arai_miv_fractured_vassals` (`-35%` War Chance, `-20` Boldness), forcing defensive stabilization and 75-gold vassal appeasement.
-- **Opportunistic Neighbors & Fifth-Column Backing**: Neighbors gain `arai_miv_smells_blood` (`+25` Boldness, `+25%` War Chance) or `arai_miv_smells_blood_major` (`+40` Boldness, `+40%` War Chance) and can secretly fund rebellious vassals (`arai_fifth_column_backing`: `+0.3` Monthly Prestige, `+25` Boldness, `-15` Liege Opinion), detectable by the liege's Spymaster.
+- **Calibrated Paper-Tiger Detection**: Triggers only when a Duke+ realm is genuinely fractured (active civil war, `2+` defiant/faction-aligned powerful vassals, or `3+` hostile powerful vassals `<= -30` opinion), applying `arai_miv_fractured_vassals` (`-35%` War Chance, `-20` Boldness) and prompting defensive stabilization.
+- **Opportunistic Neighbors & Fifth-Column Backing**: Neighbors gain `arai_miv_smells_blood` / `arai_miv_smells_blood_major` and can secretly fund rebellious vassals (`arai_fifth_column_backing`), detectable by the liege's Spymaster.
 
-### 5. Core Strategic AI & Economy Systems
+### 6. Core Strategic AI & Economy Systems
 - **Dynastic Ambition & Player Marriage Quality Gate**: Bloodline guarding for male kinsmen/traits, non-linear Title Rarity prestige draws, block on unrelated foreign lowborn poaching, and a 36-month anti-spam quality gate for AI-to-player proposals.
 - **Reactive Counter-Recruiting Men-at-Arms AI**: Scans war enemies, rivals, and threatening non-allied neighbors (`>= 40%` strength) via universal `base_type` checks (zero `00_maa_types.txt` overwrite; third-party unit packs work automatically).
 - **Contested High-Value Prizes & CK3 `1.21` Trade-Good Wars**: `O(1)` capital-core valuation for `prosperity_level`, `has_special_district`, farmlands/floodplains, and rare Trade Goods (**Gold, Silver, Gems, Silk, Spices, Jade, Ivory, Jewelry, Iron, Horses**), plus *Defending the Crown Jewels* (`+20` Boldness, `+25` Rationality).
@@ -78,7 +85,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## 12 Modular Game Rules (Dedicated `Realpolitik AI` Tab)
+## 13 Modular Game Rules (Dedicated `Realpolitik AI` Tab)
 
 1. **Realpolitik AI: Dynastic Ambition & Bloodline Guarding** (`Normal` / `Strict` / `Disabled`)
 2. **Realpolitik AI: Reactive Counter-Recruiting AI** (`Enabled` / `Disabled`)
@@ -92,6 +99,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 10. **Realpolitik AI: Post-Battle Vassal Politics** (`Enabled` / `Disabled`)
 11. **Realpolitik AI: Unlanded Ambition & Meritocracy** (`Enabled` / `Disabled`)
 12. **Realpolitik AI: Contested High-Value Prizes** (`Enabled` / `Disabled`)
+13. **Realpolitik AI: Geopolitical Rivalries** (`Enabled` / `Disabled`)
 
 ---
 

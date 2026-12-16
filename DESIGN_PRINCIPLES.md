@@ -10,7 +10,7 @@
 ### 1. Native Engine Systems First — Never Hack Around Them
 - **Before writing any script**, inspect the actual local CK3 installation (`D:\SteamLibrary\steamapps\common\Crusader Kings III\game\common\`) for native mechanics, triggers, and hooks.
 - **Examples**:
-  - Use CK3 `1.21`'s native `confederation_types` (`create_confederation`, `add_confederation_member`, `member_would_join_war`, `is_valid_confederation`, `is_valid_member_character`) for defensive coalitions — **never** abuse `create_alliance` (which makes permanent offensive+defensive alliances).
+  - Use CK3 `1.21`'s native `confederation_types` (`create_confederation`, `add_confederation_member`, `member_would_join_war`, `is_valid_confederation`, `is_valid_member_character`) and native `situations` (`arai_coalition_crisis`) for coalitions — **never** abuse `create_alliance` (which makes permanent offensive+defensive alliances).
   - Use native `take_vows_available_trigger = yes` + actual partition succession law checks (`confederate_partition_succession_law`, etc.) — **never** hardcode religion tags or mutate sons into monks for free.
   - Use real `opinion_modifiers`, prestige/piety costs, and native `send_interface_message` types (`msg_joined_confederation`, `msg_war_ally_removed`, etc.).
   - **CK3 `1.21 (Florin)` breaking engine renames (NEVER use pre-1.21 syntax)**:
