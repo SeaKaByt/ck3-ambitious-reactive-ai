@@ -3,10 +3,12 @@
 > **Coalitions, Geopolitical Rivalries, Grand Ambitions & Living Courts — make CK3 AI rulers, allies, vassals, unlanded talents, and EP3 adventurers think and act strategically, built on CK3 `1.21 (Florin)` native engine systems with ZERO cheats, ZERO `.gui` overwrites, and 13 independent Game Rules in a dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v0.7.0--beta-brightgreen)](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)
+[![Version](https://img.shields.io/badge/Release-v1.0.0-brightgreen)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
+[![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3855532713-blue)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) (low-token quick-start & file map) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding scripts.
+> **Steam Workshop**: **[Realpolitik AI (ID: 3855532713)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)** | **Collection**: **[Strategic & Immersive CK3 (1.21 Florin)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142)**
+> **For Contributors**: Read [AGENTS.md](AGENTS.md) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding scripts.
 
 ---
 
@@ -34,15 +36,17 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
   - **Non-territorial CBs** (Tributary, Humiliate, Artifact, and `arai_coalition_punitive_war`): Minimal `+3` AE (or `0` for punitive wars) and zero neighbor opinion shock.
 - **Distance & Faith-Tiered Shock**: Direct Ring-1 neighbors sharing the defeated ruler's faith suffer double shock (`-24`), different-faith Ring-1 neighbors `-12`, and Ring-2 co-religionists two hops away suffer `-10` distant alarm.
 - **Foreign-Only AE Penalties (`independent_ruler_opinion`)**: Visible AE tiers (**Aggressive Expansionist** `25–49` `-5`, **Infamous Conqueror** `50–84` `-15`, **Menace to the Realm** `85+` `-30`) penalize **foreign independent rulers only** — zero penalty to your own vassals or courtiers.
-- **Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`) & Defensive Confederations**:
-  - **50–84 AE (Regional)** / **85+ AE (Global)**: Spawns both a native `arai_coalition` defensive Confederation (`Anti-<Realm> Coalition` / `反<國名>包圍網`) AND the native **`arai_coalition_crisis` Situation** (`window_situation` HUD with Red Hegemon vs. Blue Coalition map coloring and Escalation Catalyst progress).
+- **Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`)**:
+  - **50–84 AE (Regional)** / **85+ AE (Global)**: Spawns the native **`arai_coalition_crisis` Situation** (`window_situation` HUD) with an automatic Red (Hegemon) / Gold (Hegemon Allies) / Blue (Coalition Members) map mode, 3-stage per-group phase `modifier_sets`, and a single-source `0/100` Escalation Catalyst bar.
 - **Offensive Coalition Tension Story Cycle, Ultimatum & Punitive War CB**:
   - Active coalitions with `>= 2` members track **Coalition Tension (`0–100`)** via a native Story Cycle (`story_arai_coalition_tension`), firing alerts and visible modifiers at **50%** (`arai_coalition_tension_rising`, `-5` foreign opinion) and **75%** (`arai_coalition_tension_critical`, `-10` foreign opinion, `-15` AI Boldness).
   - At **100% Tension**, the coalition leader issues a **Coalition Ultimatum** (`arai_coalition.0001`) demanding return of recent conquests or liberation of non-de-jure/disloyal border vassals (never stripping your capital duchy or core de-jure heartland) plus a 10-year **Containment Pact** (`-50%` AI War Chance, `-25` AI Boldness). Refusing triggers a multi-member **`arai_coalition_punitive_war`** CB.
 - **Two-Way Player Interactions & Full Counterplay**: Players can **Join**, **Leave**, or **Form** an Anti-Hegemon Coalition via right-click diplomatic interactions. Truces, alliances, or `+25` opinion remove members; losing an offensive war cools `-25` AE; White Peace cools `-10`; yearly decay (`-5` base, `-2` Diplomacy `15+`, `-2` at peace) and 50% succession inheritance dissolve coalitions below `30` AE.
 
-### 2. Geopolitical Rivalries (宿敵對峙) & Coalition Synergy
-- **Organic Realm-Anchored Rivalries**: Comparable independent realms (`Kingdom+` or `10+` county Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal rivalry/hostility, or Grand Ambitions) lock into a reciprocal **Geopolitical Rivalry** (`arai_geopolitical_rival_stance`, `+1.25` CB priority, `+60` counter-MaA weight, `-50` marriage reluctance).
+### 2. Geopolitical Rivalries, Uneasy Alliances & Balance-of-Power Mindsets
+- **Organic Realm-Anchored Rivalries (`arai_geopolitical_rival_stance`)**: Comparable independent realms (`Kingdom+` or `10+` county Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal rivalry/hostility, or Grand Ambitions) lock into a reciprocal **Geopolitical Rivalry** (`+1.25` CB priority, `+60` counter-MaA weight, `-50` marriage reluctance).
+- **Uneasy Marriage Alliances (`arai_fragile_marriage_alliance`)**: Geopolitical rivals bound by a marriage alliance enter an uneasy truce (`-40` opinion, `-35` marriage reluctance) that **auto-escalates** back into full Geopolitical Rivalry if the alliance breaks.
+- **3 Positive Balance-of-Power Mindsets**: Vulnerable or threatened rulers actively seek protective marriages (`arai_seeking_defensive_ally`), regional powers patronize weaker neighbors to contain threats (`arai_balance_of_power_patron`), and coalition partners bond over shared foes (`arai_common_foe_entente`).
 - **4 Natural Exit Conditions**: Rivalries dissolve organically through **Power Eclipse** (`< 35%` strength or vassalization), **Common Greater Threat** (both rivals joining the same anti-hegemon Coalition Situation reconcile for 10 years under `arai_rivalry_common_foe_pact`), **Border & Claim Resolution** (15 years with no border or de jure overlap), or **Generational Détente** (25 continuous years of peace).
 
 ### 3. Stateful Multi-Year AI Grand Ambitions
@@ -78,10 +82,9 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ## Player Inspection Tools
 
-- **Native Story Cycle Tension Bar**: Tracks Coalition Tension (`0–100%`) directly in the native Story Cycle UI.
-- **Strategic Intelligence Ledger (Decision)**: Zero-cost player decision (`Consult Strategic Intelligence Ledger`) to inspect your exact AE, Coalition Tension, active Coalition threats, MIV bridge status, and Paper-Tiger warnings anytime.
+- **Native Coalition Situation Panel & Map**: Track Coalition Escalation (`0–100`), Red/Gold/Blue participant groups, and 3-stage phase effects directly in the native CK3 `1.21` Situation window.
+- **Live Portrait Modifier Tooltips**: Hovering any ruler's character modifiers shows live dynamic context (exact Aggressive Expansion, Geopolitical Rival title, or Uneasy Ally title) without clunky menus.
 - **Foreign Ruler Intelligence Brief (Character Interaction)**: Right-click any ruler (`Inspect Strategic Intelligence`) to view their AE, Coalition status, internal stability, and suspected Grand Ambitions.
-- **Immersive Modifier Tooltips**: Character modifier descriptions (`_desc`) in both English and Traditional Chinese use concise, atmospheric flavor text while letting CK3's native stat lines display naturally — keeping exact numbers inside the on-demand Strategic Intelligence Ledger and Foreign Intelligence Brief.
 
 ---
 

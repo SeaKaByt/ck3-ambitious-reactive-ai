@@ -1,4 +1,5 @@
 .scratch/
+docs/
 *.bak
 *.tmp
 tools/workshop_showcase/output/
