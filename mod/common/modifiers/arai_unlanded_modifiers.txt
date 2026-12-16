@@ -1,0 +1,40 @@
+﻿# Realpolitik AI v0.7.0-beta - Unlanded Ambition & Adventurer Modifiers
+# Zero free stats, zero free troops, zero stat cheats.
+
+arai_patronized_minister = {
+	icon = stewardship_positive
+	monthly_prestige = 0.4
+	liege_opinion = 15
+}
+
+arai_seeking_patronage_modifier = {
+	icon = diplomacy_positive
+	monthly_prestige = 0.25
+	ai_greed = 10
+}
+
+arai_harboring_rival_claimant = {
+	icon = intrigue_positive
+	ai_boldness = 10
+	ai_war_chance = 0.15
+}
+
+arai_adventurer_warlord_drive = {
+	icon = martial_positive
+	ai_boldness = 25
+	ai_war_chance = 0.35
+	ai_greed = 20
+}
+
+arai_adventurer_eyeing_weakness = {
+	icon = martial_positive
+	ai_boldness = 15
+	ai_war_chance = 0.20
+}
+
+arai_funded_proxy_company = {
+	icon = martial_positive
+	ai_boldness = 35
+	ai_war_chance = 0.35
+	monthly_prestige = 0.4
+}

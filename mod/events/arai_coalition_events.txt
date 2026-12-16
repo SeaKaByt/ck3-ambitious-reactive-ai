@@ -1,0 +1,123 @@
+﻿# Ambitious & Reactive AI v0.2.0 - Coalition Ultimatum Event
+
+namespace = arai_coalition
+
+# Ultimatum from the Coalition to the Hegemon (triggered at 100% Tension)
+arai_coalition.0001 = {
+	type = character_event
+	title = arai_coalition.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:demand_vassal_1 }
+				desc = arai_coalition.0001.desc_vassal
+			}
+			desc = arai_coalition.0001.desc_fallback
+		}
+	}
+	theme = war
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:coalition_leader
+		animation = anger
+	}
+
+	immediate = {
+		save_scope_as = hegemon
+		arai_select_coalition_demands_effect = yes
+
+		# Compute combined coalition military strength for AI yield evaluation
+		set_variable = { name = arai_temp_coalition_strength value = 0 }
+		if = {
+			limit = { exists = var:arai_active_coalition_situation }
+			var:arai_active_coalition_situation = {
+				every_situation_participant = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = yes
+						NOT = { this = scope:hegemon }
+						NOT = { has_truce = scope:hegemon }
+						NOT = { is_allied_to = scope:hegemon }
+					}
+					save_scope_as = arai_strength_member
+					scope:hegemon = {
+						change_variable = {
+							name = arai_temp_coalition_strength
+							add = scope:arai_strength_member.max_military_strength
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Option A: Yield to the Coalition
+	option = {
+		name = arai_coalition.0001.a
+
+		arai_execute_coalition_yield_effect = yes
+		if = {
+			limit = { has_variable = arai_temp_coalition_strength }
+			remove_variable = arai_temp_coalition_strength
+		}
+
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 100
+				has_variable = arai_temp_coalition_strength
+				var:arai_temp_coalition_strength >= {
+					value = scope:hegemon.max_military_strength
+					multiply = 1.35
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = brave
+					has_trait = stubborn
+					has_trait = arrogant
+				}
+			}
+		}
+	}
+
+	# Option B: Defy the Coalition -> Punitive War!
+	option = {
+		name = arai_coalition.0001.b
+
+		if = {
+			limit = {
+				exists = scope:coalition_leader
+				scope:coalition_leader = {
+					is_alive = yes
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = scope:hegemon }
+				}
+			}
+			scope:coalition_leader = {
+				start_war = {
+					cb = arai_coalition_punitive_war
+					target = scope:hegemon
+				}
+			}
+		}
+
+		random_owned_story = {
+			limit = { story_type = story_arai_coalition_tension }
+			end_story = yes
+		}
+		if = {
+			limit = { has_variable = arai_temp_coalition_strength }
+			remove_variable = arai_temp_coalition_strength
+		}
+
+		ai_chance = {
+			base = 50
+		}
+	}
+}

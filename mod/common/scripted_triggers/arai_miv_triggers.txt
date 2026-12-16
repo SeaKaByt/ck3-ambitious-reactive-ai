@@ -1,0 +1,70 @@
+﻿# Ambitious & Reactive AI v0.3.0 - MIV Soft-Integration Scripted Triggers
+# Plan B1 Zero-Error Architecture:
+# Detects MIV solely via runtime global/character variables — NEVER calls MIV-only
+# script_values, scripted_triggers, or game rules so non-MIV users get zero error.log spam.
+
+arai_is_miv_active_trigger = {
+	has_global_variable = miv_is_loaded
+}
+
+# Vassal scope: true when a landed vassal is actively disloyal or defiant toward their liege
+arai_vassal_is_disloyal_trigger = {
+	is_alive = yes
+	is_landed = yes
+	exists = liege
+	NOT = { is_allied_to = liege }
+	OR = {
+		has_variable = not_obedient_declined_call
+		has_variable = miv_cw_betrayal_pending
+		AND = {
+			is_a_faction_member = yes
+			joined_faction ?= {
+				NOT = { faction_is_type = peasant_faction }
+			}
+		}
+		has_relation_rival = liege
+		opinion = { target = liege value <= -25 }
+	}
+}
+
+# Independent Duke+ ruler scope: true when genuinely fractured by civil war or multiple hostile powerful vassals
+arai_realm_is_paper_tiger_trigger = {
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_duchy
+	OR = {
+		has_variable = miv_civil_war
+		any_character_war = {
+			is_civil_war = yes
+			primary_defender = root
+		}
+		any_vassal = {
+			count >= 2
+			is_powerful_vassal = yes
+			is_alive = yes
+			is_landed = yes
+			NOT = { is_allied_to = root }
+			OR = {
+				has_variable = not_obedient_declined_call
+				has_variable = miv_cw_betrayal_pending
+				AND = {
+					is_a_faction_member = yes
+					joined_faction ?= {
+						NOT = { faction_is_type = peasant_faction }
+					}
+				}
+				AND = {
+					has_relation_rival = root
+					opinion = { target = root value <= -40 }
+				}
+			}
+		}
+		any_vassal = {
+			count >= 3
+			is_powerful_vassal = yes
+			is_alive = yes
+			is_landed = yes
+			NOT = { is_allied_to = root }
+			opinion = { target = root value <= -30 }
+		}
+	}
+}

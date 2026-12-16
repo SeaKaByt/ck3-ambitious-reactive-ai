@@ -1,0 +1,51 @@
+﻿l_simp_chinese:
+ # Story Cycle Visualizations
+ story_arai_coalition_tension:0 "反霸權包圍網戰爭張力"
+ story_arai_coalition_tension_desc:0 "追蹤新興征服者與周邊反霸權包圍網之間不斷升溫的戰爭張力。"
+ ARAI_COALITION_TENSION_STORY_STRING:0 "反霸權包圍網正監視此領地的擴張（目前 AE：[Story.GetOwner.MakeScope.Var('arai_ae').GetValue|0]｜戰爭張力：[Story.MakeScope.Var('arai_coalition_tension').GetValue|0]%）。張力會隨高 AE 上升，並在和平時期下降。"
+ ARAI_TENSION_COUNTER_LABEL:0 "聯盟戰爭張力"
+ ARAI_TENSION_MIN_LABEL:0 "0%（平靜）"
+ ARAI_TENSION_MAX_LABEL:0 "100%（最後通牒）"
+ ARAI_GRAND_AMBITION_STORY_STRING:0 "這位統治者正針對選定的對手領地推行一項長達數年的宏大野心。"
+ ARAI_AMBITION_TARGET_LABEL:0 "野心目標"
+
+ # Decision: Strategic Intelligence Ledger
+ arai_check_strategic_status_decision:0 "查閱戰略情報帳冊"
+ arai_check_strategic_status_decision_desc:0 "檢視你領地的精確侵略擴張值（AE）、聯盟戰爭張力、內部穩定度與外敵威脅評估。"
+ arai_check_strategic_status_decision_tooltip:0 "無須花費即可打開戰略情報帳冊。"
+ arai_check_strategic_status_decision_confirm:0 "查閱帳冊"
+
+ # Interaction: Inspect Foreign Ruler Intel
+ arai_inspect_ruler_intel_interaction:0 "檢視戰略情報"
+ arai_inspect_ruler_intel_interaction_desc:0 "向你的掌璽大臣與間諜首腦諮詢[recipient.GetTitledFirstName]的侵略擴張值、聯盟狀態、內部穩定度與疑似宏大野心。"
+
+ # Event 0001: Self Strategic Intelligence Ledger
+ arai_status.0001.title:0 "戰略情報帳冊"
+ arai_status.0001.desc.ae_active:0 "侵略擴張值（AE）：[ROOT.Var('arai_ae').GetValue|0]\n• 門檻：25（警告）／50（區域聯盟）／85（全球聯盟）／低於 30（解散）\n• 年度衰減：基礎 -5、和平時期額外 -2、外交 >= 15 額外 -2"
+ arai_status.0001.desc.ae_none:0 "侵略擴張值（AE）：0\n• 門檻：25（警告）／50（區域聯盟）／85（全球聯盟）／低於 30（解散）\n• 年度衰減：基礎 -5、和平時期額外 -2、外交 >= 15 額外 -2"
+ arai_status.0001.desc.coalition_tension:0 "\n\n聯盟狀態：目前有反對你領地的聯盟存在 — 戰爭張力為 [ROOT.Var('arai_coalition_tension_display').GetValue|0]%。"
+ arai_status.0001.desc.coalition_no_tension:0 "\n\n聯盟狀態：目前有反對你領地的聯盟存在（防禦姿態；戰爭張力未在攀升）。"
+ arai_status.0001.desc.coalition_none:0 "\n\n聯盟狀態：目前沒有任何針對你領地的聯盟。"
+ arai_status.0001.desc.containment_pact:0 "\n• 遏制條約生效中：你目前受限於反侵略遏制停戰協議。"
+ arai_status.0001.desc.rivalry_active:0 "\n• 地緣宿敵：[arai_rival_title.GetNameNoTier]（[arai_rival_holder.GetTitledFirstName]）— 已持續和平：[ROOT.Var('arai_geo_peace_display').GetValue|0] 年"
+ arai_status.0001.desc.rivalry_none:0 "\n• 地緣宿敵：無"
+ arai_status.0001.desc.miv_loaded:0 "\n\n封臣情報橋接：已偵測到 More Interactive Vassals（MIV）。"
+ arai_status.0001.desc.miv_standalone:0 "\n\n封臣情報橋接：獨立運作模式（未偵測到 MIV）。"
+ arai_status.0001.desc.paper_tiger:0 "\n• 紙老虎警告：鄰國將你的領地視為內部分裂且有機可乘的目標。"
+ arai_status.0001.a:0 "闔上帳冊。"
+
+ # Event 0002: Foreign Ruler Intelligence Brief
+ arai_status.0002.title:0 "情報簡報：[arai_intel_target.GetTitledFirstName]"
+ arai_status.0002.desc.intro:0 "你的幕僚呈上了關於[arai_intel_target.GetPrimaryTitle.GetNameNoTier]的[arai_intel_target.GetTitledFirstName]之最新評估："
+ arai_status.0002.desc.ae_active:0 "\n\n• 侵略擴張值（AE）：[arai_intel_target.MakeScope.Var('arai_ae').GetValue|0]"
+ arai_status.0002.desc.ae_none:0 "\n\n• 侵略擴張值（AE）：0"
+ arai_status.0002.desc.coalition_tension:0 "\n• 聯盟狀態：正被反霸權聯盟鎖定 — 戰爭張力為 [arai_intel_target.MakeScope.Var('arai_coalition_tension_display').GetValue|0]%。"
+ arai_status.0002.desc.coalition_no_tension:0 "\n• 聯盟狀態：正被反霸權聯盟鎖定。"
+ arai_status.0002.desc.paper_tiger:0 "\n• 內部弱點：鄰國視此領地為封臣分裂的紙老虎。"
+ arai_status.0002.desc.rivalry_active:0 "\n• 地緣宿敵：[arai_target_rival_title.GetNameNoTier]（[arai_target_rival_holder.GetTitledFirstName]）"
+ arai_status.0002.desc.rivalry_none:0 "\n• 地緣宿敵：無"
+ arai_status.0002.desc.ambition_consolidator:0 "\n• 已揭露宏大野心：兼併統合者 — 正準備對[arai_intel_target.MakeScope.Var('arai_ambition_target').Char.GetTitledFirstName]發動領土擴張。"
+ arai_status.0002.desc.ambition_puppeteer:0 "\n• 已揭露宏大野心：宮廷操弄者 — 正陰謀顛覆或動搖[arai_intel_target.MakeScope.Var('arai_ambition_target').Char.GetTitledFirstName]。"
+ arai_status.0002.desc.ambition_architect:0 "\n• 已揭露宏大野心：聯盟締造者 — 正號召鄰國共同遏制[arai_intel_target.MakeScope.Var('arai_ambition_target').Char.GetTitledFirstName]。"
+ arai_status.0002.desc.ambition_hidden:0 "\n• 疑似宏大野心：你的間諜首腦察覺到對方懷有隱秘的長期圖謀，但需要至少 15 點謀略才能查明目標。"
+ arai_status.0002.a:0 "知道了。"

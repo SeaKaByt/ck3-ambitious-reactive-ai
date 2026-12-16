@@ -1,0 +1,377 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Scripted Effects
+
+# Establish a reciprocal realm-anchored Geopolitical Rivalry between root and scope:rivalry_target
+arai_establish_geopolitical_rivalry_effect = {
+	if = {
+		limit = {
+			exists = scope:rivalry_target
+			NOT = { this = scope:rivalry_target }
+			in_diplomatic_range = scope:rivalry_target
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				this = scope:rivalry_target
+			}
+		}
+		save_scope_as = rivalry_a
+		primary_title = { save_scope_as = title_a }
+		scope:rivalry_target = {
+			save_scope_as = rivalry_b
+			primary_title = { save_scope_as = title_b }
+		}
+
+		scope:title_a = {
+			set_variable = { name = arai_geo_rival_title value = scope:title_b }
+			set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
+			set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
+		}
+		scope:title_b = {
+			set_variable = { name = arai_geo_rival_title value = scope:title_a }
+			set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
+			set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
+		}
+
+		scope:title_b = { save_scope_as = arai_rival_title_scope }
+		scope:rivalry_a = {
+			remove_character_modifier = arai_geopolitical_rival_stance
+			add_character_modifier = {
+				modifier = arai_geopolitical_rival_stance
+				years = 2
+				desc = arai_geopolitical_rival_stance_custom_desc
+			}
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = arai_msg_rivalry_formed_title
+					desc = arai_msg_rivalry_formed_desc
+					left_icon = scope:rivalry_b
+				}
+			}
+		}
+		scope:title_a = { save_scope_as = arai_rival_title_scope }
+		scope:rivalry_b = {
+			remove_character_modifier = arai_geopolitical_rival_stance
+			add_character_modifier = {
+				modifier = arai_geopolitical_rival_stance
+				years = 2
+				desc = arai_geopolitical_rival_stance_custom_desc
+			}
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = arai_msg_rivalry_formed_title
+					desc = arai_msg_rivalry_formed_reverse_desc
+					left_icon = scope:rivalry_a
+				}
+			}
+		}
+	}
+}
+
+# Dissolve an active Geopolitical Rivalry between scope:self_title and scope:rival_title (either may have no holder)
+arai_dissolve_geopolitical_rivalry_effect = {
+	if = {
+		limit = {
+			exists = scope:self_title
+		}
+		if = {
+			limit = {
+				scope:self_title = { exists = holder }
+				scope:self_title.holder = { is_alive = yes }
+			}
+			scope:self_title.holder = {
+				remove_character_modifier = arai_geopolitical_rival_stance
+				add_character_modifier = {
+					modifier = arai_historic_reconciliation_modifier
+					years = 15
+				}
+			}
+		}
+		scope:self_title = {
+			if = {
+				limit = { has_variable = arai_geo_rival_title }
+				remove_variable = arai_geo_rival_title
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_peace_years }
+				remove_variable = arai_geo_rivalry_peace_years
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_no_border_years }
+				remove_variable = arai_geo_rivalry_no_border_years
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:rival_title
+		}
+		if = {
+			limit = {
+				scope:rival_title = { exists = holder }
+				scope:rival_title.holder = { is_alive = yes }
+			}
+			scope:rival_title.holder = {
+				remove_character_modifier = arai_geopolitical_rival_stance
+				add_character_modifier = {
+					modifier = arai_historic_reconciliation_modifier
+					years = 15
+				}
+			}
+		}
+		scope:rival_title = {
+			if = {
+				limit = { has_variable = arai_geo_rival_title }
+				remove_variable = arai_geo_rival_title
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_peace_years }
+				remove_variable = arai_geo_rivalry_peace_years
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_no_border_years }
+				remove_variable = arai_geo_rivalry_no_border_years
+			}
+		}
+	}
+}
+
+# Exit 2 Helper: Two Geopolitical Rivals (scope:rivalry_a & scope:rivalry_b) set aside their grudge against a common Coalition foe
+arai_reconcile_rivals_common_foe_effect = {
+	scope:rivalry_a.primary_title = { save_scope_as = self_title }
+	scope:rivalry_b.primary_title = { save_scope_as = rival_title }
+
+	arai_dissolve_geopolitical_rivalry_effect = yes
+
+	scope:rivalry_a = {
+		add_character_modifier = {
+			modifier = arai_rivalry_common_foe_pact
+			years = 10
+		}
+		add_opinion = {
+			target = scope:rivalry_b
+			modifier = arai_common_foe_opinion
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_good_text
+				title = arai_msg_rivalry_common_foe_title
+				desc = arai_msg_rivalry_common_foe_desc
+				left_icon = scope:rivalry_b
+			}
+		}
+	}
+	scope:rivalry_b = {
+		add_character_modifier = {
+			modifier = arai_rivalry_common_foe_pact
+			years = 10
+		}
+		add_opinion = {
+			target = scope:rivalry_a
+			modifier = arai_common_foe_opinion
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_good_text
+				title = arai_msg_rivalry_common_foe_title
+				desc = arai_msg_rivalry_common_foe_reverse_desc
+				left_icon = scope:rivalry_a
+			}
+		}
+	}
+}
+
+# Situation scope: Check if any two non-hegemon participants in this Coalition Situation are Geopolitical Rivals
+arai_check_coalition_rivalry_reconciliation_effect = {
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = var:arai_situation_hegemon
+		}
+		save_scope_as = arai_coalition_sit_check
+		every_situation_participant = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				NOT = { scope:arai_coalition_sit_check.var:arai_situation_hegemon ?= this }
+				NOT = { is_allied_to = scope:arai_coalition_sit_check.var:arai_situation_hegemon }
+				exists = primary_title
+				primary_title = { has_variable = arai_geo_rival_title }
+			}
+			save_scope_as = arai_coalition_p1
+			if = {
+				limit = {
+					primary_title = { has_variable = arai_geo_rival_title }
+					primary_title.var:arai_geo_rival_title = { exists = holder }
+					primary_title.var:arai_geo_rival_title.holder = {
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = yes
+						NOT = { scope:arai_coalition_sit_check.var:arai_situation_hegemon ?= this }
+						NOT = { is_allied_to = scope:arai_coalition_sit_check.var:arai_situation_hegemon }
+						scope:arai_coalition_sit_check = { is_manual_participant = prev }
+					}
+				}
+				primary_title.var:arai_geo_rival_title.holder = {
+					save_scope_as = arai_coalition_p2
+				}
+				scope:arai_coalition_p1 = { save_scope_as = rivalry_a }
+				scope:arai_coalition_p2 = { save_scope_as = rivalry_b }
+				arai_reconcile_rivals_common_foe_effect = yes
+			}
+		}
+	}
+}
+
+# v0.7.0-beta Option A: Establish reciprocal Uneasy Marriage Alliance between root and scope:fragile_target
+arai_establish_fragile_alliance_effect = {
+	if = {
+		limit = {
+			exists = scope:fragile_target
+			NOT = { this = scope:fragile_target }
+			is_allied_to = scope:fragile_target
+			in_diplomatic_range = scope:fragile_target
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				this = scope:fragile_target
+			}
+		}
+		save_scope_as = fragile_a
+		primary_title = { save_scope_as = fragile_title_a }
+		scope:fragile_target = {
+			save_scope_as = fragile_b
+			primary_title = { save_scope_as = fragile_title_b }
+		}
+
+		scope:fragile_title_a = {
+			set_variable = { name = arai_fragile_ally_title value = scope:fragile_title_b }
+		}
+		scope:fragile_title_b = {
+			set_variable = { name = arai_fragile_ally_title value = scope:fragile_title_a }
+		}
+
+		scope:fragile_title_b = { save_scope_as = arai_fragile_ally_title_scope }
+		scope:fragile_a = {
+			remove_character_modifier = arai_fragile_marriage_alliance
+			add_character_modifier = {
+				modifier = arai_fragile_marriage_alliance
+				years = 2
+				desc = arai_fragile_marriage_alliance_custom_desc
+			}
+		}
+		scope:fragile_title_a = { save_scope_as = arai_fragile_ally_title_scope }
+		scope:fragile_b = {
+			remove_character_modifier = arai_fragile_marriage_alliance
+			add_character_modifier = {
+				modifier = arai_fragile_marriage_alliance
+				years = 2
+				desc = arai_fragile_marriage_alliance_custom_desc
+			}
+		}
+	}
+}
+
+# v0.7.0-beta Option A: Clear Uneasy Marriage Alliance between scope:self_title and scope:fragile_title
+arai_clear_fragile_alliance_effect = {
+	if = {
+		limit = { exists = scope:self_title }
+		if = {
+			limit = {
+				scope:self_title = { exists = holder }
+				scope:self_title.holder = { is_alive = yes }
+			}
+			scope:self_title.holder = {
+				remove_character_modifier = arai_fragile_marriage_alliance
+			}
+		}
+		scope:self_title = {
+			if = {
+				limit = { has_variable = arai_fragile_ally_title }
+				remove_variable = arai_fragile_ally_title
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fragile_title }
+		if = {
+			limit = {
+				scope:fragile_title = { exists = holder }
+				scope:fragile_title.holder = { is_alive = yes }
+			}
+			scope:fragile_title.holder = {
+				remove_character_modifier = arai_fragile_marriage_alliance
+			}
+		}
+		scope:fragile_title = {
+			if = {
+				limit = { has_variable = arai_fragile_ally_title }
+				remove_variable = arai_fragile_ally_title
+			}
+		}
+	}
+}
+
+# v0.7.0-beta Option A: Detect Uneasy Marriage Alliance (root = independent Duke+ ruler without rival or fragile ally)
+arai_detect_fragile_alliance_effect = {
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			exists = primary_title
+			primary_title = {
+				NOT = { has_variable = arai_geo_rival_title }
+				NOT = { has_variable = arai_fragile_ally_title }
+			}
+		}
+		save_scope_as = fragile_self
+		ordered_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				NOT = { this = scope:fragile_self }
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				highest_held_title_tier >= tier_duchy
+				is_allied_to = scope:fragile_self
+				in_diplomatic_range = scope:fragile_self
+				max_military_strength >= scope:fragile_self.arai_rivalry_min_strength
+				max_military_strength <= scope:fragile_self.arai_rivalry_max_strength
+				exists = primary_title
+				primary_title = {
+					NOT = { has_variable = arai_geo_rival_title }
+					NOT = { has_variable = arai_fragile_ally_title }
+				}
+				OR = {
+					any_sub_realm_county = {
+						target_is_de_jure_liege_or_above = scope:fragile_self.primary_title
+					}
+					scope:fragile_self = {
+						any_sub_realm_county = {
+							target_is_de_jure_liege_or_above = prev.primary_title
+						}
+					}
+					opinion = { target = scope:fragile_self value <= -15 }
+					scope:fragile_self = {
+						opinion = { target = prev value <= -15 }
+					}
+					any_claim = { holder = scope:fragile_self }
+					scope:fragile_self = {
+						any_claim = { holder = prev }
+					}
+				}
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+			save_scope_as = fragile_target
+			scope:fragile_self = {
+				arai_establish_fragile_alliance_effect = yes
+			}
+		}
+	}
+}

@@ -1,11 +1,11 @@
-version="2.3.0"
+version="1.0.0"
 tags={
 	"Gameplay"
 	"Balance"
 	"Character Interactions"
 	"Warfare"
 }
-name="Ambitious & Reactive AI"
+name="Realpolitik AI"
 picture="thumbnail.png"
 supported_version="1.21.*"
 remote_file_id="3855532713"

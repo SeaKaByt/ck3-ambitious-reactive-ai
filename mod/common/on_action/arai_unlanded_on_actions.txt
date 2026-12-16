@@ -12,63 +12,56 @@ yearly_playable_pulse = {
 arai_on_yearly_unlanded_pulse = {
 	trigger = {
 		is_adult = yes
-		OR = {
-			has_game_rule = arai_unlanded_ambition_on
-			NOT = { has_game_rule = arai_auto_guardian_player_off }
-		}
+		has_game_rule = arai_unlanded_ambition_on
 	}
 
 	effect = {
 		#####################################
-		# 0. PLAYER QoL: AUTO-ASSIGN GUARDIANS FOR UNASSIGNED COURT CHILDREN (AGE 6-15)
-		#####################################
-		if = {
-			limit = {
-				is_ai = no
-				is_landed = yes
-				NOT = { has_game_rule = arai_auto_guardian_player_off }
-			}
-			every_courtier = {
-				limit = {
-					age >= 6
-					age <= 15
-					is_alive = yes
-					is_imprisoned = no
-					num_of_relation_guardian = 0
-					OR = {
-						has_game_rule = arai_auto_guardian_player_all
-						NOT = { is_primary_heir_of = root }
-					}
-				}
-				save_scope_as = arai_ward
-				root = { arai_assign_best_guardian_to_child = yes }
-			}
-		}
-
-		#####################################
-		# A. AMBITIOUS LANDLESS ADVENTURERS
-		# Strong, ambitious AI adventurers become bolder about conquering land to found new houses!
+		# A. ARC 3C: AMBITIOUS EP3 LANDLESS ADVENTURER AI (DLC-SAFE, ZERO CHEATS, O(1))
+		# Strictly guarded by has_ep3_dlc_trigger = yes so non-DLC users get zero errors.
 		#####################################
 		if = {
 			limit = {
 				has_game_rule = arai_unlanded_ambition_on
+				has_ep3_dlc_trigger = yes
 				is_ai = yes
 				is_landless_adventurer = yes
-				max_military_strength >= 1200
-				OR = {
-					has_trait = ambitious
-					has_trait = brave
-					martial >= 15
-				}
 			}
-			add_character_modifier = {
-				modifier = arai_opportunistic_ambition
-				days = 365
+			arai_ep3_adventurer_ai_progression_effect = yes
+			if = {
+				limit = {
+					max_military_strength >= 1000
+					exists = location.county.holder.top_liege
+					NOT = { has_character_modifier = arai_funded_proxy_company }
+				}
+				save_scope_as = arai_adventurer
+				location.county.holder.top_liege = {
+					save_scope_as = local_lord
+				}
+				if = {
+					limit = {
+						scope:local_lord = {
+							is_ai = yes
+							NOT = { has_variable = arai_unlanded_event_cooldown }
+						}
+					}
+					random = {
+						chance = 25
+						scope:local_lord = {
+							set_variable = {
+								name = arai_unlanded_event_cooldown
+								value = yes
+								years = 5
+							}
+							arai_resolve_adventurer_ai_patronage_effect = yes
+						}
+					}
+				}
 			}
 		}
 
 		#####################################
-		# B. UNLANDED COURT MERITOCRACY & TALENT MIGRATION (Landed Courts)
+		# B. ARC 3A & 3B: RISING MINISTERS & EXILED CLAIMANTS (Landed Courts, Zero DLC)
 		#####################################
 		if = {
 			limit = {
@@ -106,7 +99,7 @@ arai_on_yearly_unlanded_pulse = {
 				}
 			}
 
-			# 2. UNAPPRECIATED TALENT LEAVES FOR BETTER COURTS (v2.0.0: never breaks families, wards, dynasty, or heirs)
+			# 2. ARC 3A: RISING MINISTERS QUIETLY DEFECT (Iron Rule #4: never breaks families, wards, dynasty, heirs, or clergy)
 			if = {
 				limit = {
 					any_courtier = {
@@ -115,10 +108,11 @@ arai_on_yearly_unlanded_pulse = {
 						is_landed = no
 						is_imprisoned = no
 						is_married = no
-						is_councillor = no
-						is_knight = no
-						has_any_court_position = no
+						is_theocratic_lessee = no
+						is_clergy = no
+						NOT = { has_council_position = councillor_court_chaplain }
 						num_of_relation_ward = 0
+						NOT = { has_character_modifier = arai_patronized_minister }
 						NOT = { is_spouse_of = root }
 						NOT = { is_primary_heir_of = root }
 						NOT = { is_heir_of = root }
@@ -127,20 +121,33 @@ arai_on_yearly_unlanded_pulse = {
 						NOT = { dynasty = root.dynasty }
 						NOT = { has_relation_friend = root }
 						NOT = { has_relation_lover = root }
-						opinion = { target = root value < 40 }
 						OR = {
-							martial >= 17
-							stewardship >= 17
-							diplomacy >= 17
-							intrigue >= 17
-							learning >= 17
-							prowess >= 18
-						}
-						OR = {
-							has_trait = ambitious
-							has_trait = arrogant
-							has_trait = diligent
-							opinion = { target = root value < -10 }
+							AND = {
+								is_councillor = no
+								is_knight = no
+								has_any_court_position = no
+								opinion = { target = root value < 40 }
+								OR = {
+									martial >= 16
+									stewardship >= 16
+									diplomacy >= 16
+									intrigue >= 16
+									learning >= 16
+									prowess >= 18
+								}
+								OR = {
+									has_trait = ambitious
+									has_trait = arrogant
+									has_trait = diligent
+									opinion = { target = root value < -10 }
+								}
+							}
+							AND = {
+								has_character_modifier = arai_rising_meritocrat
+								has_trait = ambitious
+								prestige >= 300
+								opinion = { target = root value < 50 }
+							}
 						}
 					}
 				}
@@ -151,10 +158,11 @@ arai_on_yearly_unlanded_pulse = {
 						is_landed = no
 						is_imprisoned = no
 						is_married = no
-						is_councillor = no
-						is_knight = no
-						has_any_court_position = no
+						is_theocratic_lessee = no
+						is_clergy = no
+						NOT = { has_council_position = councillor_court_chaplain }
 						num_of_relation_ward = 0
+						NOT = { has_character_modifier = arai_patronized_minister }
 						NOT = { is_spouse_of = root }
 						NOT = { is_primary_heir_of = root }
 						NOT = { is_heir_of = root }
@@ -163,60 +171,54 @@ arai_on_yearly_unlanded_pulse = {
 						NOT = { dynasty = root.dynasty }
 						NOT = { has_relation_friend = root }
 						NOT = { has_relation_lover = root }
-						opinion = { target = root value < 40 }
 						OR = {
-							martial >= 17
-							stewardship >= 17
-							diplomacy >= 17
-							intrigue >= 17
-							learning >= 17
-							prowess >= 18
-						}
-						OR = {
-							has_trait = ambitious
-							has_trait = arrogant
-							has_trait = diligent
-							opinion = { target = root value < -10 }
+							AND = {
+								is_councillor = no
+								is_knight = no
+								has_any_court_position = no
+								opinion = { target = root value < 40 }
+								OR = {
+									martial >= 16
+									stewardship >= 16
+									diplomacy >= 16
+									intrigue >= 16
+									learning >= 16
+									prowess >= 18
+								}
+								OR = {
+									has_trait = ambitious
+									has_trait = arrogant
+									has_trait = diligent
+									opinion = { target = root value < -10 }
+								}
+							}
+							AND = {
+								has_character_modifier = arai_rising_meritocrat
+								has_trait = ambitious
+								prestige >= 300
+								opinion = { target = root value < 50 }
+							}
 						}
 					}
 					save_scope_as = arai_migrant
 				}
-				random = {
-					chance = 20
-					if = {
-						limit = {
-							any_neighboring_and_across_water_top_liege_realm_owner = {
-								is_ai = yes
-								gold >= 150
-								NOT = { this = root }
-							}
-						}
-						random_neighboring_and_across_water_top_liege_realm_owner = {
-							limit = {
-								is_ai = yes
-								gold >= 150
-								NOT = { this = root }
-							}
-							save_scope_as = arai_new_patron
-							add_courtier = scope:arai_migrant
-						}
+				if = {
+					limit = { is_ai = yes }
+					random = {
+						chance = 20
+						arai_resolve_rising_minister_ai_effect = yes
 					}
-					else = {
-						scope:arai_migrant = { move_to_pool = yes }
-					}
-					if = {
-						limit = { is_ai = no }
-						send_interface_message = {
-							type = event_generic_bad_text
-							title = arai_talent_left_title
-							desc = arai_talent_left_desc
-							left_icon = scope:arai_migrant
-						}
+				}
+				else = {
+					random = {
+						chance = 20
+						save_scope_as = arai_patron_liege
+						arai_minister_defect_to_neighbor_effect = yes
 					}
 				}
 			}
 
-			# 3. RESTLESS UNLANDED CLAIMANTS / DISGRUNTLED YOUNGER SONS FLEE TO RIVAL COURTS
+			# 3. ARC 3B (PART 1): RESTLESS UNLANDED CLAIMANTS FLEE TO RIVAL COURTS (Visible Alert to Human Ruler)
 			if = {
 				limit = {
 					any_courtier = {
@@ -266,6 +268,15 @@ arai_on_yearly_unlanded_pulse = {
 						}
 						save_scope_as = arai_hostile_patron
 						add_courtier = scope:arai_claimant
+						set_variable = {
+							name = arai_active_claimant_target
+							value = root
+							years = 5
+						}
+						add_character_modifier = {
+							modifier = arai_harboring_rival_claimant
+							years = 5
+						}
 					}
 					if = {
 						limit = { is_ai = no }
@@ -280,16 +291,19 @@ arai_on_yearly_unlanded_pulse = {
 				}
 			}
 
-			# 4. AI RULERS HARBOR DISPOSSESSED CLAIMANTS AGAINST THEIR RIVALS / NEIGHBORS
+			# 4. ARC 3B (PART 2): EXILED CLAIMANTS PITCH DEALS TO HUMAN & AI PATRONS
 			if = {
 				limit = {
-					is_ai = yes
 					is_independent_ruler = yes
-					gold >= 150
+					highest_held_title_tier >= tier_duchy
+					gold >= 100
 					any_pool_guest = {
+						is_ai = yes
 						is_adult = yes
+						is_landed = no
 						is_imprisoned = no
 						any_claim = {
+							tier >= tier_duchy
 							exists = holder
 							holder = {
 								NOT = { this = root }
@@ -304,9 +318,12 @@ arai_on_yearly_unlanded_pulse = {
 				}
 				random_pool_guest = {
 					limit = {
+						is_ai = yes
 						is_adult = yes
+						is_landed = no
 						is_imprisoned = no
 						any_claim = {
+							tier >= tier_duchy
 							exists = holder
 							holder = {
 								NOT = { this = root }
@@ -319,8 +336,31 @@ arai_on_yearly_unlanded_pulse = {
 						}
 					}
 					save_scope_as = arai_exiled_claimant
+					random_claim = {
+						limit = {
+							tier >= tier_duchy
+							exists = holder
+							holder = {
+								NOT = { this = root }
+								NOT = { is_allied_to = root }
+								OR = {
+									has_relation_rival = root
+									any_neighboring_and_across_water_top_liege_realm_owner = { this = root }
+								}
+							}
+						}
+						holder = {
+							save_scope_as = arai_claim_target
+						}
+					}
 				}
-				add_courtier = scope:arai_exiled_claimant
+				if = {
+					limit = {
+						is_ai = yes
+						gold >= 150
+					}
+					add_courtier = scope:arai_exiled_claimant
+				}
 			}
 		}
 	}

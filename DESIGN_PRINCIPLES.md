@@ -1,6 +1,6 @@
 # CK3 Mod Design & Engineering Principles (Mandatory for Future Sessions)
 
-> **Read this before proposing, implementing, or modifying ANY feature in `Ambitious & Reactive AI` (or companion CK3 mods).**
+> **Read this before proposing, implementing, or modifying ANY feature in `Realpolitik AI` (or companion CK3 mods).**
 > Earlier `v1.x` iterations suffered from shallow, disconnected `yearly_playable_pulse` scripts that bypassed native CK3 mechanics and left players unable to feel or counter what happened (e.g., `v1.4`–`v1.6` "coalitions" that silently forged permanent `create_alliance` pairs on size alone with zero AE, zero truces, and zero visibility). Never repeat that pattern.
 
 ---
@@ -10,7 +10,7 @@
 ### 1. Native Engine Systems First — Never Hack Around Them
 - **Before writing any script**, inspect the actual local CK3 installation (`D:\SteamLibrary\steamapps\common\Crusader Kings III\game\common\`) for native mechanics, triggers, and hooks.
 - **Examples**:
-  - Use CK3 `1.21`'s native `confederation_types` (`create_confederation`, `add_confederation_member`, `member_would_join_war`, `is_valid_confederation`, `is_valid_member_character`) for defensive coalitions — **never** abuse `create_alliance` (which makes permanent offensive+defensive alliances).
+  - Use CK3 `1.21`'s native `confederation_types` (`create_confederation`, `add_confederation_member`, `member_would_join_war`, `is_valid_confederation`, `is_valid_member_character`) and native `situations` (`arai_coalition_crisis`) for coalitions — **never** abuse `create_alliance` (which makes permanent offensive+defensive alliances).
   - Use native `take_vows_available_trigger = yes` + actual partition succession law checks (`confederate_partition_succession_law`, etc.) — **never** hardcode religion tags or mutate sons into monks for free.
   - Use real `opinion_modifiers`, prestige/piety costs, and native `send_interface_message` types (`msg_joined_confederation`, `msg_war_ally_removed`, etc.).
   - **CK3 `1.21 (Florin)` breaking engine renames (NEVER use pre-1.21 syntax)**:
@@ -22,6 +22,7 @@
 - Every gameplay system MUST pass the **Feel & Counterplay Test**:
   1. **Can the player see WHY it happened in the UI?** (Visible Character Modifiers like `arai_ae_tier_1/2/3`, native Confederation icons & member lists, decaying opinion modifiers, clear interface alerts.)
   2. **Can the player actively counter or play around it?** (Truces block coalition entry; improving relations to `+25` or allying removes a member; waiting for AE decay cools tension; appointing talented courtiers prevents brain drain.)
+- **Immersive Tooltips + On-Demand Intel Ledger**: Whenever the mod tracks important gameplay state the player needs to plan around (e.g., AE, coalition tension, or suspected AI agendas), provide a lightweight, zero-GUI way to inspect exact numbers on demand (native Story Cycle `visualization`, zero-cost Strategic Intelligence Ledger Decision, and right-click Foreign Intelligence Brief Interaction). Keep character modifier descriptions (`_desc`) concise and evocative in-world flavor text — letting CK3's native stat lines display naturally without cluttering tooltips with raw `ai_*` weight dumps.
 - If a feature fires in the background and a playtester "can't even feel it", **redesign or cut it**.
 
 ### 3. Event-Driven Causality Over Delayed Yearly Pulses

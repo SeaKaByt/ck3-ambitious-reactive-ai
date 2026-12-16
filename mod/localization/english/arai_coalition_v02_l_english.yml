@@ -1,0 +1,78 @@
+﻿l_english:
+ arai_coalition_tension_rising:0 "Coalition Tension Rising"
+ arai_coalition_tension_rising_desc:0 "Neighboring coalition members are actively mobilizing against this ruler's unchecked expansion."
+ arai_coalition_tension_critical:0 "Coalition Ultimatum Imminent"
+ arai_coalition_tension_critical_desc:0 "The anti-hegemon coalition is on the brink of war. Expect an ultimatum demanding territorial concessions or vassal liberation."
+ arai_containment_pact:0 "Containment Pact"
+ arai_containment_pact_desc:0 "Bound by a humiliating containment settlement, this ruler is deterred from further aggressive expansion for a decade."
+ arai_crushed_coalition:0 "Crushed the Coalition"
+ arai_crushed_coalition_desc:0 "Having shattered a punitive coalition on the battlefield, this ruler's military prestige and dread stand unchallenged."
+
+ arai_msg_tension_50_title:0 "Coalition Mobilizing"
+ arai_msg_tension_50_desc:0 "Tension within the coalition against you has reached 50%. Neighboring rulers are preparing to check your expansion."
+ arai_msg_tension_75_title:0 "Coalition Ultimatum Imminent"
+ arai_msg_tension_75_desc:0 "Tension within the coalition against you has reached 75%! Without rapid cooling or diplomacy, war is nearly certain."
+
+ TRUCE_ARAI_CONTAINMENT:0 "Coalition Containment Settlement"
+
+ arai_coalition.0001.t:0 "The Coalition Ultimatum"
+ arai_coalition.0001.desc_vassal:0 "[coalition_leader.GetTitledFirstName], speaking on behalf of the anti-hegemon coalition, demands that you halt your conquests and grant independence to your overextended non-de-jure frontier vassals (starting with [demand_vassal_1.GetTitledFirstName] and scaling with your realm's size and tier) alongside war reparations. Refuse, and the entire coalition will march against you."
+ arai_coalition.0001.desc_county:0 "[coalition_leader.GetTitledFirstName], speaking on behalf of the anti-hegemon coalition, demands the immediate restoration of [demand_county_1.GetName] and war reparations to curb your expansion. Refuse, and the entire coalition will march against you."
+ arai_coalition.0001.desc_fallback:0 "[coalition_leader.GetTitledFirstName], speaking on behalf of the anti-hegemon coalition, demands war reparations and a binding Containment Pact to halt your expansion. Refuse, and the entire coalition will march against you."
+ arai_coalition.0001.a:0 "Yield to their demands for now."
+ arai_coalition.0001.b:0 "Never! Let them come and bleed."
+
+ arai_coalition_punitive_war:0 "Coalition Punitive War"
+ arai_coalition_punitive_war_name:0 "Coalition Punitive War against [DEFENDER.GetPrimaryTitle.GetNameNoTier]"
+ arai_coalition_punitive_war_war_name:0 "Coalition Punitive War against [DEFENDER.GetPrimaryTitle.GetNameNoTier]"
+ arai_coalition_punitive_war_victory_desc:0 "The coalition forces [DEFENDER.GetShortUIName] to liberate non-de-jure frontier vassals (scaling with realm size and tier), pay reparations, and accept a 10-year Containment Pact."
+ arai_coalition_punitive_war_white_peace_desc:0 "The war ends inconclusively, slightly cooling [DEFENDER.GetShortUINamePossessive] Aggressive Expansion."
+ arai_coalition_punitive_war_defeat_desc:0 "[DEFENDER.GetShortUIName] crushes the coalition, shattering the confederation and claiming reparations."
+ arai_coalition_punitive_war_invalidated_desc:0 "The punitive coalition war ends inconclusively because the target is no longer valid."
+
+ arai_join_coalition_interaction:0 "Join Anti-Hegemon Coalition"
+ arai_join_coalition_interaction_desc:0 "Join the defensive and punitive coalition formed to contain this conqueror."
+ arai_leave_coalition_interaction:0 "Leave Coalition"
+ arai_leave_coalition_interaction_desc:0 "Withdraw from the anti-hegemon coalition against this conqueror."
+ arai_form_coalition_interaction:0 "Form Anti-Hegemon Coalition"
+ arai_form_coalition_interaction_desc:0 "Rally alarmed neighboring rulers into a formal coalition to contain this dangerous conqueror."
+ arai_join_coalition_interaction_tt:0 "You join the Anti-Hegemon Coalition against [recipient.GetTitledFirstName]."
+ arai_leave_coalition_interaction_tt:0 "You withdraw from the Anti-Hegemon Coalition against [recipient.GetTitledFirstName]."
+
+ # Situation Participant Group: Hegemon Allies
+ hegemon_ally:0 "Hegemon Allies"
+ hegemon_ally_desc:0 "Independent rulers allied to the targeted hegemon, standing outside the coalition's punitive pact."
+ arai_coalition_crisis_participant_group_hegemon_ally:0 "Hegemon Allies"
+ arai_coalition_crisis_participant_group_hegemon_ally_desc:0 "Independent rulers allied to the target Hegemon, standing outside the anti-hegemon coalition."
+
+ # Situation Phase Modifier Sets
+ arai_coalition_alert_hegemon_effects:0 "Hegemon Target — Diplomatic Friction"
+ arai_coalition_alert_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_alert_ally_effects:0 "Hegemon Allies — Border Scrutiny"
+ arai_coalition_alert_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_alert_member_effects:0 "Coalition Members — Defensive Watch"
+ arai_coalition_alert_member_effects_concept:0 "[situation|E]"
+
+ arai_coalition_mobilization_hegemon_effects:0 "Hegemon Target — Diplomatic Isolation"
+ arai_coalition_mobilization_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_mobilization_ally_effects:0 "Hegemon Allies — War Footing"
+ arai_coalition_mobilization_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_mobilization_member_effects:0 "Coalition Members — Joint Mobilization"
+ arai_coalition_mobilization_member_effects_concept:0 "[situation|E]"
+
+ arai_coalition_ultimatum_hegemon_effects:0 "Hegemon Target — Encircled Power"
+ arai_coalition_ultimatum_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_ultimatum_ally_effects:0 "Hegemon Allies — Emergency Levy"
+ arai_coalition_ultimatum_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_ultimatum_member_effects:0 "Coalition Members — War Readiness"
+ arai_coalition_ultimatum_member_effects_concept:0 "[situation|E]"
+
+ # Situation Catalysts
+ catalyst_arai_tension_tick_small:0 "Moderate Aggressive Expansion (AE 50–64)"
+ catalyst_arai_tension_tick_small_desc:0 "The hegemon's continued notoriety steadily fuels coalition mobilization."
+ catalyst_arai_tension_tick_medium:0 "High Aggressive Expansion (AE 65–84)"
+ catalyst_arai_tension_tick_medium_desc:0 "Widespread alarm over the hegemon's conquests accelerates coalition war preparations."
+ catalyst_arai_tension_tick_large:0 "Global Menace (AE 85+)"
+ catalyst_arai_tension_tick_large_desc:0 "Unchecked expansionism drives neighboring realms rapidly toward a punitive coalition war."
+ catalyst_arai_tension_cool:0 "Peacetime Restraint (AE < 50)"
+ catalyst_arai_tension_cool_desc:0 "Prolonged peace and cooling notoriety ease tensions within the coalition."

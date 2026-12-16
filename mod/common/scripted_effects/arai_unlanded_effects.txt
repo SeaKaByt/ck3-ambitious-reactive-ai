@@ -1,0 +1,456 @@
+﻿# Realpolitik AI v0.7.0-beta - Unlanded Ambition & EP3 Adventurer Scripted Effects
+
+# Expects scope:arai_migrant and scope:arai_patron_liege (former liege)
+# Scans neighboring/across-water independent realms for a lord who ACTUALLY NEEDS the migrant's top skill.
+arai_minister_defect_to_neighbor_effect = {
+	scope:arai_migrant = {
+		add_character_modifier = {
+			modifier = arai_seeking_patronage_modifier
+			years = 3
+		}
+	}
+	if = {
+		limit = {
+			scope:arai_patron_liege = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_ai = yes
+					is_alive = yes
+					is_landed = yes
+					highest_held_title_tier >= tier_county
+					gold >= 75
+					NOT = { this = scope:arai_patron_liege }
+					NOT = { is_allied_to = scope:arai_patron_liege }
+					OR = {
+						AND = {
+							scope:arai_migrant = { martial >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_marshal }
+								cp:councillor_marshal ?= { martial < 12 }
+							}
+						}
+						AND = {
+							scope:arai_migrant = { stewardship >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_steward }
+								cp:councillor_steward ?= { stewardship < 12 }
+							}
+						}
+						AND = {
+							scope:arai_migrant = { diplomacy >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_chancellor }
+								cp:councillor_chancellor ?= { diplomacy < 12 }
+							}
+						}
+						AND = {
+							scope:arai_migrant = { intrigue >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_spymaster }
+								cp:councillor_spymaster ?= { intrigue < 12 }
+							}
+						}
+					}
+				}
+			}
+		}
+		scope:arai_patron_liege = {
+			random_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					is_ai = yes
+					is_alive = yes
+					is_landed = yes
+					highest_held_title_tier >= tier_county
+					gold >= 75
+					NOT = { this = scope:arai_patron_liege }
+					NOT = { is_allied_to = scope:arai_patron_liege }
+					OR = {
+						AND = {
+							scope:arai_migrant = { martial >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_marshal }
+								cp:councillor_marshal ?= { martial < 12 }
+							}
+						}
+						AND = {
+							scope:arai_migrant = { stewardship >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_steward }
+								cp:councillor_steward ?= { stewardship < 12 }
+							}
+						}
+						AND = {
+							scope:arai_migrant = { diplomacy >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_chancellor }
+								cp:councillor_chancellor ?= { diplomacy < 12 }
+							}
+						}
+						AND = {
+							scope:arai_migrant = { intrigue >= 16 }
+							OR = {
+								NOT = { exists = cp:councillor_spymaster }
+								cp:councillor_spymaster ?= { intrigue < 12 }
+							}
+						}
+					}
+				}
+				save_scope_as = arai_new_patron
+				add_courtier = scope:arai_migrant
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:arai_patron_liege = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_ai = yes
+					gold >= 150
+					NOT = { this = scope:arai_patron_liege }
+					NOT = { is_allied_to = scope:arai_patron_liege }
+				}
+			}
+		}
+		scope:arai_patron_liege = {
+			random_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					is_ai = yes
+					gold >= 150
+					NOT = { this = scope:arai_patron_liege }
+					NOT = { is_allied_to = scope:arai_patron_liege }
+				}
+				save_scope_as = arai_new_patron
+				add_courtier = scope:arai_migrant
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:arai_patron_liege = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_ai = yes
+					gold >= 100
+					NOT = { this = scope:arai_patron_liege }
+				}
+			}
+		}
+		scope:arai_patron_liege = {
+			random_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					is_ai = yes
+					gold >= 100
+					NOT = { this = scope:arai_patron_liege }
+				}
+				save_scope_as = arai_new_patron
+				add_courtier = scope:arai_migrant
+			}
+		}
+	}
+	else = {
+		scope:arai_migrant = { move_to_pool = yes }
+	}
+	if = {
+		limit = {
+			scope:arai_patron_liege = { is_ai = no }
+		}
+		scope:arai_patron_liege = {
+			send_interface_message = {
+				type = event_generic_bad_text
+				title = arai_talent_left_title
+				desc = arai_talent_left_desc
+				left_icon = scope:arai_migrant
+			}
+		}
+	}
+}
+
+# Deterministic AI resolution for rising ministers (expects root = AI liege, scope:arai_migrant)
+arai_resolve_rising_minister_ai_effect = {
+	save_scope_as = arai_patron_liege
+	if = {
+		limit = {
+			gold >= 150
+			NOT = { has_trait = greedy }
+			OR = {
+				ai_rationality >= 0
+				has_trait = generous
+				has_trait = just
+			}
+		}
+		pay_short_term_gold = {
+			target = scope:arai_migrant
+			gold = 75
+		}
+		scope:arai_migrant = {
+			add_character_modifier = {
+				modifier = arai_patronized_minister
+				years = 10
+			}
+			add_opinion = {
+				target = scope:arai_patron_liege
+				modifier = arai_minister_rewarded_opinion
+			}
+		}
+	}
+	else = {
+		scope:arai_migrant = {
+			add_opinion = {
+				target = scope:arai_patron_liege
+				modifier = arai_spurned_minister_opinion
+			}
+		}
+		arai_minister_defect_to_neighbor_effect = yes
+	}
+}
+
+# Silent AI patronage for wealthy AI lords hosting strong EP3 adventurers (expects this = AI local_lord, scope:arai_adventurer)
+arai_resolve_adventurer_ai_patronage_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			gold >= 300
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				NOT = { is_allied_to = prev }
+				OR = {
+					has_relation_rival = prev
+					has_character_modifier = arai_ae_tier_2
+					has_character_modifier = arai_ae_tier_3
+				}
+			}
+		}
+		pay_short_term_gold = {
+			target = scope:arai_adventurer
+			gold = 150
+		}
+		scope:arai_adventurer = {
+			add_character_modifier = {
+				modifier = arai_funded_proxy_company
+				years = 3
+			}
+			add_opinion = {
+				target = prev
+				modifier = arai_funded_adventurer_opinion
+			}
+		}
+	}
+}
+
+# Fair, zero-cheat 3-stage progression for ambitious EP3 AI landless adventurers (expects root = adventurer)
+arai_ep3_adventurer_ai_progression_effect = {
+	# Stage 1: Warlord Awakening & Camp Purpose Alignment
+	if = {
+		limit = {
+			OR = {
+				max_military_strength >= 600
+				gold >= 150
+			}
+			OR = {
+				has_trait = ambitious
+				has_trait = brave
+				has_trait = greedy
+				martial >= 14
+			}
+		}
+		add_character_modifier = {
+			modifier = arai_adventurer_warlord_drive
+			years = 2
+		}
+		if = {
+			limit = {
+				any_claim = {
+					tier >= tier_county
+					exists = holder
+				}
+				NOT = { has_realm_law = camp_purpose_legitimists }
+			}
+			add_realm_law_skip_effects = camp_purpose_legitimists
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_realm_law = camp_purpose_wanderers
+					has_realm_law = camp_purpose_scholars
+					has_realm_law = camp_purpose_explorers
+				}
+			}
+			add_realm_law_skip_effects = camp_purpose_mercenaries
+		}
+		if = {
+			limit = {
+				max_military_strength >= 1000
+				prestige >= 500
+				NOT = { has_character_modifier = ep3_lust_for_land_modifier }
+			}
+			add_character_modifier = {
+				modifier = ep3_lust_for_land_modifier
+				years = 5
+			}
+		}
+	}
+
+	# Stage 2: Opportunistic Frontier Relocation toward weakened / Paper-Tiger realms
+	if = {
+		limit = {
+			has_character_modifier = arai_adventurer_warlord_drive
+			is_at_war = no
+			NOT = { exists = current_travel_plan }
+			max_military_strength >= 1000
+			NOT = { has_variable = arai_camp_relocate_cooldown }
+			exists = domicile
+			exists = location.county.holder.top_liege
+		}
+		location.county.holder.top_liege = {
+			save_scope_as = arai_current_host_realm
+		}
+		scope:arai_current_host_realm = {
+			ordered_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+					is_independent_ruler = yes
+					is_theocratic_lessee = no
+					NOT = { any_held_title = { is_head_of_faith = yes } }
+					NOT = { this = scope:arai_current_host_realm }
+					NOT = { is_allied_to = root }
+					NOT = { has_truce = root }
+					NOT = { is_at_war_with = root }
+					OR = {
+						has_character_modifier = arai_miv_fractured_vassals
+						has_character_modifier = arai_humiliating_defeat
+						has_character_modifier = arai_ae_tier_3
+						is_at_war = yes
+						gold < 0
+					}
+					OR = {
+						is_ai = yes
+						any_sub_realm_duchy = { count >= 2 }
+					}
+					current_military_strength <= root.arai_adventurer_relocate_max_prey_strength
+					any_sub_realm_county = {
+						exists = title_province
+					}
+				}
+				order_by = current_military_strength
+				max = 1
+				check_range_bounds = no
+				save_scope_as = arai_prey_realm
+			}
+		}
+		if = {
+			limit = { exists = scope:arai_prey_realm }
+			scope:arai_prey_realm = {
+				random_sub_realm_county = {
+					limit = {
+						exists = title_province
+						OR = {
+							is_coastal_county = yes
+							any_neighboring_county = {
+								NOT = { holder.top_liege = scope:arai_prey_realm }
+							}
+						}
+					}
+					alternative_limit = {
+						exists = title_province
+					}
+					save_scope_as = arai_prey_county
+				}
+			}
+			if = {
+				limit = { exists = scope:arai_prey_county }
+				domicile ?= {
+					move_domicile = scope:arai_prey_county.title_province
+				}
+				add_character_modifier = {
+					modifier = arai_adventurer_eyeing_weakness
+					years = 3
+				}
+				set_variable = {
+					name = arai_camp_relocate_cooldown
+					value = yes
+					years = 3
+				}
+			}
+		}
+	}
+
+	# Stage 3: Real Opportunistic Land-Grab using REAL recruited troops
+	if = {
+		limit = {
+			has_character_modifier = arai_adventurer_warlord_drive
+			is_at_war = no
+			current_military_strength >= 1200
+			prestige_level >= 2
+			NOT = { has_variable = arai_adventurer_war_cooldown }
+			exists = location.county
+			exists = location.county.holder.top_liege
+		}
+		location.county = { save_scope_as = arai_target_county }
+		location.county.holder.top_liege = { save_scope_as = arai_prey_lord }
+		if = {
+			limit = {
+				scope:arai_prey_lord = {
+					is_alive = yes
+					is_landed = yes
+					is_independent_ruler = yes
+					is_theocratic_lessee = no
+					NOT = { any_held_title = { is_head_of_faith = yes } }
+					NOT = { is_allied_to = root }
+					NOT = { has_truce = root }
+					NOT = { is_at_war_with = root }
+					OR = {
+						has_character_modifier = arai_miv_fractured_vassals
+						has_character_modifier = arai_humiliating_defeat
+						has_character_modifier = arai_ae_tier_3
+						is_at_war = yes
+						gold < 0
+					}
+					current_military_strength <= root.arai_adventurer_war_max_prey_strength
+					OR = {
+						is_ai = yes
+						any_sub_realm_duchy = { count >= 2 }
+					}
+				}
+			}
+			random = {
+				chance = 35
+				set_variable = {
+					name = arai_adventurer_war_cooldown
+					value = yes
+					years = 5
+				}
+				if = {
+					limit = {
+						current_military_strength >= 2200
+						prestige >= 500
+						exists = scope:arai_target_county.duchy
+						scope:arai_target_county.duchy = { exists = holder }
+					}
+					start_war = {
+						target = scope:arai_prey_lord
+						casus_belli = ep3_laamp_adventurer_duchy_invasion
+						target_title = scope:arai_target_county.duchy
+					}
+				}
+				else = {
+					start_war = {
+						target = scope:arai_prey_lord
+						casus_belli = ep3_laamp_adventurer_county_invasion
+						target_title = scope:arai_target_county
+					}
+				}
+				if = {
+					limit = { scope:arai_prey_lord = { is_ai = no } }
+					scope:arai_prey_lord = {
+						send_interface_message = {
+							type = event_generic_bad_text
+							title = arai_adventurer_invasion_title
+							desc = arai_adventurer_invasion_desc
+							left_icon = root
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,245 @@
+﻿# Ambitious & Reactive AI v0.3.0 - MIV Soft-Integration Scripted Effects
+
+# A. Paper-Tiger Detection & Liege Self-Defense + Opportunistic Neighbor Reaction
+# Root = independent ruler (tier_duchy+)
+arai_miv_paper_tiger_effect = {
+	if = {
+		limit = { arai_realm_is_paper_tiger_trigger = yes }
+		if = {
+			limit = { NOT = { has_character_modifier = arai_miv_fractured_vassals } }
+			add_character_modifier = {
+				modifier = arai_miv_fractured_vassals
+				years = 1
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_variable = arai_miv_warned_cooldown }
+			}
+			set_variable = {
+				name = arai_miv_warned_cooldown
+				value = yes
+				years = 3
+			}
+			send_interface_message = {
+				type = event_toast_effect_bad
+				title = arai_msg_paper_tiger_title
+				desc = arai_msg_paper_tiger_desc
+				left_icon = root
+			}
+		}
+	}
+
+	# Opportunistic AI neighbors pounce on bordering Paper-Tiger realms
+	if = {
+		limit = {
+			is_ai = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_at_war = no
+			gold >= 150
+			OR = {
+				has_trait = ambitious
+				has_trait = brave
+				has_trait = deceitful
+				intrigue >= 12
+				martial >= 12
+			}
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				has_character_modifier = arai_miv_fractured_vassals
+				NOT = { is_allied_to = root }
+				NOT = { has_truce = root }
+			}
+		}
+		if = {
+			limit = { arai_is_miv_active_trigger = yes }
+			if = {
+				limit = { NOT = { has_character_modifier = arai_miv_smells_blood_major } }
+				add_character_modifier = {
+					modifier = arai_miv_smells_blood_major
+					years = 1
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_character_modifier = arai_miv_smells_blood } }
+				add_character_modifier = {
+					modifier = arai_miv_smells_blood
+					years = 1
+				}
+			}
+		}
+	}
+}
+
+# B. Fifth-Column Funding: Wealthy scheming/ambitious/coalition AI subsidizes disloyal powerful vassals
+# Root = independent AI ruler
+arai_miv_fifth_column_effect = {
+	if = {
+		limit = { NOT = { has_variable = arai_sponsor_fifth_column_cooldown } }
+		save_scope_as = arai_sponsor
+		random_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				realm_size >= 15
+				NOT = { is_allied_to = scope:arai_sponsor }
+				OR = {
+					has_relation_rival = scope:arai_sponsor
+					has_relation_nemesis = scope:arai_sponsor
+					AND = {
+						has_game_rule = arai_geopolitical_rivalry_on
+						arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_sponsor }
+					}
+					AND = {
+						has_variable = arai_ae
+						var:arai_ae >= 35
+					}
+					opinion = { target = scope:arai_sponsor value <= -25 }
+					AND = {
+						exists = var:arai_active_coalition_situation
+						var:arai_active_coalition_situation = {
+							is_manual_participant = scope:arai_sponsor
+						}
+					}
+				}
+				any_vassal = {
+					is_powerful_vassal = yes
+					arai_vassal_is_disloyal_trigger = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_variable = arai_fifth_column_cooldown }
+					NOT = { has_character_modifier = arai_fifth_column_backing }
+				}
+			}
+			save_scope_as = arai_target_liege
+			random_vassal = {
+				limit = {
+					is_powerful_vassal = yes
+					arai_vassal_is_disloyal_trigger = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { has_variable = arai_fifth_column_cooldown }
+					NOT = { has_character_modifier = arai_fifth_column_backing }
+				}
+				save_scope_as = arai_fifth_column_vassal
+			}
+		}
+
+		if = {
+			limit = {
+				exists = scope:arai_target_liege
+				exists = scope:arai_fifth_column_vassal
+			}
+			scope:arai_sponsor = {
+				set_variable = {
+					name = arai_sponsor_fifth_column_cooldown
+					value = yes
+					years = 3
+				}
+				remove_short_term_gold = 100
+			}
+			scope:arai_fifth_column_vassal = {
+				add_gold = 100
+				set_variable = {
+					name = arai_fifth_column_cooldown
+					value = yes
+					years = 5
+				}
+				add_character_modifier = {
+					modifier = arai_fifth_column_backing
+					years = 3
+				}
+				add_opinion = {
+					target = scope:arai_sponsor
+					modifier = arai_fifth_column_sponsor_opinion
+				}
+				add_opinion = {
+					target = scope:arai_target_liege
+					modifier = arai_fifth_column_liege_opinion
+				}
+			}
+
+			# Spymaster detection alert for human lieges
+			if = {
+				limit = {
+					scope:arai_target_liege = {
+						is_ai = no
+						exists = cp:councillor_spymaster
+						cp:councillor_spymaster = { intrigue >= 12 }
+					}
+				}
+				if = {
+					limit = {
+						scope:arai_target_liege.cp:councillor_spymaster = { intrigue >= 16 }
+					}
+					random = {
+						chance = 80
+						scope:arai_target_liege = {
+							send_interface_message = {
+								type = event_toast_effect_bad
+								title = arai_msg_fifth_column_detected_title
+								desc = arai_msg_fifth_column_detected_desc
+								left_icon = scope:arai_fifth_column_vassal
+								right_icon = scope:arai_sponsor
+							}
+						}
+					}
+				}
+				else = {
+					random = {
+						chance = 50
+						scope:arai_target_liege = {
+							send_interface_message = {
+								type = event_toast_effect_bad
+								title = arai_msg_fifth_column_detected_title
+								desc = arai_msg_fifth_column_detected_desc
+								left_icon = scope:arai_fifth_column_vassal
+								right_icon = scope:arai_sponsor
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# C. Liege Internal Stabilization: Fractured AI lieges appease their strongest borderline disloyal vassal
+# Root = independent AI ruler with arai_miv_fractured_vassals
+arai_miv_liege_stabilization_effect = {
+	save_scope_as = arai_stabilizing_liege
+	ordered_vassal = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			is_adult = yes
+			is_imprisoned = no
+			opinion = { target = scope:arai_stabilizing_liege value > -45 }
+			opinion = { target = scope:arai_stabilizing_liege value < 10 }
+		}
+		order_by = max_military_strength
+		max = 1
+		check_range_bounds = no
+		save_scope_as = arai_appeased_vassal
+	}
+
+	if = {
+		limit = { exists = scope:arai_appeased_vassal }
+		set_variable = {
+			name = arai_liege_stabilize_cooldown
+			value = yes
+			years = 3
+		}
+		remove_short_term_gold = 75
+		scope:arai_appeased_vassal = {
+			add_gold = 75
+			add_opinion = {
+				target = scope:arai_stabilizing_liege
+				modifier = arai_liege_concession_opinion
+			}
+		}
+	}
+}

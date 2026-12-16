@@ -1,0 +1,19 @@
+﻿# Ambitious & Reactive AI v0.3.0 - MIV Soft-Integration Opinion Modifiers
+
+arai_fifth_column_sponsor_opinion = {
+	opinion = 25
+	years = 5
+	decaying = yes
+}
+
+arai_fifth_column_liege_opinion = {
+	opinion = -20
+	years = 5
+	decaying = yes
+}
+
+arai_liege_concession_opinion = {
+	opinion = 20
+	years = 5
+	decaying = yes
+}

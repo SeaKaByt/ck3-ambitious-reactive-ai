@@ -16,11 +16,12 @@ arai_sync_ae_modifiers_effect = {
 	}
 	else_if = {
 		limit = { var:arai_ae < 50 }
+		remove_character_modifier = arai_ae_tier_1
 		remove_character_modifier = arai_ae_tier_2
 		remove_character_modifier = arai_ae_tier_3
-		if = {
-			limit = { NOT = { has_character_modifier = arai_ae_tier_1 } }
-			add_character_modifier = { modifier = arai_ae_tier_1 }
+		add_character_modifier = {
+			modifier = arai_ae_tier_1
+			desc = arai_ae_tier_1_custom_desc
 		}
 	}
 	else_if = {
@@ -38,10 +39,11 @@ arai_sync_ae_modifiers_effect = {
 			}
 		}
 		remove_character_modifier = arai_ae_tier_1
+		remove_character_modifier = arai_ae_tier_2
 		remove_character_modifier = arai_ae_tier_3
-		if = {
-			limit = { NOT = { has_character_modifier = arai_ae_tier_2 } }
-			add_character_modifier = { modifier = arai_ae_tier_2 }
+		add_character_modifier = {
+			modifier = arai_ae_tier_2
+			desc = arai_ae_tier_2_custom_desc
 		}
 	}
 	else = {
@@ -59,15 +61,94 @@ arai_sync_ae_modifiers_effect = {
 		}
 		remove_character_modifier = arai_ae_tier_1
 		remove_character_modifier = arai_ae_tier_2
-		if = {
-			limit = { NOT = { has_character_modifier = arai_ae_tier_3 } }
-			add_character_modifier = { modifier = arai_ae_tier_3 }
+		remove_character_modifier = arai_ae_tier_3
+		add_character_modifier = {
+			modifier = arai_ae_tier_3
+			desc = arai_ae_tier_3_custom_desc
 		}
 	}
 }
 
-# Form or expand an uncapped, distance-tiered, target-named anti-hegemon Confederation against scope:hegemon (root = scope:hegemon)
+# Form, expand, prune, or disband an anti-hegemon Coalition Situation against scope:hegemon (root = scope:hegemon)
 arai_evaluate_coalition_against_hegemon_effect = {
+	save_scope_as = hegemon
+
+	# 0. Prune invalid/reconciled members from existing coalition Situation, sync Hegemon allies, & disband if <1 hostile member or AE < 30
+	if = {
+		limit = { exists = var:arai_active_coalition_situation }
+		var:arai_active_coalition_situation = {
+			save_scope_as = arai_current_coalition_sit
+			every_situation_participant = {
+				limit = {
+					NOT = { this = scope:hegemon }
+					OR = {
+						is_alive = no
+						is_landed = no
+						is_independent_ruler = no
+						AND = {
+							NOT = { is_allied_to = scope:hegemon }
+							OR = {
+								has_truce = scope:hegemon
+								AND = {
+									is_ai = yes
+									opinion = { target = scope:hegemon value >= 25 }
+								}
+							}
+						}
+					}
+				}
+				save_scope_as = arai_pruned_member
+				prev = {
+					remove_manual_participant = scope:arai_pruned_member
+				}
+			}
+		}
+
+		# Sync Hegemon's independent landed allies into hegemon_ally group
+		every_ally = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				NOT = {
+					scope:arai_current_coalition_sit = {
+						is_manual_participant = prev
+					}
+				}
+			}
+			save_scope_as = arai_hegemon_ally
+			scope:arai_current_coalition_sit = {
+				add_manual_participant = scope:arai_hegemon_ally
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_game_rule = arai_threat_coalition_on }
+					is_alive = no
+					is_landed = no
+					is_independent_ruler = no
+					NOT = { has_variable = arai_ae }
+					var:arai_ae < 30
+					var:arai_active_coalition_situation = {
+						NOT = {
+							any_situation_participant = {
+								is_alive = yes
+								NOT = { this = scope:hegemon }
+								NOT = { is_allied_to = scope:hegemon }
+							}
+						}
+					}
+				}
+			}
+			var:arai_active_coalition_situation = {
+				end_situation = yes
+			}
+			remove_variable = arai_active_coalition_situation
+		}
+	}
+
 	if = {
 		limit = {
 			has_game_rule = arai_threat_coalition_on
@@ -79,7 +160,6 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			has_variable = arai_ae
 			var:arai_ae >= 50
 		}
-		save_scope_as = hegemon
 
 		# Ring 1: Direct land/across-water neighbors
 		every_neighboring_and_across_water_top_liege_realm_owner = {
@@ -88,13 +168,20 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				is_alive = yes
 				is_landed = yes
 				is_independent_ruler = yes
-				is_confederation_member = no
 				is_imprisoned = no
 				highest_held_title_tier >= tier_county
 				NOT = { this = scope:hegemon }
 				NOT = { is_allied_to = scope:hegemon }
 				NOT = { has_truce = scope:hegemon }
 				NOT = { is_at_war_with = scope:hegemon }
+				trigger_if = {
+					limit = { exists = scope:hegemon.var:arai_active_coalition_situation }
+					NOT = {
+						scope:hegemon.var:arai_active_coalition_situation = {
+							is_manual_participant = prev
+						}
+					}
+				}
 				opinion = { target = scope:hegemon value < 0 }
 				OR = {
 					has_opinion_modifier = { modifier = arai_ae_opinion_same_faith target = scope:hegemon }
@@ -125,13 +212,20 @@ arai_evaluate_coalition_against_hegemon_effect = {
 						is_alive = yes
 						is_landed = yes
 						is_independent_ruler = yes
-						is_confederation_member = no
 						is_imprisoned = no
 						highest_held_title_tier >= tier_county
 						NOT = { this = scope:hegemon }
 						NOT = { is_allied_to = scope:hegemon }
 						NOT = { has_truce = scope:hegemon }
 						NOT = { is_at_war_with = scope:hegemon }
+						trigger_if = {
+							limit = { exists = scope:hegemon.var:arai_active_coalition_situation }
+							NOT = {
+								scope:hegemon.var:arai_active_coalition_situation = {
+									is_manual_participant = prev
+								}
+							}
+						}
 						opinion = { target = scope:hegemon value < 0 }
 						OR = {
 							has_opinion_modifier = { modifier = arai_ae_opinion_distant_faith target = scope:hegemon }
@@ -152,30 +246,31 @@ arai_evaluate_coalition_against_hegemon_effect = {
 			}
 		}
 
-		# Case A: Hegemon already has an active coalition -> add ALL eligible Ring 1 (or Ring 2 at 85+ AE) candidates (NO member cap!)
+		# Case A: Hegemon already has an active coalition Situation -> add ALL eligible Ring 1 / Ring 2 candidates
 		if = {
 			limit = {
-				exists = var:arai_active_coalition
-				var:arai_active_coalition = {
-					any_confederation_member = { count >= 1 }
-				}
+				exists = var:arai_active_coalition_situation
 				any_in_list = {
 					list = arai_coalition_candidates
 					count >= 1
 				}
 			}
-			var:arai_active_coalition = { save_scope_as = existing_coalition }
+			var:arai_active_coalition_situation = { save_scope_as = existing_coalition_sit }
 			every_in_list = {
 				list = arai_coalition_candidates
 				save_scope_as = arai_new_member
-				scope:existing_coalition = {
-					add_confederation_member = scope:arai_new_member
+				scope:existing_coalition_sit = {
+					add_manual_participant = scope:arai_new_member
 				}
 			}
+			scope:existing_coalition_sit = {
+				arai_check_coalition_rivalry_reconciliation_effect = yes
+			}
 		}
-		# Case B: No active coalition yet -> form a new native Confederation if deterrence is realistic (NO member cap!)
+		# Case B: No active coalition Situation yet -> start arai_coalition_crisis if deterrence is realistic
 		else_if = {
 			limit = {
+				NOT = { exists = var:arai_active_coalition_situation }
 				any_in_list = {
 					list = arai_coalition_candidates
 					count >= 2
@@ -198,43 +293,48 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				save_scope_as = coalition_founder
 			}
 
-			scope:coalition_founder = {
-				create_confederation = {
-					name = arai_coalition_name
-					type = confederation_type:arai_coalition
-				}
-			}
-
-			scope:new_confederation ?= {
-				set_coa = scope:coalition_founder.primary_title
-				set_variable = {
-					name = arai_coalition_target
-					value = scope:hegemon
-				}
-				set_variable = {
-					name = arai_suppress_join_alert
-					value = yes
-				}
-				save_scope_as = formed_coalition
+			start_situation = {
+				type = arai_coalition_crisis
+				save_scope_as = formed_coalition_sit
 			}
 
 			if = {
-				limit = { exists = scope:formed_coalition }
-				every_in_list = {
-					list = arai_coalition_candidates
-					limit = { NOT = { this = scope:coalition_founder } }
-					save_scope_as = arai_founding_member
-					scope:formed_coalition = {
-						add_confederation_member = scope:arai_founding_member
+				limit = { exists = scope:formed_coalition_sit }
+				scope:formed_coalition_sit = {
+					set_situation_center_province = scope:hegemon.capital_province
+					set_variable = {
+						name = arai_situation_hegemon
+						value = scope:hegemon
 					}
+					add_manual_participant = scope:hegemon
+
+					every_in_list = {
+						list = arai_coalition_candidates
+						save_scope_as = arai_founding_member
+						scope:formed_coalition_sit = {
+							add_manual_participant = scope:arai_founding_member
+						}
+					}
+					scope:hegemon = {
+						every_ally = {
+							limit = {
+								is_alive = yes
+								is_landed = yes
+								is_independent_ruler = yes
+							}
+							save_scope_as = arai_founding_ally
+							scope:formed_coalition_sit = {
+								add_manual_participant = scope:arai_founding_ally
+							}
+						}
+					}
+					arai_check_coalition_rivalry_reconciliation_effect = yes
 				}
-				scope:formed_coalition = {
-					remove_variable = arai_suppress_join_alert
-				}
+
 				scope:hegemon = {
 					set_variable = {
-						name = arai_active_coalition
-						value = scope:formed_coalition
+						name = arai_active_coalition_situation
+						value = scope:formed_coalition_sit
 					}
 					if = {
 						limit = { is_ai = no }
@@ -248,5 +348,688 @@ arai_evaluate_coalition_against_hegemon_effect = {
 				}
 			}
 		}
+
+		# v0.2.0: Start Coalition Tension story cycle on the Hegemon if offensive coalitions are enabled
+		if = {
+			limit = {
+				has_game_rule = arai_coalition_war_on
+				exists = scope:hegemon.var:arai_active_coalition_situation
+				scope:hegemon.var:arai_active_coalition_situation = {
+					any_situation_participant = {
+						count >= 2
+						NOT = { this = scope:hegemon }
+						NOT = { is_allied_to = scope:hegemon }
+					}
+				}
+				scope:hegemon = {
+					NOT = { any_owned_story = { story_type = story_arai_coalition_tension } }
+					NOT = { has_character_modifier = arai_containment_pact }
+				}
+			}
+			scope:hegemon = {
+				create_story = story_arai_coalition_tension
+			}
+		}
 	}
+}
+
+# Disband active anti-hegemon coalition Situation, add mutual 10-year truces, and clear tension story/modifiers (root = hegemon)
+arai_disband_active_coalition_with_truces_effect = {
+	save_scope_as = hegemon
+	if = {
+		limit = { exists = var:arai_active_coalition_situation }
+		var:arai_active_coalition_situation = {
+			every_situation_participant = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:hegemon }
+					NOT = { is_allied_to = scope:hegemon }
+				}
+				add_truce_both_ways = {
+					character = scope:hegemon
+					days = 3650
+					name = TRUCE_ARAI_CONTAINMENT
+				}
+			}
+			end_situation = yes
+		}
+	}
+
+	if = {
+		limit = { has_variable = arai_active_coalition_situation }
+		remove_variable = arai_active_coalition_situation
+	}
+	random_owned_story = {
+		limit = { story_type = story_arai_coalition_tension }
+		end_story = yes
+	}
+	remove_character_modifier = arai_coalition_tension_rising
+	remove_character_modifier = arai_coalition_tension_critical
+}
+
+# Liberate 1 eligible non-core King vassal (root = hegemon; never touches capital county/duchy or directly held titles)
+arai_liberate_one_king_vassal_effect = {
+	save_scope_as = arai_liberator_liege
+	ordered_vassal = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			NOT = { this = scope:arai_liberator_liege }
+			highest_held_title_tier = tier_kingdom
+			NOT = { capital_county ?= scope:arai_liberator_liege.capital_county }
+			NOT = { capital_county.duchy ?= scope:arai_liberator_liege.capital_county.duchy }
+		}
+		order_by = {
+			value = 0
+			subtract = "opinion(scope:arai_liberator_liege)"
+			if = {
+				limit = {
+					NOT = {
+						primary_title = {
+							target_is_de_jure_liege_or_above = scope:arai_liberator_liege.primary_title
+						}
+					}
+				}
+				add = 250
+			}
+			if = {
+				limit = { NOT = { faith = scope:arai_liberator_liege.faith } }
+				add = 50
+			}
+			if = {
+				limit = { NOT = { culture = scope:arai_liberator_liege.culture } }
+				add = 25
+			}
+			if = {
+				limit = { is_a_faction_member = yes }
+				add = 40
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = {
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+}
+
+# Liberate 1 eligible non-core Duke vassal (root = hegemon)
+arai_liberate_one_duke_vassal_effect = {
+	save_scope_as = arai_liberator_liege
+	ordered_vassal = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			NOT = { this = scope:arai_liberator_liege }
+			highest_held_title_tier = tier_duchy
+			NOT = { capital_county ?= scope:arai_liberator_liege.capital_county }
+			NOT = { capital_county.duchy ?= scope:arai_liberator_liege.capital_county.duchy }
+			NOT = { primary_title ?= scope:arai_liberator_liege.capital_county.duchy }
+		}
+		order_by = {
+			value = 0
+			subtract = "opinion(scope:arai_liberator_liege)"
+			if = {
+				limit = {
+					NOT = {
+						primary_title = {
+							target_is_de_jure_liege_or_above = scope:arai_liberator_liege.primary_title
+						}
+					}
+				}
+				add = 250
+			}
+			if = {
+				limit = { NOT = { faith = scope:arai_liberator_liege.faith } }
+				add = 50
+			}
+			if = {
+				limit = { NOT = { culture = scope:arai_liberator_liege.culture } }
+				add = 25
+			}
+			if = {
+				limit = { is_a_faction_member = yes }
+				add = 40
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = {
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+}
+
+# Liberate 1 eligible non-capital Count vassal (root = hegemon)
+arai_liberate_one_count_vassal_effect = {
+	save_scope_as = arai_liberator_liege
+	ordered_vassal = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			NOT = { this = scope:arai_liberator_liege }
+			highest_held_title_tier = tier_county
+			NOT = { capital_county ?= scope:arai_liberator_liege.capital_county }
+			NOT = { capital_county.duchy ?= scope:arai_liberator_liege.capital_county.duchy }
+		}
+		order_by = {
+			value = 0
+			subtract = "opinion(scope:arai_liberator_liege)"
+			if = {
+				limit = {
+					NOT = {
+						primary_title = {
+							target_is_de_jure_liege_or_above = scope:arai_liberator_liege.primary_title
+						}
+					}
+				}
+				add = 250
+			}
+			if = {
+				limit = { NOT = { faith = scope:arai_liberator_liege.faith } }
+				add = 50
+			}
+			if = {
+				limit = { NOT = { culture = scope:arai_liberator_liege.culture } }
+				add = 25
+			}
+			if = {
+				limit = { is_a_faction_member = yes }
+				add = 40
+			}
+		}
+		max = 1
+		check_range_bounds = no
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = {
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+}
+
+# Select primary demand target for Ultimatum event text & right_icon (requires scope:hegemon)
+arai_select_coalition_demands_effect = {
+	if = {
+		limit = {
+			exists = scope:hegemon
+			scope:hegemon = {
+				is_alive = yes
+				is_landed = yes
+			}
+		}
+		scope:hegemon = {
+			# For Emperors, prioritize non-core King vassals first
+			if = {
+				limit = { highest_held_title_tier >= tier_empire }
+				ordered_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { this = scope:hegemon }
+						highest_held_title_tier = tier_kingdom
+						NOT = { capital_county ?= scope:hegemon.capital_county }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					}
+					order_by = {
+						value = 0
+						subtract = "opinion(scope:hegemon)"
+						if = {
+							limit = {
+								NOT = {
+									primary_title = {
+										target_is_de_jure_liege_or_above = scope:hegemon.primary_title
+									}
+								}
+							}
+							add = 250
+						}
+						if = {
+							limit = { NOT = { faith = scope:hegemon.faith } }
+							add = 50
+						}
+						if = {
+							limit = { NOT = { culture = scope:hegemon.culture } }
+							add = 25
+						}
+						if = {
+							limit = { is_a_faction_member = yes }
+							add = 40
+						}
+					}
+					max = 1
+					check_range_bounds = no
+					save_scope_as = demand_vassal_1
+				}
+			}
+
+			# Next: non-core Duke vassals
+			if = {
+				limit = { NOT = { exists = scope:demand_vassal_1 } }
+				ordered_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { this = scope:hegemon }
+						highest_held_title_tier = tier_duchy
+						NOT = { capital_county ?= scope:hegemon.capital_county }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+						NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+					}
+					order_by = {
+						value = 0
+						subtract = "opinion(scope:hegemon)"
+						if = {
+							limit = {
+								NOT = {
+									primary_title = {
+										target_is_de_jure_liege_or_above = scope:hegemon.primary_title
+									}
+								}
+							}
+							add = 250
+						}
+						if = {
+							limit = { NOT = { faith = scope:hegemon.faith } }
+							add = 50
+						}
+						if = {
+							limit = { NOT = { culture = scope:hegemon.culture } }
+							add = 25
+						}
+						if = {
+							limit = { is_a_faction_member = yes }
+							add = 40
+						}
+					}
+					max = 1
+					check_range_bounds = no
+					save_scope_as = demand_vassal_1
+				}
+			}
+
+			# Next: non-capital Count vassals
+			if = {
+				limit = { NOT = { exists = scope:demand_vassal_1 } }
+				ordered_vassal = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { this = scope:hegemon }
+						highest_held_title_tier = tier_county
+						NOT = { capital_county ?= scope:hegemon.capital_county }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					}
+					order_by = {
+						value = 0
+						subtract = "opinion(scope:hegemon)"
+					}
+					max = 1
+					check_range_bounds = no
+					save_scope_as = demand_vassal_1
+				}
+			}
+		}
+
+		if = {
+			limit = { exists = scope:demand_vassal_1 }
+			scope:demand_vassal_1 = { save_scope_as = arai_primary_demand_target }
+		}
+		else = {
+			scope:hegemon = { save_scope_as = arai_primary_demand_target }
+		}
+	}
+}
+
+# Ultimatum Yield Effect (root = hegemon; painful, realm-size & non-de-jure scaled, never touches capital/domain)
+arai_execute_coalition_yield_effect = {
+	save_scope_as = hegemon
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_kingdom
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+				}
+			}
+			arai_liberate_one_king_vassal_effect = yes
+			if = {
+				limit = {
+					realm_size >= 90
+					any_vassal = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { this = scope:hegemon }
+						highest_held_title_tier = tier_duchy
+						NOT = { capital_county ?= scope:hegemon.capital_county }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+						NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+					}
+				}
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_duchy
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+				}
+			}
+			if = {
+				limit = { realm_size >= 70 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { realm_size >= 70 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+		}
+		add_prestige = -750
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_duchy
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+				}
+			}
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else_if = {
+				limit = { realm_size >= 45 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { realm_size >= 60 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+		}
+		if = {
+			limit = { realm_size >= 60 }
+			add_prestige = -650
+		}
+		else = {
+			add_prestige = -500
+		}
+	}
+	else = {
+		arai_liberate_one_count_vassal_effect = yes
+		add_prestige = -350
+	}
+
+	if = {
+		limit = {
+			exists = scope:coalition_leader
+			scope:coalition_leader = { is_alive = yes }
+			gold >= 1
+		}
+		pay_short_term_gold = {
+			target = scope:coalition_leader
+			gold = {
+				value = scope:hegemon.monthly_character_income
+				multiply = 18
+				min = 250
+				max = 2000
+			}
+		}
+	}
+
+	add_character_modifier = {
+		modifier = arai_containment_pact
+		years = 10
+	}
+	if = {
+		limit = {
+			has_variable = arai_ae
+			var:arai_ae > 20
+		}
+		set_variable = { name = arai_ae value = 20 }
+	}
+	arai_sync_ae_modifiers_effect = yes
+	arai_disband_active_coalition_with_truces_effect = yes
+}
+
+# Punitive War Defeat Effect (root = hegemon; noticeably harsher than yielding, realm-size & non-de-jure scaled)
+arai_execute_coalition_war_defeat_effect = {
+	save_scope_as = hegemon
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_kingdom
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					count >= 3
+				}
+			}
+			arai_liberate_one_king_vassal_effect = yes
+			arai_liberate_one_king_vassal_effect = yes
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_kingdom
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+				}
+			}
+			arai_liberate_one_king_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 70 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_duchy
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+				}
+			}
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+		}
+		add_prestige = -1000
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_landed = yes
+					NOT = { this = scope:hegemon }
+					highest_held_title_tier = tier_duchy
+					NOT = { capital_county ?= scope:hegemon.capital_county }
+					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+				}
+			}
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else_if = {
+				limit = { realm_size >= 45 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { realm_size >= 60 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+		}
+		add_prestige = -750
+	}
+	else = {
+		arai_liberate_one_count_vassal_effect = yes
+		arai_liberate_one_count_vassal_effect = yes
+		add_prestige = -500
+	}
+
+	if = {
+		limit = {
+			exists = scope:coalition_leader
+			scope:coalition_leader = { is_alive = yes }
+			gold >= 1
+		}
+		pay_short_term_gold = {
+			target = scope:coalition_leader
+			gold = {
+				value = scope:hegemon.monthly_character_income
+				multiply = 36
+				min = 400
+				max = 3500
+			}
+		}
+	}
+
+	if = {
+		limit = { has_realm_law = crown_authority_3 }
+		add_realm_law_skip_effects = crown_authority_2
+	}
+	else_if = {
+		limit = { has_realm_law = crown_authority_2 }
+		add_realm_law_skip_effects = crown_authority_1
+	}
+	else_if = {
+		limit = { has_realm_law = crown_authority_1 }
+		add_realm_law_skip_effects = crown_authority_0
+	}
+
+	add_character_modifier = {
+		modifier = arai_containment_pact
+		years = 10
+	}
+	if = {
+		limit = {
+			has_variable = arai_ae
+			var:arai_ae > 15
+		}
+		set_variable = { name = arai_ae value = 15 }
+	}
+	arai_sync_ae_modifiers_effect = yes
+	arai_disband_active_coalition_with_truces_effect = yes
 }

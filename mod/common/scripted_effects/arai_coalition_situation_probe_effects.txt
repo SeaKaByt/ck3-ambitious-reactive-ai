@@ -1,0 +1,2 @@
+﻿# Retired in v0.7.0-beta: replaced by arai_coalition_effects.txt.
+# Placeholder retained to avoid deleting tracked files.

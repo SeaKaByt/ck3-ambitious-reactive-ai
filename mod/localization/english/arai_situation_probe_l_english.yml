@@ -1,0 +1,44 @@
+﻿l_english:
+ arai_coalition_crisis:0 "Anti-Hegemon Coalition Crisis"
+ arai_coalition_crisis_desc:0 "Neighboring realms have aligned in a defensive and diplomatic coalition to contain an overbearing hegemon."
+ situation_arai_coalition_crisis:0 "$arai_coalition_crisis$"
+ situation_arai_coalition_crisis_desc:0 "$arai_coalition_crisis_desc$"
+ situation_type_arai_coalition_crisis:0 "$arai_coalition_crisis$"
+ situation_type_arai_coalition_crisis_desc:0 "$arai_coalition_crisis_desc$"
+ arai_coalition_crisis_situation:0 "$arai_coalition_crisis$"
+ arai_coalition_crisis_situation_desc:0 "$arai_coalition_crisis_desc$"
+
+ arai_coalition_crisis_sub_region_coalition_theater:0 "Coalition Theater"
+ arai_coalition_crisis_sub_region_coalition_theater_desc:0 "The contested geopolitical theater surrounding the hegemon's borders."
+ coalition_theater:0 "$arai_coalition_crisis_sub_region_coalition_theater$"
+ coalition_theater_desc:0 "$arai_coalition_crisis_sub_region_coalition_theater_desc$"
+
+ arai_coalition_crisis_participant_group_hegemon_target:0 "Target Hegemon"
+ arai_coalition_crisis_participant_group_hegemon_target_desc:0 "The expanding power whose conquests have alarmed surrounding rulers."
+ situation_participant_group_hegemon_target:0 "$arai_coalition_crisis_participant_group_hegemon_target$"
+ situation_participant_group_hegemon_target_desc:0 "$arai_coalition_crisis_participant_group_hegemon_target_desc$"
+ arai_coalition_crisis_hegemon_target:0 "$arai_coalition_crisis_participant_group_hegemon_target$"
+
+ arai_coalition_crisis_participant_group_coalition_member:0 "Coalition Members"
+ arai_coalition_crisis_participant_group_coalition_member_desc:0 "Neighboring rulers aligned to defend one another and contain the hegemon's expansion."
+ situation_participant_group_coalition_member:0 "$arai_coalition_crisis_participant_group_coalition_member$"
+ situation_participant_group_coalition_member_desc:0 "$arai_coalition_crisis_participant_group_coalition_member_desc$"
+ arai_coalition_crisis_coalition_member:0 "$arai_coalition_crisis_participant_group_coalition_member$"
+
+ phase_coalition_alert:0 "Defensive Containment"
+ phase_coalition_alert_desc:0 "Envoys exchange urgent dispatches. Should the hegemon attack any coalition member, the entire coalition will rally to their defense."
+ arai_coalition_crisis_phase_coalition_alert_situation_phase:0 "$phase_coalition_alert$"
+ arai_coalition_crisis_phase_coalition_alert_situation_phase_desc:0 "$phase_coalition_alert_desc$"
+
+ phase_coalition_mobilization:0 "Crisis Escalating"
+ phase_coalition_mobilization_desc:0 "Tension has passed 50%. Coalition members are mustering levies and preparing coordinated containment demands."
+ arai_coalition_crisis_phase_coalition_mobilization_situation_phase:0 "$phase_coalition_mobilization$"
+ arai_coalition_crisis_phase_coalition_mobilization_situation_phase_desc:0 "$phase_coalition_mobilization_desc$"
+
+ phase_coalition_ultimatum:0 "Ultimatum Imminent"
+ phase_coalition_ultimatum_desc:0 "Tension has passed 75%. The coalition stands on the brink of issuing an ultimatum or marching in a punitive war."
+ arai_coalition_crisis_phase_coalition_ultimatum_situation_phase:0 "$phase_coalition_ultimatum$"
+ arai_coalition_crisis_phase_coalition_ultimatum_situation_phase_desc:0 "$phase_coalition_ultimatum_desc$"
+
+ arai_msg_coalition_defense_joined_title:0 "Coalition Rallies to Defense!"
+ arai_msg_coalition_defense_joined_desc:0 "Members of the anti-hegemon coalition have honored their defensive pact and entered the war against [SCOPE.sC('attacker').GetShortUIName]."

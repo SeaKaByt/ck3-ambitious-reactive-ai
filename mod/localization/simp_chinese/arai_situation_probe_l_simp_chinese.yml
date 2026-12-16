@@ -1,0 +1,44 @@
+﻿l_simp_chinese:
+ arai_coalition_crisis:0 "反霸權包圍網危機"
+ arai_coalition_crisis_desc:0 "周邊領主已結成防禦與外交同盟，共同遏制過度擴張的霸權。"
+ situation_arai_coalition_crisis:0 "$arai_coalition_crisis$"
+ situation_arai_coalition_crisis_desc:0 "$arai_coalition_crisis_desc$"
+ situation_type_arai_coalition_crisis:0 "$arai_coalition_crisis$"
+ situation_type_arai_coalition_crisis_desc:0 "$arai_coalition_crisis_desc$"
+ arai_coalition_crisis_situation:0 "$arai_coalition_crisis$"
+ arai_coalition_crisis_situation_desc:0 "$arai_coalition_crisis_desc$"
+
+ arai_coalition_crisis_sub_region_coalition_theater:0 "包圍網戰區"
+ arai_coalition_crisis_sub_region_coalition_theater_desc:0 "圍繞霸權邊境的地緣政治對峙區域。"
+ coalition_theater:0 "$arai_coalition_crisis_sub_region_coalition_theater$"
+ coalition_theater_desc:0 "$arai_coalition_crisis_sub_region_coalition_theater_desc$"
+
+ arai_coalition_crisis_participant_group_hegemon_target:0 "霸權目標"
+ arai_coalition_crisis_participant_group_hegemon_target_desc:0 "因連番擴張而引起周邊各國戒備的強權。"
+ situation_participant_group_hegemon_target:0 "$arai_coalition_crisis_participant_group_hegemon_target$"
+ situation_participant_group_hegemon_target_desc:0 "$arai_coalition_crisis_participant_group_hegemon_target_desc$"
+ arai_coalition_crisis_hegemon_target:0 "$arai_coalition_crisis_participant_group_hegemon_target$"
+
+ arai_coalition_crisis_participant_group_coalition_member:0 "包圍網成員"
+ arai_coalition_crisis_participant_group_coalition_member_desc:0 "聯合起來相互協防並牽制霸權擴張的周邊領主。"
+ situation_participant_group_coalition_member:0 "$arai_coalition_crisis_participant_group_coalition_member$"
+ situation_participant_group_coalition_member_desc:0 "$arai_coalition_crisis_participant_group_coalition_member_desc$"
+ arai_coalition_crisis_coalition_member:0 "$arai_coalition_crisis_participant_group_coalition_member$"
+
+ phase_coalition_alert:0 "防禦遏制"
+ phase_coalition_alert_desc:0 "各國使節頻繁往來協調立場。若霸權向任何成員宣戰，整個包圍網將群起協防。"
+ arai_coalition_crisis_phase_coalition_alert_situation_phase:0 "$phase_coalition_alert$"
+ arai_coalition_crisis_phase_coalition_alert_situation_phase_desc:0 "$phase_coalition_alert_desc$"
+
+ phase_coalition_mobilization:0 "危機升級"
+ phase_coalition_mobilization_desc:0 "緊張度已突破 50%。包圍網成員正集結兵力，準備聯合提出遏制要求。"
+ arai_coalition_crisis_phase_coalition_mobilization_situation_phase:0 "$phase_coalition_mobilization$"
+ arai_coalition_crisis_phase_coalition_mobilization_situation_phase_desc:0 "$phase_coalition_mobilization_desc$"
+
+ phase_coalition_ultimatum:0 "最後通牒迫近"
+ phase_coalition_ultimatum_desc:0 "緊張度已突破 75%。包圍網已蓄勢待發，隨時準備發出最後通牒或發動懲戒戰爭。"
+ arai_coalition_crisis_phase_coalition_ultimatum_situation_phase:0 "$phase_coalition_ultimatum$"
+ arai_coalition_crisis_phase_coalition_ultimatum_situation_phase_desc:0 "$phase_coalition_ultimatum_desc$"
+
+ arai_msg_coalition_defense_joined_title:0 "包圍網群起協防！"
+ arai_msg_coalition_defense_joined_desc:0 "反霸權包圍網成員已履行防禦盟約，共同參戰抵禦 [SCOPE.sC('attacker').GetShortUIName] 的進攻。"

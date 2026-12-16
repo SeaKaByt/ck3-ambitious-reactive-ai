@@ -1,0 +1,2 @@
+﻿# Realpolitik AI - Unlanded popup events retired in v0.6.0-beta (background unlanded mobility retained in arai_unlanded_on_actions.txt)
+namespace = arai_unlanded

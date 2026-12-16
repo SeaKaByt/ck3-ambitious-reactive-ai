@@ -1,0 +1,20 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Dynamic Thresholds
+
+# Minimum military strength for a candidate to be a peer rival (50% of own strength, floor 1500)
+arai_rivalry_min_strength = {
+	value = max_military_strength
+	multiply = 0.50
+	min = 1500
+}
+
+# Maximum military strength for a candidate to be a peer rival (200% of own strength)
+arai_rivalry_max_strength = {
+	value = max_military_strength
+	multiply = 2.00
+}
+
+# Power eclipse threshold: if either rival falls below 35% of the other's max military strength, rivalry dissolves
+arai_rivalry_eclipse_min_strength = {
+	value = max_military_strength
+	multiply = 0.35
+}

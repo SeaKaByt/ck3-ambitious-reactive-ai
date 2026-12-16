@@ -1,0 +1,181 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Diplomatic Interaction
+
+arai_propose_historic_reconciliation_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_propose_historic_reconciliation_interaction_desc
+	ai_maybe = yes
+	ai_min_reply_days = 3
+	ai_max_reply_days = 7
+
+	cost = {
+		prestige = 350
+	}
+
+	is_shown = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		NOT = { scope:actor = scope:recipient }
+		scope:actor = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+		}
+		scope:actor = {
+			arai_are_geopolitical_rivals_trigger = { TARGET = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			prestige >= 350
+			NOT = { is_at_war_with = scope:recipient }
+		}
+		scope:recipient = {
+			is_imprisoned = no
+		}
+		custom_tooltip = {
+			text = arai_rivalry_reconcile_10_years_tt
+			OR = {
+				AND = {
+					exists = scope:actor.primary_title.var:arai_geo_rivalry_peace_years
+					scope:actor.primary_title.var:arai_geo_rivalry_peace_years >= 10
+				}
+				AND = {
+					exists = scope:recipient.primary_title.var:arai_geo_rivalry_peace_years
+					scope:recipient.primary_title.var:arai_geo_rivalry_peace_years >= 10
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor.primary_title = { save_scope_as = self_title }
+		scope:recipient.primary_title = { save_scope_as = rival_title }
+		arai_dissolve_geopolitical_rivalry_effect = yes
+
+		scope:actor = {
+			add_opinion = {
+				target = scope:recipient
+				modifier = arai_historic_reconciliation_opinion
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = arai_historic_reconciliation_opinion
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -25
+
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+
+		modifier = {
+			add = 20
+			scope:recipient = {
+				OR = {
+					has_trait = forgiving
+					has_trait = just
+					has_trait = diplomat
+				}
+			}
+			desc = AI_PERSONALITY_REASON
+		}
+
+		modifier = {
+			add = 15
+			scope:recipient = {
+				diplomacy >= 15
+			}
+			desc = AI_DIPLOMACY_REASON
+		}
+
+		modifier = {
+			add = 15
+			scope:recipient = {
+				opinion = { target = scope:actor value >= 0 }
+			}
+			desc = AI_OPINION_REASON
+		}
+
+		modifier = {
+			add = 20
+			OR = {
+				AND = {
+					exists = scope:actor.primary_title.var:arai_geo_rivalry_peace_years
+					scope:actor.primary_title.var:arai_geo_rivalry_peace_years >= 20
+				}
+				AND = {
+					exists = scope:recipient.primary_title.var:arai_geo_rivalry_peace_years
+					scope:recipient.primary_title.var:arai_geo_rivalry_peace_years >= 20
+				}
+			}
+			desc = arai_rivalry_long_peace_reason
+		}
+
+		modifier = {
+			add = -30
+			scope:recipient = {
+				OR = {
+					has_trait = vengeful
+					has_trait = wrathful
+					has_trait = ambitious
+				}
+			}
+			desc = AI_PERSONALITY_REASON
+		}
+
+		modifier = {
+			add = -25
+			scope:recipient = {
+				has_relation_rival = scope:actor
+			}
+			desc = AI_RIVAL_REASON
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+	}
+
+	ai_potential = {
+		is_adult = yes
+		is_independent_ruler = yes
+		prestige >= 500
+		exists = primary_title.var:arai_geo_rival_title
+		OR = {
+			has_trait = forgiving
+			has_trait = just
+			has_trait = diplomat
+		}
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 60
+		kingdom = 36
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 25
+			exists = scope:actor.primary_title.var:arai_geo_rivalry_peace_years
+			scope:actor.primary_title.var:arai_geo_rivalry_peace_years >= 15
+		}
+	}
+}

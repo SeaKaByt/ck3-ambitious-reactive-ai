@@ -1,0 +1,76 @@
+﻿# Realpolitik AI v0.7.0-beta - Player Anti-Hegemon Coalition Diplomatic Interactions
+
+arai_join_coalition_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_join_coalition_interaction_desc
+	auto_accept = yes
+	use_diplomatic_range = yes
+	ignores_pending_interaction_block = yes
+
+	is_shown = {
+		has_game_rule = arai_threat_coalition_on
+		scope:actor = {
+			is_ai = no
+			is_independent_ruler = yes
+			is_landed = yes
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_independent_ruler = yes
+			exists = var:arai_active_coalition_situation
+		}
+		NOT = { scope:actor = scope:recipient }
+		NOT = {
+			scope:recipient.var:arai_active_coalition_situation = {
+				is_manual_participant = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			NOT = { is_allied_to = scope:recipient }
+			NOT = { has_truce = scope:recipient }
+			NOT = { is_at_war_with = scope:recipient }
+		}
+	}
+
+	on_accept = {
+		scope:recipient.var:arai_active_coalition_situation = {
+			add_manual_participant = scope:actor
+			arai_check_coalition_rivalry_reconciliation_effect = yes
+		}
+		custom_tooltip = arai_join_coalition_interaction_tt
+	}
+}
+
+arai_leave_coalition_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_leave_coalition_interaction_desc
+	auto_accept = yes
+	use_diplomatic_range = no
+
+	is_shown = {
+		scope:actor = { is_ai = no }
+		scope:recipient = { exists = var:arai_active_coalition_situation }
+		scope:recipient.var:arai_active_coalition_situation = {
+			is_manual_participant = scope:actor
+		}
+		NOT = { scope:actor = scope:recipient }
+		NOT = { scope:actor = { is_allied_to = scope:recipient } }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { is_at_war_with = scope:recipient }
+		}
+	}
+
+	on_accept = {
+		scope:recipient.var:arai_active_coalition_situation = {
+			remove_manual_participant = scope:actor
+		}
+		custom_tooltip = arai_leave_coalition_interaction_tt
+	}
+}

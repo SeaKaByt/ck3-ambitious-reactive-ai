@@ -1,0 +1,27 @@
+﻿l_english:
+ # Modifiers
+ arai_agenda_consolidator:0 "Grand Ambition: Consolidator"
+ arai_agenda_consolidator_desc:0 "This ruler has committed to a multi-year campaign of conquest and consolidation against a chosen rival."
+ arai_agenda_puppeteer:0 "Grand Ambition: Dynastic Puppeteer"
+ arai_agenda_puppeteer_desc:0 "This ruler is weaving a long-term web of dynastic marriages, hooks, and covert schemes against a rival house."
+ arai_agenda_coalition_architect:0 "Grand Ambition: Coalition Architect"
+ arai_agenda_coalition_architect_desc:0 "This ruler is actively forging diplomatic solidarity and counter-armaments against an overbearing hegemon."
+ arai_ambition_disrupted:0 "Ambition Network Disrupted"
+ arai_ambition_disrupted_desc:0 "Foreign counter-intelligence has exposed key agents, forcing this ruler to pause aggressive preparations."
+ arai_fortified_against_ambition:0 "Prepared Against Foreign Ambition"
+ arai_fortified_against_ambition_desc:0 "Border garrisons and palace guards have been placed on high alert following spymaster warnings."
+
+ # Story Cycle
+ story_arai_grand_ambition:0 "Grand Ambition"
+
+ # Marriage Reason
+ arai_ambition_marriage_reason:0 "Strategic Grand Ambition: $VALUE|=+0$"
+
+ # Spymaster Intel Leak Event
+ arai_ambition.0001.t:0 "Spymaster Intercepts Foreign Grand Ambition"
+ arai_ambition.0001.desc.consolidator:0 "Your Spymaster has uncovered dispatches revealing that [arai_plotter.GetTitledFirstName] of [arai_plotter.GetPrimaryTitle.GetNameNoTier] has spent months marshaling troops and logistics for a sustained war of conquest specifically aimed at your realm."
+ arai_ambition.0001.desc.puppeteer:0 "Your Spymaster has intercepted coded letters showing that [arai_plotter.GetTitledFirstName] of [arai_plotter.GetPrimaryTitle.GetNameNoTier] is executing a patient dynastic scheme—combining marriage traps, fabricated leverage, and covert intrigue—targeted directly at your house."
+ arai_ambition.0001.desc.coalition_architect:0 "Your Spymaster reports that [arai_plotter.GetTitledFirstName] of [arai_plotter.GetPrimaryTitle.GetNameNoTier] is spearheading a multi-year diplomatic effort to rally neighboring rulers and counter-armaments to contain your expansion."
+ arai_ambition.0001.a:0 "Spend gold to expose and disrupt their agents."
+ arai_ambition.0001.b:0 "Fortify our garrisons and prepare for trouble."
+ arai_ambition.0001.c:0 "Idle court rumors—ignore them."

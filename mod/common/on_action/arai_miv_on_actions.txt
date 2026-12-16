@@ -1,0 +1,58 @@
+﻿# Ambitious & Reactive AI v0.3.0 - MIV Soft-Integration Yearly Pulse
+# Additive hook into yearly_playable_pulse (ZERO vanilla file overwrites).
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_miv_bridge_pulse
+	}
+}
+
+arai_on_yearly_miv_bridge_pulse = {
+	trigger = {
+		has_game_rule = arai_miv_bridge_on
+		is_alive = yes
+		is_landed = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_county
+	}
+
+	effect = {
+		# A. Paper-Tiger Detection & Liege Self-Defense + Opportunistic Neighbor Reaction
+		if = {
+			limit = { highest_held_title_tier >= tier_duchy }
+			arai_miv_paper_tiger_effect = yes
+		}
+
+		# B. Fifth-Column Funding (AI only)
+		if = {
+			limit = {
+				is_ai = yes
+				is_adult = yes
+				is_imprisoned = no
+				gold >= 300
+				OR = {
+					intrigue >= 10
+					has_trait = deceitful
+					has_trait = ambitious
+					any_character_situation = {
+						situation_type = arai_coalition_crisis
+					}
+				}
+			}
+			arai_miv_fifth_column_effect = yes
+		}
+
+		# C. Liege Internal Stabilization (AI only)
+		if = {
+			limit = {
+				is_ai = yes
+				is_adult = yes
+				is_imprisoned = no
+				has_character_modifier = arai_miv_fractured_vassals
+				gold >= 200
+				NOT = { has_variable = arai_liege_stabilize_cooldown }
+			}
+			arai_miv_liege_stabilization_effect = yes
+		}
+	}
+}

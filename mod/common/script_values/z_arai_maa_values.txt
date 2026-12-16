@@ -65,6 +65,40 @@ counter_synergy_ai_weight_pikemen = {
 			add = 35
 		}
 	}
+	# ARAI v0.4.0: Grand Ambitions Target MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_grand_ambitions_on
+			exists = var:arai_ambition_target
+			var:arai_ambition_target = {
+				is_alive = yes
+				OR = {
+					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+					number_maa_regiments_of_base_type = { type = light_cavalry value >= 2 }
+					number_maa_regiments_of_base_type = { type = camel_cavalry value >= 2 }
+					number_maa_regiments_of_base_type = { type = elephant_cavalry value >= 1 }
+				}
+			}
+		}
+		add = 75
+	}
+	# ARAI v0.7.0: Geopolitical Rival MaA Countering (active even in peacetime)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = primary_title.var:arai_geo_rival_title.holder
+			primary_title.var:arai_geo_rival_title.holder = {
+				is_alive = yes
+				OR = {
+					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+					number_maa_regiments_of_base_type = { type = light_cavalry value >= 2 }
+					number_maa_regiments_of_base_type = { type = camel_cavalry value >= 2 }
+					number_maa_regiments_of_base_type = { type = elephant_cavalry value >= 1 }
+				}
+			}
+		}
+		add = 65
+	}
 }
 
 counter_synergy_ai_weight_archers = {
@@ -117,6 +151,36 @@ counter_synergy_ai_weight_archers = {
 			add = 85
 		}
 	}
+	# ARAI v0.4.0: Grand Ambitions Target MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_grand_ambitions_on
+			exists = var:arai_ambition_target
+			var:arai_ambition_target = {
+				is_alive = yes
+				OR = {
+					number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+					number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+				}
+			}
+		}
+		add = 75
+	}
+	# ARAI v0.7.0: Geopolitical Rival MaA Countering (active even in peacetime)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = primary_title.var:arai_geo_rival_title.holder
+			primary_title.var:arai_geo_rival_title.holder = {
+				is_alive = yes
+				OR = {
+					number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+					number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+				}
+			}
+		}
+		add = 65
+	}
 }
 
 counter_synergy_ai_weight_crossbowmen = {
@@ -156,6 +220,36 @@ counter_synergy_ai_weight_crossbowmen = {
 			}
 			add = 95
 		}
+	}
+	# ARAI v0.4.0: Grand Ambitions Target MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_grand_ambitions_on
+			exists = var:arai_ambition_target
+			var:arai_ambition_target = {
+				is_alive = yes
+				OR = {
+					number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+				}
+			}
+		}
+		add = 75
+	}
+	# ARAI v0.7.0: Geopolitical Rival MaA Countering (active even in peacetime)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = primary_title.var:arai_geo_rival_title.holder
+			primary_title.var:arai_geo_rival_title.holder = {
+				is_alive = yes
+				OR = {
+					number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+				}
+			}
+		}
+		add = 65
 	}
 }
 
@@ -203,6 +297,30 @@ counter_synergy_ai_weight_heavy_infantry = {
 			add = 90
 		}
 	}
+	# ARAI v0.4.0: Grand Ambitions Target MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_grand_ambitions_on
+			exists = var:arai_ambition_target
+			var:arai_ambition_target = {
+				is_alive = yes
+				number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+			}
+		}
+		add = 75
+	}
+	# ARAI v0.7.0: Geopolitical Rival MaA Countering (active even in peacetime)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = primary_title.var:arai_geo_rival_title.holder
+			primary_title.var:arai_geo_rival_title.holder = {
+				is_alive = yes
+				number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+			}
+		}
+		add = 65
+	}
 }
 
 counter_synergy_ai_weight_light_cavalry = {
@@ -245,5 +363,29 @@ counter_synergy_ai_weight_light_cavalry = {
 			}
 			add = 90
 		}
+	}
+	# ARAI v0.4.0: Grand Ambitions Target MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_grand_ambitions_on
+			exists = var:arai_ambition_target
+			var:arai_ambition_target = {
+				is_alive = yes
+				number_maa_regiments_of_base_type = { type = archers value >= 2 }
+			}
+		}
+		add = 75
+	}
+	# ARAI v0.7.0: Geopolitical Rival MaA Countering (active even in peacetime)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = primary_title.var:arai_geo_rival_title.holder
+			primary_title.var:arai_geo_rival_title.holder = {
+				is_alive = yes
+				number_maa_regiments_of_base_type = { type = archers value >= 2 }
+			}
+		}
+		add = 65
 	}
 }

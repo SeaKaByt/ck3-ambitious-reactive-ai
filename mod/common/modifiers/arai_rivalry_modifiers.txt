@@ -1,0 +1,44 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Modifiers
+# All _desc tooltips are purely evocative & immersive (no raw stat dumps).
+
+arai_geopolitical_rival_stance = {
+	icon = martial_negative
+	ai_boldness = 10
+	ai_war_chance = 0.15
+}
+
+arai_rivalry_common_foe_pact = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	ai_rationality = 15
+}
+
+arai_historic_reconciliation_modifier = {
+	icon = diplomacy_positive
+	ai_rationality = 5
+}
+
+# v0.7.0-beta Option A: Uneasy Marriage Alliance (contradictory claims / de jure overlap)
+arai_fragile_marriage_alliance = {
+	icon = diplomacy_negative
+	diplomacy = -1
+	ai_greed = 10
+}
+
+# v0.7.0-beta Part 5: Positive Self-Preservation & Balance-of-Power Mindsets
+arai_seeking_defensive_ally = {
+	icon = diplomacy_positive
+	ai_rationality = 10
+}
+
+arai_balance_of_power_patron = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	ai_rationality = 10
+}
+
+arai_common_foe_entente = {
+	icon = diplomacy_positive
+	ai_rationality = 10
+	ai_boldness = 5
+}

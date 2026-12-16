@@ -1,5 +1,7 @@
-﻿# Ambitious & Reactive AI v1.4.1 - Game Rules
-# Dedicated 'arai' category tab so all 9 rules are 1 click away in the Game Rules window!
+﻿# Ambitious & Reactive AI v0.5.0-beta - Game Rules
+# Dedicated 'arai' category tab so all modular rules are 1 click away in the Game Rules window.
+# Each Pre-1.0 pillar (v0.2 Coalition War, v0.3 MIV Bridge, v0.4 Grand Ambitions, v0.5 Unlanded Remake)
+# is isolated behind its own Game Rule for safe testing and fallback.
 
 arai_dynastic_ambition_rule = {
 	categories = { arai }
@@ -26,6 +28,30 @@ arai_threat_coalition_rule = {
 	arai_threat_coalition_off = {}
 }
 
+arai_coalition_war_rule = {
+	categories = { arai }
+	default = arai_coalition_war_on
+
+	arai_coalition_war_on = {}
+	arai_coalition_war_off = {}
+}
+
+arai_miv_bridge_rule = {
+	categories = { arai }
+	default = arai_miv_bridge_on
+
+	arai_miv_bridge_on = {}
+	arai_miv_bridge_off = {}
+}
+
+arai_grand_ambitions_rule = {
+	categories = { arai }
+	default = arai_grand_ambitions_on
+
+	arai_grand_ambitions_on = {}
+	arai_grand_ambitions_off = {}
+}
+
 arai_eugenics_education_rule = {
 	categories = { arai }
 	default = arai_eugenics_education_on
@@ -50,14 +76,6 @@ arai_ally_realism_rule = {
 	arai_ally_realism_off = {}
 }
 
-arai_dynasty_survival_rule = {
-	categories = { arai }
-	default = arai_dynasty_survival_on
-
-	arai_dynasty_survival_on = {}
-	arai_dynasty_survival_off = {}
-}
-
 arai_vassal_politics_rule = {
 	categories = { arai }
 	default = arai_vassal_politics_on
@@ -74,19 +92,18 @@ arai_unlanded_ambition_rule = {
 	arai_unlanded_ambition_off = {}
 }
 
-arai_auto_guardian_player_rule = {
-	categories = { arai }
-	default = arai_auto_guardian_player_non_heir
-
-	arai_auto_guardian_player_non_heir = {}
-	arai_auto_guardian_player_all = {}
-	arai_auto_guardian_player_off = {}
-}
-
 arai_high_value_targets_rule = {
 	categories = { arai }
 	default = arai_high_value_targets_on
 
 	arai_high_value_targets_on = {}
 	arai_high_value_targets_off = {}
+}
+
+arai_geopolitical_rivalry_rule = {
+	categories = { arai }
+	default = arai_geopolitical_rivalry_on
+
+	arai_geopolitical_rivalry_on = {}
+	arai_geopolitical_rivalry_off = {}
 }
