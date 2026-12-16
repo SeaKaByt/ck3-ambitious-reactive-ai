@@ -171,7 +171,10 @@ arai_reconcile_rivals_common_foe_effect = {
 # Situation scope: Check if any two non-hegemon participants in this Coalition Situation are Geopolitical Rivals
 arai_check_coalition_rivalry_reconciliation_effect = {
 	if = {
-		limit = { has_game_rule = arai_geopolitical_rivalry_on }
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = var:arai_situation_hegemon
+		}
 		save_scope_as = arai_coalition_sit_check
 		every_situation_participant = {
 			limit = {

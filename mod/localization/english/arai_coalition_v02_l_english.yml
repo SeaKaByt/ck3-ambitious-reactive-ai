@@ -33,7 +33,7 @@
  arai_join_coalition_interaction:0 "Join Anti-Hegemon Coalition"
  arai_join_coalition_interaction_desc:0 "Join the defensive and punitive coalition formed to contain this conqueror."
  arai_leave_coalition_interaction:0 "Leave Coalition"
- arai_leave_coalition_interaction_desc:0 "Withdraw from the anti-hegemon coalition at a small cost to your prestige."
+ arai_leave_coalition_interaction_desc:0 "Withdraw from the anti-hegemon coalition against this conqueror."
  arai_form_coalition_interaction:0 "Form Anti-Hegemon Coalition"
  arai_form_coalition_interaction_desc:0 "Rally alarmed neighboring rulers into a formal coalition to contain this dangerous conqueror."
  arai_join_coalition_interaction_tt:0 "You join the Anti-Hegemon Coalition against [recipient.GetTitledFirstName]."

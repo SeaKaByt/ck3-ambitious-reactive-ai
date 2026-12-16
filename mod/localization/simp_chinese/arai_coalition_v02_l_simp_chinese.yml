@@ -33,7 +33,7 @@
  arai_join_coalition_interaction:0 "加入反霸權包圍網"
  arai_join_coalition_interaction_desc:0 "加入已成立的防禦與懲罰性包圍網，共同遏制這名征服者。"
  arai_leave_coalition_interaction:0 "退出包圍網"
- arai_leave_coalition_interaction_desc:0 "付出少許威望代價，退出反霸權包圍網。"
+ arai_leave_coalition_interaction_desc:0 "退出針對這名征服者的反霸權包圍網。"
  arai_form_coalition_interaction:0 "組建反霸權包圍網"
  arai_form_coalition_interaction_desc:0 "號召憂心忡忡的鄰國領主組成正式包圍網，遏制這名危險的征服者。"
  arai_join_coalition_interaction_tt:0 "你加入了針對[recipient.GetTitledFirstName]的反霸權包圍網。"
