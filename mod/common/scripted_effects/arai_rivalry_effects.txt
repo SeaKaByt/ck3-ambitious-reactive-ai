@@ -179,18 +179,21 @@ arai_check_coalition_rivalry_reconciliation_effect = {
 				is_landed = yes
 				is_independent_ruler = yes
 				NOT = { scope:arai_coalition_sit_check.var:arai_situation_hegemon ?= this }
+				NOT = { is_allied_to = scope:arai_coalition_sit_check.var:arai_situation_hegemon }
 				exists = primary_title
 				primary_title = { has_variable = arai_geo_rival_title }
 			}
 			save_scope_as = arai_coalition_p1
 			if = {
 				limit = {
+					primary_title = { has_variable = arai_geo_rival_title }
 					primary_title.var:arai_geo_rival_title = { exists = holder }
 					primary_title.var:arai_geo_rival_title.holder = {
 						is_alive = yes
 						is_landed = yes
 						is_independent_ruler = yes
 						NOT = { scope:arai_coalition_sit_check.var:arai_situation_hegemon ?= this }
+						NOT = { is_allied_to = scope:arai_coalition_sit_check.var:arai_situation_hegemon }
 						scope:arai_coalition_sit_check = { is_manual_participant = prev }
 					}
 				}

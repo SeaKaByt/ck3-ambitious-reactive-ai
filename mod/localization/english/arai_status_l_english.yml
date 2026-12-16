@@ -1,5 +1,9 @@
 ﻿l_english:
  # Story Cycle Visualizations
+ story_arai_coalition_tension:0 "Anti-Hegemon Coalition Tension"
+ story_arai_coalition_tension_desc:0 "Tracks the escalating war tension between a rising conqueror and the surrounding anti-hegemon coalition."
+ story_arai_grand_ambition:0 "Grand Ambition"
+ story_arai_grand_ambition_desc:0 "A multi-year geopolitical agenda pursued by a major ruler against a chosen rival."
  ARAI_COALITION_TENSION_STORY_STRING:0 "An anti-hegemon coalition monitors this realm's expansion (Current AE: [Story.GetOwner.MakeScope.Var('arai_ae').GetValue|0] | War Tension: [Story.MakeScope.Var('arai_coalition_tension').GetValue|0]%). Tension rises with high AE and falls during peace."
  ARAI_TENSION_COUNTER_LABEL:0 "Coalition War Tension"
  ARAI_TENSION_MIN_LABEL:0 "0% (Calm)"
@@ -25,7 +29,7 @@
  arai_status.0001.desc.coalition_no_tension:0 "\n\nCoalition Status: Active Coalition against your realm (Defensive posture; War Tension not escalating)."
  arai_status.0001.desc.coalition_none:0 "\n\nCoalition Status: No active coalition targets your realm."
  arai_status.0001.desc.containment_pact:0 "\n• Containment Pact Active: You are currently bound by an anti-aggression containment truce."
- arai_status.0001.desc.rivalry_active:0 "\n• Geopolitical Rival: [ROOT.GetPrimaryTitle.MakeScope.Var('arai_geo_rival_title').Title.GetNameNoTier] ([ROOT.GetPrimaryTitle.MakeScope.Var('arai_geo_rival_title').Title.GetHolder.GetTitledFirstName]) — Continuous Peace: [ROOT.GetPrimaryTitle.MakeScope.Var('arai_geo_rivalry_peace_years').GetValue|0] yrs"
+ arai_status.0001.desc.rivalry_active:0 "\n• Geopolitical Rival: [arai_rival_title.GetNameNoTier] ([arai_rival_holder.GetTitledFirstName]) — Continuous Peace: [ROOT.Var('arai_geo_peace_display').GetValue|0] yrs"
  arai_status.0001.desc.rivalry_none:0 "\n• Geopolitical Rival: None"
  arai_status.0001.desc.miv_loaded:0 "\n\nVassal Intelligence Bridge: More Interactive Vassals (MIV) detected."
  arai_status.0001.desc.miv_standalone:0 "\n\nVassal Intelligence Bridge: Standalone mode (MIV not detected)."
@@ -40,7 +44,7 @@
  arai_status.0002.desc.coalition_tension:0 "\n• Coalition Status: Targeted by an active Coalition — War Tension at [arai_intel_target.MakeScope.Var('arai_coalition_tension_display').GetValue|0]%."
  arai_status.0002.desc.coalition_no_tension:0 "\n• Coalition Status: Targeted by an active Coalition."
  arai_status.0002.desc.paper_tiger:0 "\n• Internal Vulnerability: Neighbors view this realm as a Paper Tiger with fractured vassals."
- arai_status.0002.desc.rivalry_active:0 "\n• Geopolitical Rival: [arai_intel_target.GetPrimaryTitle.MakeScope.Var('arai_geo_rival_title').Title.GetNameNoTier] ([arai_intel_target.GetPrimaryTitle.MakeScope.Var('arai_geo_rival_title').Title.GetHolder.GetTitledFirstName])"
+ arai_status.0002.desc.rivalry_active:0 "\n• Geopolitical Rival: [arai_target_rival_title.GetNameNoTier] ([arai_target_rival_holder.GetTitledFirstName])"
  arai_status.0002.desc.rivalry_none:0 "\n• Geopolitical Rival: None"
  arai_status.0002.desc.ambition_consolidator:0 "\n• Grand Ambition Uncovered: Consolidator — preparing territorial expansion against [arai_intel_target.MakeScope.Var('arai_ambition_target').Char.GetTitledFirstName]."
  arai_status.0002.desc.ambition_puppeteer:0 "\n• Grand Ambition Uncovered: Dynastic Puppeteer — scheming to subvert or destabilize [arai_intel_target.MakeScope.Var('arai_ambition_target').Char.GetTitledFirstName]."

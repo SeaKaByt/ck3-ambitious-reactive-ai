@@ -13,6 +13,31 @@ arai_status.0001 = {
 		animation = personality_rational
 	}
 
+	immediate = {
+		if = {
+			limit = { exists = primary_title.var:arai_geo_rival_title.holder }
+			primary_title.var:arai_geo_rival_title = {
+				save_scope_as = arai_rival_title
+			}
+			primary_title.var:arai_geo_rival_title.holder = {
+				save_scope_as = arai_rival_holder
+			}
+			if = {
+				limit = { primary_title = { has_variable = arai_geo_rivalry_peace_years } }
+				set_variable = {
+					name = arai_geo_peace_display
+					value = primary_title.var:arai_geo_rivalry_peace_years
+				}
+			}
+			else = {
+				set_variable = {
+					name = arai_geo_peace_display
+					value = 0
+				}
+			}
+		}
+	}
+
 	desc = {
 		# Aggressive Expansion
 		triggered_desc = {
@@ -97,6 +122,20 @@ arai_status.0002 = {
 	right_portrait = {
 		character = scope:arai_intel_target
 		animation = personality_bold
+	}
+
+	immediate = {
+		scope:arai_intel_target = {
+			if = {
+				limit = { exists = primary_title.var:arai_geo_rival_title.holder }
+				primary_title.var:arai_geo_rival_title = {
+					save_scope_as = arai_target_rival_title
+				}
+				primary_title.var:arai_geo_rival_title.holder = {
+					save_scope_as = arai_target_rival_holder
+				}
+			}
+		}
 	}
 
 	desc = {

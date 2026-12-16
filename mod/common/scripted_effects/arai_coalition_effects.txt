@@ -70,10 +70,11 @@ arai_sync_ae_modifiers_effect = {
 arai_evaluate_coalition_against_hegemon_effect = {
 	save_scope_as = hegemon
 
-	# 0. Prune invalid/reconciled members from existing coalition Situation & disband if <1 member or AE < 30
+	# 0. Prune invalid/reconciled members from existing coalition Situation, sync Hegemon allies, & disband if <1 hostile member or AE < 30
 	if = {
 		limit = { exists = var:arai_active_coalition_situation }
 		var:arai_active_coalition_situation = {
+			save_scope_as = arai_current_coalition_sit
 			every_situation_participant = {
 				limit = {
 					NOT = { this = scope:hegemon }
@@ -81,15 +82,40 @@ arai_evaluate_coalition_against_hegemon_effect = {
 						is_alive = no
 						is_landed = no
 						is_independent_ruler = no
-						is_allied_to = scope:hegemon
-						has_truce = scope:hegemon
-						opinion = { target = scope:hegemon value >= 25 }
+						AND = {
+							NOT = { is_allied_to = scope:hegemon }
+							OR = {
+								has_truce = scope:hegemon
+								AND = {
+									is_ai = yes
+									opinion = { target = scope:hegemon value >= 25 }
+								}
+							}
+						}
 					}
 				}
 				save_scope_as = arai_pruned_member
 				prev = {
 					remove_manual_participant = scope:arai_pruned_member
 				}
+			}
+		}
+
+		# Sync Hegemon's independent landed allies into hegemon_ally group
+		every_ally = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				NOT = {
+					scope:arai_current_coalition_sit = {
+						is_manual_participant = prev
+					}
+				}
+			}
+			save_scope_as = arai_hegemon_ally
+			scope:arai_current_coalition_sit = {
+				add_manual_participant = scope:arai_hegemon_ally
 			}
 		}
 
@@ -107,6 +133,7 @@ arai_evaluate_coalition_against_hegemon_effect = {
 							any_situation_participant = {
 								is_alive = yes
 								NOT = { this = scope:hegemon }
+								NOT = { is_allied_to = scope:hegemon }
 							}
 						}
 					}
@@ -285,6 +312,19 @@ arai_evaluate_coalition_against_hegemon_effect = {
 							add_manual_participant = scope:arai_founding_member
 						}
 					}
+					scope:hegemon = {
+						every_ally = {
+							limit = {
+								is_alive = yes
+								is_landed = yes
+								is_independent_ruler = yes
+							}
+							save_scope_as = arai_founding_ally
+							scope:formed_coalition_sit = {
+								add_manual_participant = scope:arai_founding_ally
+							}
+						}
+					}
 					arai_check_coalition_rivalry_reconciliation_effect = yes
 				}
 
@@ -315,6 +355,7 @@ arai_evaluate_coalition_against_hegemon_effect = {
 					any_situation_participant = {
 						count >= 2
 						NOT = { this = scope:hegemon }
+						NOT = { is_allied_to = scope:hegemon }
 					}
 				}
 				scope:hegemon = {
@@ -339,6 +380,7 @@ arai_disband_active_coalition_with_truces_effect = {
 				limit = {
 					is_alive = yes
 					NOT = { this = scope:hegemon }
+					NOT = { is_allied_to = scope:hegemon }
 				}
 				add_truce_both_ways = {
 					character = scope:hegemon
@@ -389,7 +431,7 @@ arai_liberate_one_king_vassal_effect = {
 						}
 					}
 				}
-				add = 100
+				add = 250
 			}
 			if = {
 				limit = { NOT = { faith = scope:arai_liberator_liege.faith } }
@@ -442,7 +484,7 @@ arai_liberate_one_duke_vassal_effect = {
 						}
 					}
 				}
-				add = 100
+				add = 250
 			}
 			if = {
 				limit = { NOT = { faith = scope:arai_liberator_liege.faith } }
@@ -494,7 +536,7 @@ arai_liberate_one_count_vassal_effect = {
 						}
 					}
 				}
-				add = 100
+				add = 250
 			}
 			if = {
 				limit = { NOT = { faith = scope:arai_liberator_liege.faith } }
@@ -557,7 +599,7 @@ arai_select_coalition_demands_effect = {
 									}
 								}
 							}
-							add = 100
+							add = 250
 						}
 						if = {
 							limit = { NOT = { faith = scope:hegemon.faith } }
@@ -602,7 +644,7 @@ arai_select_coalition_demands_effect = {
 									}
 								}
 							}
-							add = 100
+							add = 250
 						}
 						if = {
 							limit = { NOT = { faith = scope:hegemon.faith } }
@@ -656,7 +698,7 @@ arai_select_coalition_demands_effect = {
 	}
 }
 
-# Ultimatum Yield Effect (root = hegemon; painful but non-destructive)
+# Ultimatum Yield Effect (root = hegemon; painful, realm-size & non-de-jure scaled, never touches capital/domain)
 arai_execute_coalition_yield_effect = {
 	save_scope_as = hegemon
 	if = {
@@ -673,6 +715,21 @@ arai_execute_coalition_yield_effect = {
 				}
 			}
 			arai_liberate_one_king_vassal_effect = yes
+			if = {
+				limit = {
+					realm_size >= 90
+					any_vassal = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { this = scope:hegemon }
+						highest_held_title_tier = tier_duchy
+						NOT = { capital_county ?= scope:hegemon.capital_county }
+						NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
+						NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
+					}
+				}
+				arai_liberate_one_duke_vassal_effect = yes
+			}
 		}
 		else_if = {
 			limit = {
@@ -686,12 +743,28 @@ arai_execute_coalition_yield_effect = {
 					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
 				}
 			}
-			arai_liberate_one_duke_vassal_effect = yes
-			arai_liberate_one_duke_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 70 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
 		}
 		else = {
-			arai_liberate_one_count_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 70 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
 		}
 		add_prestige = -750
 	}
@@ -709,13 +782,40 @@ arai_execute_coalition_yield_effect = {
 					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
 				}
 			}
-			arai_liberate_one_duke_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else_if = {
+				limit = { realm_size >= 45 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+			}
 		}
 		else = {
-			arai_liberate_one_count_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 60 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
 		}
-		add_prestige = -500
+		if = {
+			limit = { realm_size >= 60 }
+			add_prestige = -650
+		}
+		else = {
+			add_prestige = -500
+		}
 	}
 	else = {
 		arai_liberate_one_count_vassal_effect = yes
@@ -754,7 +854,7 @@ arai_execute_coalition_yield_effect = {
 	arai_disband_active_coalition_with_truces_effect = yes
 }
 
-# Punitive War Defeat Effect (root = hegemon; noticeably harsher than yielding)
+# Punitive War Defeat Effect (root = hegemon; noticeably harsher than yielding, realm-size & non-de-jure scaled)
 arai_execute_coalition_war_defeat_effect = {
 	save_scope_as = hegemon
 	if = {
@@ -786,7 +886,14 @@ arai_execute_coalition_war_defeat_effect = {
 				}
 			}
 			arai_liberate_one_king_vassal_effect = yes
-			arai_liberate_one_duke_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 70 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+			}
 		}
 		else_if = {
 			limit = {
@@ -800,14 +907,32 @@ arai_execute_coalition_war_defeat_effect = {
 					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
 				}
 			}
-			arai_liberate_one_duke_vassal_effect = yes
-			arai_liberate_one_duke_vassal_effect = yes
-			arai_liberate_one_duke_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
 		}
 		else = {
-			arai_liberate_one_count_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
 		}
 		add_prestige = -1000
 	}
@@ -823,31 +948,39 @@ arai_execute_coalition_war_defeat_effect = {
 					NOT = { capital_county ?= scope:hegemon.capital_county }
 					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
 					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
-					count >= 2
 				}
 			}
-			arai_liberate_one_duke_vassal_effect = yes
-			arai_liberate_one_duke_vassal_effect = yes
-		}
-		else_if = {
-			limit = {
-				any_vassal = {
-					is_alive = yes
-					is_landed = yes
-					NOT = { this = scope:hegemon }
-					highest_held_title_tier = tier_duchy
-					NOT = { capital_county ?= scope:hegemon.capital_county }
-					NOT = { capital_county.duchy ?= scope:hegemon.capital_county.duchy }
-					NOT = { primary_title ?= scope:hegemon.capital_county.duchy }
-				}
+			if = {
+				limit = { realm_size >= 80 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
 			}
-			arai_liberate_one_duke_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
+			else_if = {
+				limit = { realm_size >= 45 }
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_duke_vassal_effect = yes
+				arai_liberate_one_duke_vassal_effect = yes
+			}
 		}
 		else = {
-			arai_liberate_one_count_vassal_effect = yes
-			arai_liberate_one_count_vassal_effect = yes
+			if = {
+				limit = { realm_size >= 60 }
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
+			else = {
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+				arai_liberate_one_count_vassal_effect = yes
+			}
 		}
 		add_prestige = -750
 	}

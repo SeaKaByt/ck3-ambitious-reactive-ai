@@ -157,6 +157,15 @@ arai_propose_historic_reconciliation_interaction = {
 		}
 	}
 
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 60
+		kingdom = 36
+		empire = 24
+		hegemony = 24
+	}
+
 	ai_will_do = {
 		base = 0
 		modifier = {

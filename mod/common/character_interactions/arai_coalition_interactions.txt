@@ -1,172 +1,29 @@
-﻿# Ambitious & Reactive AI v0.2.0 - Two-Way Player Coalition Diplomatic Interactions
+﻿# Realpolitik AI v0.7.0-beta - Player Anti-Hegemon Coalition Diplomatic Interactions
 
 arai_join_coalition_interaction = {
 	category = interaction_category_diplomacy
 	desc = arai_join_coalition_interaction_desc
 	auto_accept = yes
+	use_diplomatic_range = yes
+	ignores_pending_interaction_block = yes
 
 	is_shown = {
 		has_game_rule = arai_threat_coalition_on
 		scope:actor = {
 			is_ai = no
 			is_independent_ruler = yes
-		}
-		NOT = { scope:actor = scope:recipient }
-		OR = {
-			scope:recipient = {
-				exists = var:arai_active_coalition_situation
-				NOT = {
-					var:arai_active_coalition_situation = {
-						is_manual_participant = scope:actor
-					}
-				}
-			}
-			scope:recipient = {
-				any_character_situation = {
-					situation_type = arai_coalition_crisis
-					NOT = { var:arai_situation_hegemon ?= scope:recipient }
-					NOT = { var:arai_situation_hegemon ?= scope:actor }
-					NOT = { is_manual_participant = scope:actor }
-				}
-			}
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		scope:actor = {
-			is_imprisoned = no
-		}
-		trigger_if = {
-			limit = { scope:recipient = { exists = var:arai_active_coalition_situation } }
-			scope:actor = {
-				NOT = { is_allied_to = scope:recipient }
-				NOT = { has_truce = scope:recipient }
-			}
-		}
-		trigger_else = {
-			scope:recipient = {
-				any_character_situation = {
-					situation_type = arai_coalition_crisis
-					exists = var:arai_situation_hegemon
-					NOT = { var:arai_situation_hegemon = scope:actor }
-					var:arai_situation_hegemon = {
-						NOT = { is_allied_to = scope:actor }
-						NOT = { has_truce = scope:actor }
-					}
-				}
-			}
-		}
-	}
-
-	on_accept = {
-		if = {
-			limit = { scope:recipient = { exists = var:arai_active_coalition_situation } }
-			scope:recipient.var:arai_active_coalition_situation = {
-				add_manual_participant = scope:actor
-				arai_check_coalition_rivalry_reconciliation_effect = yes
-			}
-		}
-		else = {
-			scope:recipient = {
-				random_character_situation = {
-					limit = {
-						situation_type = arai_coalition_crisis
-						NOT = { var:arai_situation_hegemon ?= scope:recipient }
-						NOT = { var:arai_situation_hegemon ?= scope:actor }
-					}
-					add_manual_participant = scope:actor
-					arai_check_coalition_rivalry_reconciliation_effect = yes
-				}
-			}
-		}
-	}
-
-	ai_will_do = {
-		base = 0
-	}
-}
-
-arai_leave_coalition_interaction = {
-	category = interaction_category_diplomacy
-	desc = arai_leave_coalition_interaction_desc
-	auto_accept = yes
-
-	is_shown = {
-		scope:actor = {
-			is_ai = no
-			any_character_situation = {
-				situation_type = arai_coalition_crisis
-				NOT = { var:arai_situation_hegemon ?= scope:actor }
-			}
-		}
-		OR = {
-			scope:recipient = scope:actor
-			scope:recipient = {
-				exists = var:arai_active_coalition_situation
-				var:arai_active_coalition_situation = {
-					is_manual_participant = scope:actor
-				}
-			}
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		scope:actor = {
-			is_imprisoned = no
-		}
-	}
-
-	on_accept = {
-		scope:actor = {
-			add_prestige = -50
-		}
-		if = {
-			limit = {
-				scope:recipient = { exists = var:arai_active_coalition_situation }
-			}
-			scope:recipient.var:arai_active_coalition_situation = {
-				remove_manual_participant = scope:actor
-			}
-		}
-		else = {
-			scope:actor = {
-				every_character_situation = {
-					limit = {
-						situation_type = arai_coalition_crisis
-						NOT = { var:arai_situation_hegemon ?= scope:actor }
-					}
-					remove_manual_participant = scope:actor
-				}
-			}
-		}
-	}
-
-	ai_will_do = {
-		base = 0
-	}
-}
-
-arai_form_coalition_interaction = {
-	category = interaction_category_hostile
-	desc = arai_form_coalition_interaction_desc
-	auto_accept = yes
-
-	is_shown = {
-		has_game_rule = arai_threat_coalition_on
-		scope:actor = {
-			is_ai = no
-			is_independent_ruler = yes
+			is_landed = yes
 		}
 		scope:recipient = {
 			is_alive = yes
-			is_landed = yes
 			is_independent_ruler = yes
-			highest_held_title_tier >= tier_kingdom
-			realm_size >= 20
-			has_variable = arai_ae
-			var:arai_ae >= 50
-			NOT = { exists = var:arai_active_coalition_situation }
-			NOT = { this = scope:actor }
+			exists = var:arai_active_coalition_situation
+		}
+		NOT = { scope:actor = scope:recipient }
+		NOT = {
+			scope:recipient.var:arai_active_coalition_situation = {
+				is_manual_participant = scope:actor
+			}
 		}
 	}
 
@@ -175,79 +32,45 @@ arai_form_coalition_interaction = {
 			is_imprisoned = no
 			NOT = { is_allied_to = scope:recipient }
 			NOT = { has_truce = scope:recipient }
-		}
-		scope:recipient = {
-			any_neighboring_and_across_water_top_liege_realm_owner = {
-				is_ai = yes
-				is_alive = yes
-				is_landed = yes
-				is_independent_ruler = yes
-				is_imprisoned = no
-				NOT = { this = scope:recipient }
-				NOT = { is_allied_to = scope:recipient }
-				NOT = { has_truce = scope:recipient }
-				opinion = { target = scope:recipient value < 0 }
-			}
+			NOT = { is_at_war_with = scope:recipient }
 		}
 	}
 
 	on_accept = {
-		scope:recipient = { save_scope_as = hegemon }
-		start_situation = {
-			type = arai_coalition_crisis
-			save_scope_as = formed_coalition_sit
+		scope:recipient.var:arai_active_coalition_situation = {
+			add_manual_participant = scope:actor
+			arai_check_coalition_rivalry_reconciliation_effect = yes
 		}
-		if = {
-			limit = { exists = scope:formed_coalition_sit }
-			scope:formed_coalition_sit = {
-				set_situation_center_province = scope:hegemon.capital_province
-				set_variable = {
-					name = arai_situation_hegemon
-					value = scope:hegemon
-				}
-				add_manual_participant = scope:hegemon
-				add_manual_participant = scope:actor
-			}
-			scope:hegemon = {
-				set_variable = {
-					name = arai_active_coalition_situation
-					value = scope:formed_coalition_sit
-				}
-				arai_evaluate_coalition_against_hegemon_effect = yes
-			}
-		}
-	}
-
-	ai_will_do = {
-		base = 0
+		custom_tooltip = arai_join_coalition_interaction_tt
 	}
 }
 
-arai_inspect_ruler_intel_interaction = {
+arai_leave_coalition_interaction = {
 	category = interaction_category_diplomacy
-	desc = arai_inspect_ruler_intel_interaction_desc
+	desc = arai_leave_coalition_interaction_desc
 	auto_accept = yes
+	use_diplomatic_range = no
 
 	is_shown = {
 		scope:actor = { is_ai = no }
+		scope:recipient = { exists = var:arai_active_coalition_situation }
+		scope:recipient.var:arai_active_coalition_situation = {
+			is_manual_participant = scope:actor
+		}
 		NOT = { scope:actor = scope:recipient }
-		scope:recipient = {
-			is_landed = yes
-			OR = {
-				has_variable = arai_ae
-				exists = var:arai_active_coalition_situation
-				has_variable = arai_ambition_target
-				has_character_modifier = arai_miv_fractured_vassals
-			}
+		NOT = { scope:actor = { is_allied_to = scope:recipient } }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { is_at_war_with = scope:recipient }
 		}
 	}
 
 	on_accept = {
-		scope:recipient = { save_scope_as = arai_intel_target }
-		scope:actor = { trigger_event = arai_status.0002 }
-	}
-
-	ai_will_do = {
-		base = 0
+		scope:recipient.var:arai_active_coalition_situation = {
+			remove_manual_participant = scope:actor
+		}
+		custom_tooltip = arai_leave_coalition_interaction_tt
 	}
 }

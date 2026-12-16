@@ -3,19 +3,34 @@
 arai_coalition_crisis = {
 	is_unique = no
 	situation_group_type = minor
-	gui_window_name = "window_situation"
+	map_mode = participant_groups
+	gui_window_name = "window_arai_coalition_situation"
 	gui_participation_window_name = "window_situation_participation"
 	illustration = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
 
 	sub_regions = {
 		coalition_theater = {
 			icon = "gfx/interface/icons/situation_types/arai_coalition_crisis.dds"
+			geographical_regions = {
+				world_europe
+				world_africa
+				world_middle_east
+				world_asia_minor
+				world_steppe
+				world_india
+				world_tibet
+				world_burma
+				world_asia
+				world_siberia
+			}
 		}
 	}
 
 	participant_groups = {
 		hegemon_target = {
 			icon = "gfx/interface/icons/flat_icons/county_crown.dds"
+			auto_add_rulers = no
+			auto_add_landless_rulers = no
 			require_realm_in_sub_region = no
 			is_character_valid = {
 				scope:situation = {
@@ -27,13 +42,32 @@ arai_coalition_crisis = {
 			map_color = rgb{ 210 45 45 }
 		}
 
+		hegemon_ally = {
+			icon = "gfx/interface/icons/flat_icons/relation.dds"
+			auto_add_rulers = no
+			auto_add_landless_rulers = no
+			require_realm_in_sub_region = no
+			is_character_valid = {
+				scope:situation = {
+					is_manual_participant = root
+					has_variable = arai_situation_hegemon
+					NOT = { var:arai_situation_hegemon ?= root }
+					var:arai_situation_hegemon ?= { is_allied_to = root }
+				}
+			}
+			map_color = rgb{ 235 170 40 }
+		}
+
 		coalition_member = {
 			icon = "gfx/interface/icons/flat_icons/army.dds"
+			auto_add_rulers = no
+			auto_add_landless_rulers = no
 			require_realm_in_sub_region = no
 			is_character_valid = {
 				scope:situation = {
 					is_manual_participant = root
 					NOT = { var:arai_situation_hegemon ?= root }
+					NOT = { var:arai_situation_hegemon ?= { is_allied_to = root } }
 				}
 			}
 			map_color = rgb{ 55 130 225 }
@@ -51,6 +85,35 @@ arai_coalition_crisis = {
 				phase_coalition_mobilization = {
 					takeover_type = points
 					takeover_points = 100
+					catalysts = {
+						catalyst_arai_tension_tick_small = 15
+						catalyst_arai_tension_tick_medium = 25
+						catalyst_arai_tension_tick_large = 35
+						catalyst_arai_tension_cool = -20
+					}
+				}
+			}
+			modifier_sets = {
+				arai_coalition_alert_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					hegemon_target = {
+						character_modifier = {
+							diplomacy = -1
+							different_culture_opinion = -5
+							different_faith_opinion = -5
+						}
+					}
+					hegemon_ally = {
+						character_modifier = {
+							different_culture_opinion = -5
+						}
+					}
+					coalition_member = {
+						character_modifier = {
+							defender_advantage = 3
+							army_maintenance_mult = -0.05
+						}
+					}
 				}
 			}
 		}
@@ -63,6 +126,38 @@ arai_coalition_crisis = {
 				phase_coalition_ultimatum = {
 					takeover_type = points
 					takeover_points = 100
+					catalysts = {
+						catalyst_arai_tension_tick_small = 15
+						catalyst_arai_tension_tick_medium = 25
+						catalyst_arai_tension_tick_large = 35
+						catalyst_arai_tension_cool = -20
+					}
+				}
+			}
+			modifier_sets = {
+				arai_coalition_mobilization_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					hegemon_target = {
+						character_modifier = {
+							diplomacy = -2
+							general_opinion = -5
+							monthly_prestige_gain_mult = -0.10
+							army_maintenance_mult = 0.05
+						}
+					}
+					hegemon_ally = {
+						character_modifier = {
+							levy_reinforcement_rate = 0.10
+							army_maintenance_mult = -0.05
+						}
+					}
+					coalition_member = {
+						character_modifier = {
+							defender_advantage = 5
+							army_maintenance_mult = -0.10
+							levy_reinforcement_rate = 0.15
+						}
+					}
 				}
 			}
 		}
@@ -71,6 +166,33 @@ arai_coalition_crisis = {
 			icon = "gfx/interface/icons/flat_icons/declare_war.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/battlefield.dds"
 			max_duration = { years = 25 }
+			modifier_sets = {
+				arai_coalition_ultimatum_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					hegemon_target = {
+						character_modifier = {
+							diplomacy = -3
+							general_opinion = -10
+							monthly_prestige_gain_mult = -0.15
+							army_maintenance_mult = 0.10
+						}
+					}
+					hegemon_ally = {
+						character_modifier = {
+							levy_reinforcement_rate = 0.15
+							advantage = 2
+						}
+					}
+					coalition_member = {
+						character_modifier = {
+							advantage = 3
+							defender_advantage = 5
+							army_maintenance_mult = -0.15
+							levy_reinforcement_rate = 0.20
+						}
+					}
+				}
+			}
 		}
 	}
 }

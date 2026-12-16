@@ -386,6 +386,7 @@ arai_on_war_started_coalition_defense = {
 			is_manual_participant = scope:defender
 		}
 		NOT = { scope:defender = scope:attacker }
+		NOT = { scope:defender = { is_allied_to = scope:attacker } }
 	}
 
 	effect = {

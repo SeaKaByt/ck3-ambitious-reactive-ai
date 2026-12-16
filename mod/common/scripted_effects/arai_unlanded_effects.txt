@@ -310,7 +310,7 @@ arai_ep3_adventurer_ai_progression_effect = {
 					is_landed = yes
 					is_independent_ruler = yes
 					is_theocratic_lessee = no
-					is_head_of_faith = no
+					NOT = { any_held_title = { is_head_of_faith = yes } }
 					NOT = { this = scope:arai_current_host_realm }
 					NOT = { is_allied_to = root }
 					NOT = { has_truce = root }
@@ -394,7 +394,7 @@ arai_ep3_adventurer_ai_progression_effect = {
 					is_landed = yes
 					is_independent_ruler = yes
 					is_theocratic_lessee = no
-					is_head_of_faith = no
+					NOT = { any_held_title = { is_head_of_faith = yes } }
 					NOT = { is_allied_to = root }
 					NOT = { has_truce = root }
 					NOT = { is_at_war_with = root }

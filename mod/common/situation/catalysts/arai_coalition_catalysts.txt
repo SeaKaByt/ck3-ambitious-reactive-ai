@@ -1,0 +1,6 @@
+﻿# Realpolitik AI v0.7.0-beta - Anti-Hegemon Coalition Situation Catalysts
+
+catalyst_arai_tension_tick_small = {}
+catalyst_arai_tension_tick_medium = {}
+catalyst_arai_tension_tick_large = {}
+catalyst_arai_tension_cool = {}

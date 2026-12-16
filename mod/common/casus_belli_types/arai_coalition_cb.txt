@@ -20,6 +20,7 @@ arai_coalition_punitive_war = {
 			is_manual_participant = scope:attacker
 		}
 		NOT = { this = scope:attacker }
+		NOT = { is_allied_to = scope:attacker }
 	}
 
 	valid_to_start = {
