@@ -333,6 +333,7 @@ arai_ep3_adventurer_ai_progression_effect = {
 				}
 				order_by = current_military_strength
 				max = 1
+				check_range_bounds = no
 				save_scope_as = arai_prey_realm
 			}
 		}
