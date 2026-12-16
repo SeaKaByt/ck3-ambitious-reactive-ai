@@ -23,12 +23,14 @@
 
 | File (under `common/`, `events/`, or `localization/`) | Responsibility |
 | --- | --- |
-| `confederation_types/arai_coalition_confederation.txt` | Native CK3 `1.21` defensive Confederation (`arai_coalition`): validity, truce/opinion rules, `member_would_join_war`, alerts |
-| `situations/arai_coalition_situation.txt` | Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`): `window_situation` HUD, map colors, Escalation Catalyst |
+| `confederation_types/arai_coalition_confederation.txt` | **Deprecated / disabled** (commented out in `0.7.0-beta`; replaced by native `arai_coalition_crisis` Situation) |
+| `situation/situations/arai_coalition_crisis.txt` | Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`): Red Hegemon / Gold Hegemon Allies / Blue Coalition Members, `map_mode = participant_groups`, 3-phase `modifier_sets`, catalysts |
+| `situation/catalysts/arai_coalition_catalysts.txt` | Native Situation catalysts driving `arai_coalition_crisis` phase progression |
+| `gui/window_arai_coalition_situation.gui` | Dedicated Situation window (auto `SetMapMode('situation')` on show / `'realms'` on hide, zero vanilla GUI overwrite) |
 | `story_cycles/arai_coalition_tension_story.txt` | Native Story Cycle tracking `arai_coalition_tension` (0–100), Tension 50/75 warnings, and 100% Coalition Ultimatum trigger |
 | `story_cycles/arai_grand_ambition_story.txt` | Native Story Cycle for stateful multi-year AI Grand Ambitions (Consolidator, Dynastic Puppeteer, Coalition Architect) |
 | `casus_belli_types/arai_coalition_cb.txt` | `arai_coalition_punitive_war` multi-member Punitive Coalition War CB + 4-tier liberation settlement |
-| `character_interactions/arai_coalition_interactions.txt` | Two-way player coalition interactions (`join`, `leave`, `form` Anti-Hegemon Coalition) |
+| `character_interactions/arai_coalition_interactions.txt` | Two-way player coalition interactions (`arai_join_coalition_interaction`, `arai_leave_coalition_interaction`) |
 | `character_interactions/arai_status_interactions.txt` | Right-click Foreign Intelligence Brief interaction to inspect any ruler's AE, Tension, Grand Ambition, or Paper-Tiger state |
 | `decisions/arai_status_decisions.txt` | Zero-cost Strategic Intelligence Decision for on-demand player inspection of AE, Coalition Tension, and active threats |
 | `on_action/arai_war_coalition_on_actions.txt` | `on_war_won_attacker` per-county AE gain + neighbor opinion + recent conquest tagging; `on_death` 50% AE inheritance |
@@ -107,3 +109,15 @@
    robocopy "$m\localization" "$r\mod\localization" /MIR /NFL /NDL /NJH /NJS | Out-Null
    Copy-Item "$m\descriptor.mod" "$r\mod\descriptor.mod" -Force
    ```
+
+---
+
+## 5. CK3 `1.21` Engine Gotchas (Verified)
+
+- `is_head_of_faith` is a `landed_title` trigger, NOT `character` (use `NOT = { any_held_title = { is_head_of_faith = yes } }`).
+- Never use `ROOT.GetPrimaryTitle.MakeScope.Var(...)` in localization — save title/character scopes and display vars in event `immediate = { ... }`.
+- `story_owner` only resolves inside story scope — save to a scope (`save_scope_as`) before entering `any_situation_participant` or nested character loops.
+- `ai_potential` on `character_interaction` requires `ai_frequency` or `ai_frequency_by_tier`.
+- Dynamic `is_unique = no` Situations need `auto_add_rulers = no`, `auto_add_landless_rulers = no`, `geographical_regions`, and a dedicated `gui/window_*.gui` (copying ONLY lines 1–734 of `window_situation.gui`, stopping before `types Situation`) with `SetMapMode('situation')` on `_show` to auto-paint participant group colors.
+- Always check `has_variable` inside `every_situation_participant` bodies if earlier iterations can remove that variable from another participant.
+- All `.txt`, `.yml`, and `.gui` files MUST be UTF-8 with BOM (`EF BB BF`); Traditional Chinese goes in `*_l_simp_chinese.yml` with 100% EN/TC key parity.
