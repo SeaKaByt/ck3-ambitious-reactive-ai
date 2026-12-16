@@ -41,7 +41,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - **Offensive Coalition Tension Story Cycle, Ultimatum & Punitive War CB**:
   - Active coalitions with `>= 2` members track **Coalition Tension (`0–100`)** via a native Story Cycle (`story_arai_coalition_tension`), firing alerts and visible modifiers at **50%** (`arai_coalition_tension_rising`, `-5` foreign opinion) and **75%** (`arai_coalition_tension_critical`, `-10` foreign opinion, `-15` AI Boldness).
   - At **100% Tension**, the coalition leader issues a **Coalition Ultimatum** (`arai_coalition.0001`) demanding return of recent conquests or liberation of non-de-jure/disloyal border vassals (never stripping your capital duchy or core de-jure heartland) plus a 10-year **Containment Pact** (`-50%` AI War Chance, `-25` AI Boldness). Refusing triggers a multi-member **`arai_coalition_punitive_war`** CB.
-- **Two-Way Player Interactions & Full Counterplay**: Players can **Join**, **Leave**, or **Form** an Anti-Hegemon Coalition via right-click diplomatic interactions. Truces, alliances, or `+25` opinion remove members; losing an offensive war cools `-25` AE; White Peace cools `-10`; yearly decay (`-5` base, `-2` Diplomacy `15+`, `-2` at peace) and 50% succession inheritance dissolve coalitions below `30` AE.
+- **Two-Way Player Interactions & Full Counterplay**: Players can **Join** or **Leave** an Anti-Hegemon Coalition against AI hegemons via right-click diplomatic interactions. Truces, alliances, or `+25` opinion remove AI members; losing an offensive war cools `-25` AE; White Peace cools `-10`; yearly decay (`-5` base, `-2` Diplomacy `15+`, `-2` at peace) and 50% succession inheritance dissolve coalitions below `30` AE.
 
 ### 2. Geopolitical Rivalries, Uneasy Alliances & Balance-of-Power Mindsets
 - **Organic Realm-Anchored Rivalries (`arai_geopolitical_rival_stance`)**: Comparable independent realms (`Kingdom+` or `10+` county Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal rivalry/hostility, or Grand Ambitions) lock into a reciprocal **Geopolitical Rivalry** (`+1.25` CB priority, `+60` counter-MaA weight, `-50` marriage reluctance).
@@ -84,7 +84,6 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 - **Native Coalition Situation Panel & Map**: Track Coalition Escalation (`0–100`), Red/Gold/Blue participant groups, and 3-stage phase effects directly in the native CK3 `1.21` Situation window.
 - **Live Portrait Modifier Tooltips**: Hovering any ruler's character modifiers shows live dynamic context (exact Aggressive Expansion, Geopolitical Rival title, or Uneasy Ally title) without clunky menus.
-- **Foreign Ruler Intelligence Brief (Character Interaction)**: Right-click any ruler (`Inspect Strategic Intelligence`) to view their AE, Coalition status, internal stability, and suspected Grand Ambitions.
 
 ---
 
