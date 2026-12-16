@@ -288,6 +288,7 @@ arai_on_yearly_rivalry_maintenance = {
 					is_landed = yes
 					is_independent_ruler = yes
 					is_imprisoned = no
+					in_diplomatic_range = root
 					max_military_strength >= 1500
 					max_military_strength >= root.arai_rivalry_min_strength
 					max_military_strength <= root.arai_rivalry_max_strength
@@ -314,13 +315,11 @@ arai_on_yearly_rivalry_maintenance = {
 				}
 				order_by = max_military_strength
 				max = 1
-				save_scope_as = arai_rivalry_candidate
-			}
-
-			if = {
-				limit = { exists = scope:arai_rivalry_candidate }
-				scope:arai_rivalry_candidate = { save_scope_as = rivalry_target }
-				arai_establish_geopolitical_rivalry_effect = yes
+				check_range_bounds = no
+				save_scope_as = rivalry_target
+				root = {
+					arai_establish_geopolitical_rivalry_effect = yes
+				}
 			}
 		}
 
@@ -363,6 +362,10 @@ arai_on_yearly_rivalry_maintenance = {
 					limit = {
 						NOT = { scope:self_title = { has_variable = arai_geo_rival_title } }
 						NOT = { scope:fragile_title = { has_variable = arai_geo_rival_title } }
+						in_diplomatic_range = scope:fragile_former_ally
+						any_neighboring_and_across_water_top_liege_realm_owner = {
+							this = scope:fragile_former_ally
+						}
 					}
 					scope:fragile_former_ally = { save_scope_as = rivalry_target }
 					arai_establish_geopolitical_rivalry_effect = yes
