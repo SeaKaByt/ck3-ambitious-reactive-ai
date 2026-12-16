@@ -94,8 +94,8 @@ arai_coalition_crisis = {
 				}
 			}
 			modifier_sets = {
-				arai_coalition_alert_effects = {
-					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+				arai_coalition_alert_hegemon_effects = {
+					icon = "gfx/interface/icons/flat_icons/county_crown.dds"
 					hegemon_target = {
 						character_modifier = {
 							diplomacy = -1
@@ -103,11 +103,17 @@ arai_coalition_crisis = {
 							different_faith_opinion = -5
 						}
 					}
+				}
+				arai_coalition_alert_ally_effects = {
+					icon = "gfx/interface/icons/flat_icons/relation.dds"
 					hegemon_ally = {
 						character_modifier = {
 							different_culture_opinion = -5
 						}
 					}
+				}
+				arai_coalition_alert_member_effects = {
+					icon = "gfx/interface/icons/flat_icons/army.dds"
 					coalition_member = {
 						character_modifier = {
 							defender_advantage = 3
@@ -152,8 +158,8 @@ arai_coalition_crisis = {
 				}
 			}
 			modifier_sets = {
-				arai_coalition_mobilization_effects = {
-					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+				arai_coalition_mobilization_hegemon_effects = {
+					icon = "gfx/interface/icons/flat_icons/county_crown.dds"
 					hegemon_target = {
 						character_modifier = {
 							diplomacy = -2
@@ -162,12 +168,18 @@ arai_coalition_crisis = {
 							army_maintenance_mult = 0.05
 						}
 					}
+				}
+				arai_coalition_mobilization_ally_effects = {
+					icon = "gfx/interface/icons/flat_icons/relation.dds"
 					hegemon_ally = {
 						character_modifier = {
 							levy_reinforcement_rate = 0.10
 							army_maintenance_mult = -0.05
 						}
 					}
+				}
+				arai_coalition_mobilization_member_effects = {
+					icon = "gfx/interface/icons/flat_icons/army.dds"
 					coalition_member = {
 						character_modifier = {
 							defender_advantage = 5
@@ -201,8 +213,8 @@ arai_coalition_crisis = {
 				}
 			}
 			modifier_sets = {
-				arai_coalition_ultimatum_effects = {
-					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+				arai_coalition_ultimatum_hegemon_effects = {
+					icon = "gfx/interface/icons/flat_icons/county_crown.dds"
 					hegemon_target = {
 						character_modifier = {
 							diplomacy = -3
@@ -211,12 +223,18 @@ arai_coalition_crisis = {
 							army_maintenance_mult = 0.10
 						}
 					}
+				}
+				arai_coalition_ultimatum_ally_effects = {
+					icon = "gfx/interface/icons/flat_icons/relation.dds"
 					hegemon_ally = {
 						character_modifier = {
 							levy_reinforcement_rate = 0.15
 							advantage = 2
 						}
 					}
+				}
+				arai_coalition_ultimatum_member_effects = {
+					icon = "gfx/interface/icons/flat_icons/army.dds"
 					coalition_member = {
 						character_modifier = {
 							advantage = 3

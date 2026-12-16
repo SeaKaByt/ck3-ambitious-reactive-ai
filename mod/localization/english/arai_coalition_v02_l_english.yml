@@ -46,12 +46,26 @@
  arai_coalition_crisis_participant_group_hegemon_ally_desc:0 "Independent rulers allied to the target Hegemon, standing outside the anti-hegemon coalition."
 
  # Situation Phase Modifier Sets
- arai_coalition_alert_effects:0 "Coalition Watch"
- arai_coalition_alert_effects_desc:0 "Heightened diplomatic friction on the hegemon while coalition members prepare defensive fortifications."
- arai_coalition_mobilization_effects:0 "Coalition Mobilization"
- arai_coalition_mobilization_effects_desc:0 "Coalition armies mobilize at reduced upkeep while the hegemon faces mounting diplomatic isolation."
- arai_coalition_ultimatum_effects:0 "Coalition Ultimatum"
- arai_coalition_ultimatum_effects_desc:0 "Full wartime readiness across the coalition as an ultimatum looms over the hegemon."
+ arai_coalition_alert_hegemon_effects:0 "Hegemon Target — Diplomatic Friction"
+ arai_coalition_alert_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_alert_ally_effects:0 "Hegemon Allies — Border Scrutiny"
+ arai_coalition_alert_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_alert_member_effects:0 "Coalition Members — Defensive Watch"
+ arai_coalition_alert_member_effects_concept:0 "[situation|E]"
+
+ arai_coalition_mobilization_hegemon_effects:0 "Hegemon Target — Diplomatic Isolation"
+ arai_coalition_mobilization_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_mobilization_ally_effects:0 "Hegemon Allies — War Footing"
+ arai_coalition_mobilization_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_mobilization_member_effects:0 "Coalition Members — Joint Mobilization"
+ arai_coalition_mobilization_member_effects_concept:0 "[situation|E]"
+
+ arai_coalition_ultimatum_hegemon_effects:0 "Hegemon Target — Encircled Power"
+ arai_coalition_ultimatum_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_ultimatum_ally_effects:0 "Hegemon Allies — Emergency Levy"
+ arai_coalition_ultimatum_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_ultimatum_member_effects:0 "Coalition Members — War Readiness"
+ arai_coalition_ultimatum_member_effects_concept:0 "[situation|E]"
 
  # Situation Catalysts
  catalyst_arai_tension_tick_small:0 "Moderate Aggressive Expansion (AE 50–64)"

@@ -46,12 +46,26 @@
  arai_coalition_crisis_participant_group_hegemon_ally_desc:0 "與目標霸權結盟的獨立統治者，置身於反霸權包圍網之外。"
 
  # Situation Phase Modifier Sets
- arai_coalition_alert_effects:0 "包圍網警戒"
- arai_coalition_alert_effects_desc:0 "霸權面臨日益增長的外交摩擦，而包圍網成員則著手鞏固防務。"
- arai_coalition_mobilization_effects:0 "包圍網動員"
- arai_coalition_mobilization_effects_desc:0 "包圍網成員以較低軍費展開動員，而霸權則陷入日益嚴重的外交孤立。"
- arai_coalition_ultimatum_effects:0 "包圍網通牒"
- arai_coalition_ultimatum_effects_desc:0 "包圍網進入全面備戰狀態，最後通牒隨時可能降臨在霸權頭上。"
+ arai_coalition_alert_hegemon_effects:0 "霸權目標：外交摩擦"
+ arai_coalition_alert_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_alert_ally_effects:0 "霸權盟友：邊境戒備"
+ arai_coalition_alert_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_alert_member_effects:0 "包圍網成員：防禦警戒"
+ arai_coalition_alert_member_effects_concept:0 "[situation|E]"
+
+ arai_coalition_mobilization_hegemon_effects:0 "霸權目標：外交孤立"
+ arai_coalition_mobilization_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_mobilization_ally_effects:0 "霸權盟友：戰時備援"
+ arai_coalition_mobilization_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_mobilization_member_effects:0 "包圍網成員：聯合動員"
+ arai_coalition_mobilization_member_effects_concept:0 "[situation|E]"
+
+ arai_coalition_ultimatum_hegemon_effects:0 "霸權目標：四面受敵"
+ arai_coalition_ultimatum_hegemon_effects_concept:0 "[situation|E]"
+ arai_coalition_ultimatum_ally_effects:0 "霸權盟友：緊急徵召"
+ arai_coalition_ultimatum_ally_effects_concept:0 "[situation|E]"
+ arai_coalition_ultimatum_member_effects:0 "包圍網成員：全面備戰"
+ arai_coalition_ultimatum_member_effects_concept:0 "[situation|E]"
 
  # Situation Catalysts
  catalyst_arai_tension_tick_small:0 "中度侵略擴張（AE 50–64）"
