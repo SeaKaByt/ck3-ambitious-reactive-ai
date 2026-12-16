@@ -60,7 +60,7 @@
 | `events/arai_coalition_events.txt` | Coalition Ultimatum event (`arai_coalition.0001`) |
 | `events/arai_grand_ambition_events.txt` | Spymaster Grand Ambition intel leak event (`arai_ambition.0001`) |
 | `events/arai_status_events.txt` | Strategic Intelligence Ledger (`arai_status.0001`) and Foreign Ruler Intelligence Brief (`arai_status.0002`) |
-| `events/arai_unlanded_events.txt` | Unquiet talent, exiled claimant bargain, and free-company frontier events (`arai_unlanded.0001/0010/0020`) |
+| `events/arai_unlanded_events.txt` | Retired unlanded popup placeholder (`namespace = arai_unlanded`; background mobility runs in `arai_unlanded_on_actions.txt`) |
 | `localization/english/arai_l_english.yml` | Core English loc (**UTF-8 with BOM** required) |
 | `localization/simp_chinese/arai_l_simp_chinese.yml` | Core **Traditional Chinese** loc (matches user's `[1.21.1]繁體中文` mod; **UTF-8 with BOM** required) |
 | `localization/*/arai_{coalition_v02,miv,grand_ambition,unlanded,status}_l_*.yml` | Pillar-specific EN & Traditional Chinese loc (**UTF-8 with BOM** required, 100% EN/TC key parity) |

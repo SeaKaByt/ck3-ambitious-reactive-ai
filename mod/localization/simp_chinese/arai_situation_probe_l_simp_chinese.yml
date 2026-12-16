@@ -1,0 +1,18 @@
+﻿l_simp_chinese:
+ arai_coalition_crisis_probe:0 "反霸權包圍網危機（原型測試）"
+ arai_coalition_crisis_probe_desc:0 "周邊領主已開始協調外交與軍事行動，共同遏制過度擴張的霸權。"
+
+ arai_coalition_crisis_probe_sub_region_coalition_theater:0 "包圍網戰區"
+ arai_coalition_crisis_probe_sub_region_coalition_theater_desc:0 "圍繞霸權邊境的地緣政治對峙區域。"
+
+ arai_coalition_crisis_probe_participant_group_hegemon_target:0 "霸權目標"
+ arai_coalition_crisis_probe_participant_group_hegemon_target_desc:0 "因連番擴張而引起周邊各國戒備的強權。"
+ arai_coalition_crisis_probe_participant_group_coalition_member:0 "包圍網成員"
+ arai_coalition_crisis_probe_participant_group_coalition_member_desc:0 "聯合起來牽制霸權擴張的周邊領主。"
+
+ arai_coalition_crisis_probe_phase_coalition_alert:0 "警戒升溫"
+ arai_coalition_crisis_probe_phase_coalition_alert_desc:0 "各國使節頻繁往來，評估霸權擴張帶來的威脅。"
+ arai_coalition_crisis_probe_phase_coalition_mobilization:0 "聯軍動員"
+ arai_coalition_crisis_probe_phase_coalition_mobilization_desc:0 "包圍網成員集結兵力，準備聯合提出遏制要求。"
+ arai_coalition_crisis_probe_phase_coalition_ultimatum:0 "懲戒最後通牒"
+ arai_coalition_crisis_probe_phase_coalition_ultimatum_desc:0 "包圍網已蓄勢待發，隨時準備迫使對方讓步或發動懲戒戰爭。"

@@ -90,16 +90,6 @@ arai_on_offensive_war_won_ae = {
 				}
 				every_in_list = {
 					list = arai_seized_counties
-					set_variable = {
-						name = arai_recently_seized_by
-						value = scope:attacker
-						years = 15
-					}
-					set_variable = {
-						name = arai_former_owner
-						value = scope:arai_defeated_target
-						years = 15
-					}
 					scope:attacker = {
 						change_variable = { name = arai_last_conquered_counties add = 1 }
 						change_variable = { name = arai_last_ae_gain add = 6 }
@@ -321,6 +311,8 @@ arai_on_war_white_peace_ae_cooldown = {
 # On succession, carry over 50% of notorious AE to the primary heir (if >= 15) and reset old coalition pointer
 arai_on_ruler_death_ae_inheritance = {
 	trigger = {
+		is_landed = yes
+		highest_held_title_tier >= tier_county
 		has_variable = arai_ae
 	}
 

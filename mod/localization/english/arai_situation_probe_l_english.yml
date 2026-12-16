@@ -1,0 +1,18 @@
+﻿l_english:
+ arai_coalition_crisis_probe:0 "Anti-Hegemon Coalition Crisis (Probe)"
+ arai_coalition_crisis_probe_desc:0 "Neighboring realms have begun coordinating diplomatic and military containment against an overbearing hegemon."
+
+ arai_coalition_crisis_probe_sub_region_coalition_theater:0 "Coalition Theater"
+ arai_coalition_crisis_probe_sub_region_coalition_theater_desc:0 "The contested geopolitical theater surrounding the hegemon's borders."
+
+ arai_coalition_crisis_probe_participant_group_hegemon_target:0 "Target Hegemon"
+ arai_coalition_crisis_probe_participant_group_hegemon_target_desc:0 "The expanding power whose conquests have alarmed surrounding rulers."
+ arai_coalition_crisis_probe_participant_group_coalition_member:0 "Coalition Members"
+ arai_coalition_crisis_probe_participant_group_coalition_member_desc:0 "Neighboring rulers aligned to contain the hegemon's expansion."
+
+ arai_coalition_crisis_probe_phase_coalition_alert:0 "Rising Alarm"
+ arai_coalition_crisis_probe_phase_coalition_alert_desc:0 "Envoys exchange urgent dispatches as neighbors weigh the hegemon's growing threat."
+ arai_coalition_crisis_probe_phase_coalition_mobilization:0 "Coalition Mobilization"
+ arai_coalition_crisis_probe_phase_coalition_mobilization_desc:0 "Coalition members muster levies and prepare coordinated containment demands."
+ arai_coalition_crisis_probe_phase_coalition_ultimatum:0 "Punitive Ultimatum"
+ arai_coalition_crisis_probe_phase_coalition_ultimatum_desc:0 "The coalition stands ready to force concessions or march to war."

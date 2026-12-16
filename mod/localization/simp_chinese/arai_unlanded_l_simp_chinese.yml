@@ -16,21 +16,3 @@
  arai_funded_adventurer_opinion:0 "資助我軍"
  arai_adventurer_hospitality_opinion:0 "邊境款待"
  arai_expelled_adventurer_opinion:0 "驅逐出境"
-
- arai_unlanded.0001.t:0 "懷才不遇的請願"
- arai_unlanded.0001.desc:0 "[arai_migrant.GetTitledFirstName]在議事廳外求見。儘管身無寸土，[arai_migrant.GetHerHis]的才華早已傳遍四方，甚至引來鄰國使節的暗中招攬。\n\n「[root.GetTitleAsNameNoTooltip]，」[arai_migrant.GetSheHe]直言不諱，「我忠誠效力多年，卻未得應有之禮遇。請賜予與我才幹相稱的地位與俸祿，否則我只能另投明主。」"
- arai_unlanded.0001.a:0 "賜予[arai_migrant.GetHerHim]豐厚俸祿與宮廷禮遇。"
- arai_unlanded.0001.b:0 "許諾[arai_migrant.GetHerHim]榮譽與未來的晉升機會。"
- arai_unlanded.0001.c:0 "沒有臣屬能對我開出條件。想走便走。"
-
- arai_unlanded.0010.t:0 "流亡宣稱者的交易"
- arai_unlanded.0010.desc:0 "一名風塵僕僕的密使將[arai_exiled_claimant.GetTitledFirstName]領入你的書房。懷抱著對[arai_claim_target.GetTitledFirstName]領地的宣稱，[arai_exiled_claimant.GetSheHe]提出了一個大膽的交易。\n\n「只要賜予我金幣與庇護，」[arai_exiled_claimant.GetSheHe]低聲說道，「時機一到，[arai_claim_target.GetTitledFirstNamePossessiveNoTooltip]的領土必將從內部瓦解。」"
- arai_unlanded.0010.a:0 "資助[arai_exiled_claimant.GetHerHim]金幣並接納入宮廷。"
- arai_unlanded.0010.b:0 "拒絕並將此事通報給[arai_claim_target.GetTitledFirstNameNoTooltip]以示善意。"
- arai_unlanded.0010.c:0 "我對拿著陳舊羊皮紙的落魄貴族沒興趣。"
-
- arai_unlanded.0020.t:0 "邊境上的自由兵團"
- arai_unlanded.0020.desc:0 "斥候回報，無地冒險者首領[arai_adventurer.GetTitledFirstName]已率領一支頗具規模的武裝駐紮在你的領地內。他並未立即劫掠，而是遣使前來試探條件。\n\n「我麾下兵強馬壯，」來信寫道，「資助我們去攻打你的敵人、給予我們安穩過境的款待，或是準備好迎戰吧。」"
- arai_unlanded.0020.a:0 "資助[arai_adventurer.GetHerHis]軍費——讓他們去攪亂我們的敵人。"
- arai_unlanded.0020.b:0 "給予邊境款待，維持和平共處。"
- arai_unlanded.0020.c:0 "立刻將這群流寇驅逐出境。"

@@ -49,10 +49,10 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
   - **Coalition Architect** (`+30` Rationality, `+15` Boldness): 180-day diplomatic networking (`+15` mutual opinion with other neighbors of a hegemon), `+75` counter-MaA weight, `-40` marriage reluctance toward hegemon.
 - **Spymaster Intel Leaks**: Players targeted by an AI's Grand Ambition can receive Spymaster warnings (`arai_ambition.0001`) to spend gold disrupting the network (`arai_ambition_disrupted`, pausing pulse actions for 3 years) or fortify border garrisons (`arai_fortified_against_ambition`).
 
-### 3. Unlanded Ambition, Meritocracy & Adventurers
-- **Valued talent climbs & petitions**: Respected unlanded councillors and knights (`skill 15+` or `prowess 16+`) steadily gain prestige and *Rising Pillar of the Realm*, or petition for patronage (`arai_unlanded.0001` → *Patronized Minister*).
-- **Unappreciated talent leaves (safely)**: Elite single unlanded courtiers (`skill 17+` or `prowess 18+`) left idle with `< 40` opinion may depart (`20%`/yr) — **never** breaking marriages, wards, dynasties, or title heirs.
-- **Exiled Claimants & Landless Adventurers**: Disgruntled claimants bargain with rival courts (`arai_unlanded.0010`), and strong landless adventurers (`has_ep3_dlc_trigger`, `is_landless_adventurer = yes`) strive to conquer land (`arai_adventurer_warlord_drive`) or accept proxy funding (`arai_unlanded.0020` → *Sponsored Free Company*).
+### 3. Unlanded Ambition, Meritocracy & Adventurers (Background Mobility)
+- **Valued talent climbs**: Respected unlanded councillors and knights (`skill 15+` or `prowess 16+`) steadily gain prestige and *Rising Pillar of the Realm*.
+- **Unappreciated talent leaves (safely)**: Elite single unlanded courtiers (`skill 17+` or `prowess 18+`) left idle with `< 40` opinion may quietly depart (`20%`/yr) — **never** breaking marriages, wards, dynasties, title heirs, or clergy/realm priests — with a crisp interface alert when departing a player's court.
+- **Restless Claimants & Landless Adventurers**: Disgruntled claimants flee to rival courts (triggering a crisp interface alert for players), while strong landless adventurers (`has_ep3_dlc_trigger`, `is_landless_adventurer = yes`) strive to conquer land (`arai_adventurer_warlord_drive`) or receive AI proxy funding (*Sponsored Free Company*) — all running cleanly in the background with zero filler popups.
 
 ### 4. MIV Vassal Loyalty Soft-Integration
 - Automatically detects *More Interactive Vassals* via `has_global_variable = miv_is_loaded` (with clean vanilla fallback when MIV is absent — zero `error.log` spam).

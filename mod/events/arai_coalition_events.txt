@@ -12,10 +12,6 @@ arai_coalition.0001 = {
 				trigger = { exists = scope:demand_vassal_1 }
 				desc = arai_coalition.0001.desc_vassal
 			}
-			triggered_desc = {
-				trigger = { exists = scope:demand_county_1 }
-				desc = arai_coalition.0001.desc_county
-			}
 			desc = arai_coalition.0001.desc_fallback
 		}
 	}

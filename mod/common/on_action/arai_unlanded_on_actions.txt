@@ -54,31 +54,6 @@ arai_on_yearly_unlanded_pulse = {
 				if = {
 					limit = {
 						scope:local_lord = {
-							is_ai = no
-							is_independent_ruler = yes
-							highest_held_title_tier >= tier_duchy
-							gold >= 150
-							NOT = { has_variable = arai_unlanded_event_cooldown }
-						}
-					}
-					random = {
-						chance = 35
-						scope:local_lord = {
-							set_variable = {
-								name = arai_unlanded_event_cooldown
-								value = yes
-								years = 5
-							}
-							trigger_event = {
-								id = arai_unlanded.0020
-								days = 3
-							}
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						scope:local_lord = {
 							is_ai = yes
 							NOT = { has_variable = arai_unlanded_event_cooldown }
 						}
@@ -137,7 +112,7 @@ arai_on_yearly_unlanded_pulse = {
 				}
 			}
 
-			# 2. ARC 3A: RISING MINISTERS PETITION / DEFECT (Iron Rule #4: never breaks families, wards, dynasty, or heirs)
+			# 2. ARC 3A: RISING MINISTERS QUIETLY DEFECT (Iron Rule #4: never breaks families, wards, dynasty, heirs, or clergy)
 			if = {
 				limit = {
 					any_courtier = {
@@ -146,6 +121,9 @@ arai_on_yearly_unlanded_pulse = {
 						is_landed = no
 						is_imprisoned = no
 						is_married = no
+						is_theocratic_lessee = no
+						is_clergy = no
+						NOT = { has_council_position = councillor_court_chaplain }
 						num_of_relation_ward = 0
 						NOT = { has_character_modifier = arai_patronized_minister }
 						NOT = { is_spouse_of = root }
@@ -193,6 +171,9 @@ arai_on_yearly_unlanded_pulse = {
 						is_landed = no
 						is_imprisoned = no
 						is_married = no
+						is_theocratic_lessee = no
+						is_clergy = no
+						NOT = { has_council_position = councillor_court_chaplain }
 						num_of_relation_ward = 0
 						NOT = { has_character_modifier = arai_patronized_minister }
 						NOT = { is_spouse_of = root }
@@ -235,28 +216,17 @@ arai_on_yearly_unlanded_pulse = {
 					save_scope_as = arai_migrant
 				}
 				if = {
-					limit = {
-						is_ai = no
-						NOT = { has_variable = arai_unlanded_event_cooldown }
-					}
-					random = {
-						chance = 30
-						set_variable = {
-							name = arai_unlanded_event_cooldown
-							value = yes
-							years = 5
-						}
-						trigger_event = {
-							id = arai_unlanded.0001
-							days = 5
-						}
-					}
-				}
-				else_if = {
 					limit = { is_ai = yes }
 					random = {
 						chance = 20
 						arai_resolve_rising_minister_ai_effect = yes
+					}
+				}
+				else = {
+					random = {
+						chance = 20
+						save_scope_as = arai_patron_liege
+						arai_minister_defect_to_neighbor_effect = yes
 					}
 				}
 			}
@@ -389,24 +359,6 @@ arai_on_yearly_unlanded_pulse = {
 					}
 				}
 				if = {
-					limit = {
-						is_ai = no
-						NOT = { has_variable = arai_unlanded_event_cooldown }
-					}
-					random = {
-						chance = 25
-						set_variable = {
-							name = arai_unlanded_event_cooldown
-							value = yes
-							years = 5
-						}
-						trigger_event = {
-							id = arai_unlanded.0010
-							days = 7
-						}
-					}
-				}
-				else_if = {
 					limit = {
 						is_ai = yes
 						gold >= 150
