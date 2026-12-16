@@ -825,4 +825,16 @@ marriage_ai_accept_succession_modifier = {
 		add = -30
 		desc = arai_ambition_marriage_reason
 	}
+
+	#####################################
+	# ARAI v0.7.0: GEOPOLITICAL RIVALRY MARRIAGE BARRIER
+	#####################################
+	modifier = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		scope:recipient = {
+			arai_are_geopolitical_rivals_trigger = { TARGET = scope:actor }
+		}
+		add = -180
+		desc = arai_geopolitical_rivals_marriage_reason
+	}
 }

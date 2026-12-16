@@ -1,0 +1,67 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Scripted Triggers
+
+# True when root and $TARGET$ (or their top lieges) hold realms locked in a Geopolitical Rivalry
+arai_are_geopolitical_rivals_trigger = {
+	exists = top_liege
+	exists = top_liege.primary_title
+	exists = $TARGET$.top_liege
+	exists = $TARGET$.top_liege.primary_title
+	top_liege.primary_title.var:arai_geo_rival_title ?= $TARGET$.top_liege.primary_title
+}
+
+# True when root and $TARGET$ are both manual participants in the same anti-hegemon Coalition Situation (and neither is the hegemon)
+arai_in_same_coalition_against_third_trigger = {
+	any_character_situation = {
+		situation_type = arai_coalition_crisis
+		is_manual_participant = root
+		is_manual_participant = $TARGET$
+		NOT = { var:arai_situation_hegemon ?= root }
+		NOT = { var:arai_situation_hegemon ?= $TARGET$ }
+	}
+}
+
+# True when root and $TARGET$ share at least one real geopolitical spark
+arai_rivalry_has_spark_trigger = {
+	OR = {
+		# 1. Overlapping de jure holdings / claims
+		any_sub_realm_county = {
+			target_is_de_jure_liege_or_above = $TARGET$.primary_title
+		}
+		$TARGET$ = {
+			any_sub_realm_county = {
+				target_is_de_jure_liege_or_above = root.primary_title
+			}
+		}
+		# 2. Currently at war with each other
+		is_at_war_with = $TARGET$
+		# 3. Mutual personal rivalry or hostile opinion
+		has_relation_rival = $TARGET$
+		has_relation_nemesis = $TARGET$
+		opinion = { target = $TARGET$ value <= -20 }
+		# 4. Grand Ambition targeting each other
+		var:arai_ambition_target ?= $TARGET$
+		$TARGET$.var:arai_ambition_target ?= root
+	}
+}
+
+# True when root is eligible to form a new Geopolitical Rivalry
+arai_rivalry_eligible_realm_trigger = {
+	has_game_rule = arai_geopolitical_rivalry_on
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	is_imprisoned = no
+	max_military_strength >= 1500
+	OR = {
+		highest_held_title_tier >= tier_kingdom
+		AND = {
+			highest_held_title_tier = tier_duchy
+			sub_realm_size >= 10
+		}
+	}
+	NOT = { has_character_modifier = arai_historic_reconciliation_modifier }
+	exists = primary_title
+	primary_title = {
+		NOT = { has_variable = arai_geo_rival_title }
+	}
+}

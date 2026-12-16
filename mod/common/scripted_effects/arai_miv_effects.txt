@@ -90,6 +90,10 @@ arai_miv_fifth_column_effect = {
 					has_relation_rival = scope:arai_sponsor
 					has_relation_nemesis = scope:arai_sponsor
 					AND = {
+						has_game_rule = arai_geopolitical_rivalry_on
+						arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_sponsor }
+					}
+					AND = {
 						has_variable = arai_ae
 						var:arai_ae >= 35
 					}

@@ -99,3 +99,11 @@ arai_high_value_targets_rule = {
 	arai_high_value_targets_on = {}
 	arai_high_value_targets_off = {}
 }
+
+arai_geopolitical_rivalry_rule = {
+	categories = { arai }
+	default = arai_geopolitical_rivalry_on
+
+	arai_geopolitical_rivalry_on = {}
+	arai_geopolitical_rivalry_off = {}
+}

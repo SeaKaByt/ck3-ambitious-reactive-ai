@@ -1,0 +1,40 @@
+﻿l_simp_chinese:
+ # Modifiers (evocative & immersive, no raw stat dumps)
+ arai_geopolitical_rival_stance:0 "地緣宿敵對峙"
+ arai_geopolitical_rival_stance_desc:0 "這位統治者將勢均力敵的鄰邦視為世代相爭的地緣宿敵，始終枕戈待旦，絕不輕易以聯姻妥協。"
+ arai_rivalry_common_foe_pact:0 "共禦強敵盟約"
+ arai_rivalry_common_foe_pact_desc:0 "面對步步緊逼的霸權威脅，昔日的地緣宿敵決定暫釋前嫌，並肩共抗強敵。"
+ arai_historic_reconciliation_modifier:0 "歷史性和解"
+ arai_historic_reconciliation_modifier_desc:0 "這座宮廷剛為延續多年的宿怨畫下句點，短時間內無意再挑起舊日的邊界爭端。"
+
+ # Opinion Modifiers
+ arai_common_foe_opinion:0 "暫釋前嫌，共禦強敵"
+ arai_historic_reconciliation_opinion:0 "歷史性和解"
+
+ # Marriage & Diplomatic Interactions
+ arai_geopolitical_rivals_marriage_reason:0 "地緣宿敵阻礙：$VALUE|=+0$"
+ arai_propose_historic_reconciliation_interaction:0 "提議歷史性和解"
+ arai_propose_historic_reconciliation_interaction_desc:0 "在維持十年和平後向你的地緣宿敵伸出橄欖枝，正式終結兩國之間世代相傳的對立。"
+ arai_rivalry_reconcile_10_years_tt:0 "你與地緣宿敵之間必須已持續保持和平至少 10 年。"
+ arai_rivalry_long_peace_reason:0 "二十年和平：$VALUE|=+0$"
+
+ # Interface Messages
+ arai_msg_rivalry_formed_title:0 "地緣宿敵確立"
+ arai_msg_rivalry_formed_desc:0 "領土爭端與戰略野心令你的領地與[rivalry_b.GetPrimaryTitle.GetNameNoTier]（[rivalry_b.GetTitledFirstName]）結成了地緣宿敵。"
+ arai_msg_rivalry_formed_reverse_desc:0 "領土爭端與戰略野心令你的領地與[rivalry_a.GetPrimaryTitle.GetNameNoTier]（[rivalry_a.GetTitledFirstName]）結成了地緣宿敵。"
+
+ arai_msg_rivalry_common_foe_title:0 "暫釋前嫌，共禦強敵"
+ arai_msg_rivalry_common_foe_desc:0 "由於共同加入了反霸權聯盟，你的領地與[rivalry_b.GetPrimaryTitle.GetNameNoTier]（[rivalry_b.GetTitledFirstName]）正式化解地緣宿敵關係，締結了共禦強敵盟約。"
+ arai_msg_rivalry_common_foe_reverse_desc:0 "由於共同加入了反霸權聯盟，你的領地與[rivalry_a.GetPrimaryTitle.GetNameNoTier]（[rivalry_a.GetTitledFirstName]）正式化解地緣宿敵關係，締結了共禦強敵盟約。"
+
+ arai_msg_rivalry_eclipsed_title:0 "宿敵實力失衡"
+ arai_msg_rivalry_eclipsed_desc:0 "力量對比已發生決定性傾斜：[eclipse_rival.GetPrimaryTitle.GetNameNoTier]再也無法作為旗鼓相當的地緣宿敵與你抗衡。"
+ arai_msg_rivalry_eclipsed_reverse_desc:0 "力量對比已發生決定性傾斜：你與[self_holder.GetPrimaryTitle.GetNameNoTier]之間的地緣宿敵關係已告終結。"
+
+ arai_msg_rivalry_borders_resolved_title:0 "邊界爭端消解"
+ arai_msg_rivalry_borders_resolved_desc:0 "歷經十五年既無接壤邊界、亦無法理重疊後，你與[rival_holder.GetPrimaryTitle.GetNameNoTier]之間的地緣宿敵關係已自然淡化終止。"
+ arai_msg_rivalry_borders_resolved_reverse_desc:0 "歷經十五年既無接壤邊界、亦無法理重疊後，你與[self_holder.GetPrimaryTitle.GetNameNoTier]之間的地緣宿敵關係已自然淡化終止。"
+
+ arai_msg_rivalry_detente_title:0 "世代緩和"
+ arai_msg_rivalry_detente_desc:0 "長達二十五年的持續和平撫平了舊怨：你與[rival_holder.GetPrimaryTitle.GetNameNoTier]之間的地緣宿敵關係已和平落幕。"
+ arai_msg_rivalry_detente_reverse_desc:0 "長達二十五年的持續和平撫平了舊怨：你與[self_holder.GetPrimaryTitle.GetNameNoTier]之間的地緣宿敵關係已和平落幕。"

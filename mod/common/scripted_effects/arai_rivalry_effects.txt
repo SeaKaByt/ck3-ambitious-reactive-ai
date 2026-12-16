@@ -1,0 +1,206 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Scripted Effects
+
+# Establish a reciprocal realm-anchored Geopolitical Rivalry between root and scope:rivalry_target
+arai_establish_geopolitical_rivalry_effect = {
+	save_scope_as = rivalry_a
+	primary_title = { save_scope_as = title_a }
+	scope:rivalry_target = {
+		save_scope_as = rivalry_b
+		primary_title = { save_scope_as = title_b }
+	}
+
+	scope:title_a = {
+		set_variable = { name = arai_geo_rival_title value = scope:title_b }
+		set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
+		set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
+	}
+	scope:title_b = {
+		set_variable = { name = arai_geo_rival_title value = scope:title_a }
+		set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
+		set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
+	}
+
+	scope:rivalry_a = {
+		add_character_modifier = {
+			modifier = arai_geopolitical_rival_stance
+			years = 2
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_toast_effect_bad
+				title = arai_msg_rivalry_formed_title
+				desc = arai_msg_rivalry_formed_desc
+				left_icon = scope:rivalry_b
+			}
+		}
+	}
+	scope:rivalry_b = {
+		add_character_modifier = {
+			modifier = arai_geopolitical_rival_stance
+			years = 2
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_toast_effect_bad
+				title = arai_msg_rivalry_formed_title
+				desc = arai_msg_rivalry_formed_reverse_desc
+				left_icon = scope:rivalry_a
+			}
+		}
+	}
+}
+
+# Dissolve an active Geopolitical Rivalry between scope:self_title and scope:rival_title (either may have no holder)
+arai_dissolve_geopolitical_rivalry_effect = {
+	if = {
+		limit = {
+			exists = scope:self_title
+		}
+		if = {
+			limit = {
+				scope:self_title = { exists = holder }
+				scope:self_title.holder = { is_alive = yes }
+			}
+			scope:self_title.holder = {
+				remove_character_modifier = arai_geopolitical_rival_stance
+				add_character_modifier = {
+					modifier = arai_historic_reconciliation_modifier
+					years = 15
+				}
+			}
+		}
+		scope:self_title = {
+			if = {
+				limit = { has_variable = arai_geo_rival_title }
+				remove_variable = arai_geo_rival_title
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_peace_years }
+				remove_variable = arai_geo_rivalry_peace_years
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_no_border_years }
+				remove_variable = arai_geo_rivalry_no_border_years
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:rival_title
+		}
+		if = {
+			limit = {
+				scope:rival_title = { exists = holder }
+				scope:rival_title.holder = { is_alive = yes }
+			}
+			scope:rival_title.holder = {
+				remove_character_modifier = arai_geopolitical_rival_stance
+				add_character_modifier = {
+					modifier = arai_historic_reconciliation_modifier
+					years = 15
+				}
+			}
+		}
+		scope:rival_title = {
+			if = {
+				limit = { has_variable = arai_geo_rival_title }
+				remove_variable = arai_geo_rival_title
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_peace_years }
+				remove_variable = arai_geo_rivalry_peace_years
+			}
+			if = {
+				limit = { has_variable = arai_geo_rivalry_no_border_years }
+				remove_variable = arai_geo_rivalry_no_border_years
+			}
+		}
+	}
+}
+
+# Exit 2 Helper: Two Geopolitical Rivals (scope:rivalry_a & scope:rivalry_b) set aside their grudge against a common Coalition foe
+arai_reconcile_rivals_common_foe_effect = {
+	scope:rivalry_a.primary_title = { save_scope_as = self_title }
+	scope:rivalry_b.primary_title = { save_scope_as = rival_title }
+
+	arai_dissolve_geopolitical_rivalry_effect = yes
+
+	scope:rivalry_a = {
+		add_character_modifier = {
+			modifier = arai_rivalry_common_foe_pact
+			years = 10
+		}
+		add_opinion = {
+			target = scope:rivalry_b
+			modifier = arai_common_foe_opinion
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_toast_effect_good
+				title = arai_msg_rivalry_common_foe_title
+				desc = arai_msg_rivalry_common_foe_desc
+				left_icon = scope:rivalry_b
+			}
+		}
+	}
+	scope:rivalry_b = {
+		add_character_modifier = {
+			modifier = arai_rivalry_common_foe_pact
+			years = 10
+		}
+		add_opinion = {
+			target = scope:rivalry_a
+			modifier = arai_common_foe_opinion
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_toast_effect_good
+				title = arai_msg_rivalry_common_foe_title
+				desc = arai_msg_rivalry_common_foe_reverse_desc
+				left_icon = scope:rivalry_a
+			}
+		}
+	}
+}
+
+# Situation scope: Check if any two non-hegemon participants in this Coalition Situation are Geopolitical Rivals
+arai_check_coalition_rivalry_reconciliation_effect = {
+	if = {
+		limit = { has_game_rule = arai_geopolitical_rivalry_on }
+		save_scope_as = arai_coalition_sit_check
+		every_situation_participant = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				NOT = { scope:arai_coalition_sit_check.var:arai_situation_hegemon ?= this }
+				exists = primary_title
+				primary_title = { has_variable = arai_geo_rival_title }
+			}
+			save_scope_as = arai_coalition_p1
+			if = {
+				limit = {
+					primary_title.var:arai_geo_rival_title = { exists = holder }
+					primary_title.var:arai_geo_rival_title.holder = {
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = yes
+						NOT = { scope:arai_coalition_sit_check.var:arai_situation_hegemon ?= this }
+						scope:arai_coalition_sit_check = { is_manual_participant = prev }
+					}
+				}
+				primary_title.var:arai_geo_rival_title.holder = {
+					save_scope_as = arai_coalition_p2
+				}
+				scope:arai_coalition_p1 = { save_scope_as = rivalry_a }
+				scope:arai_coalition_p2 = { save_scope_as = rivalry_b }
+				arai_reconcile_rivals_common_foe_effect = yes
+			}
+		}
+	}
+}

@@ -50,6 +50,20 @@ arai_status.0001 = {
 			desc = arai_status.0001.desc.containment_pact
 		}
 
+		# Geopolitical Rivalry
+		triggered_desc = {
+			trigger = {
+				exists = primary_title.var:arai_geo_rival_title.holder
+			}
+			desc = arai_status.0001.desc.rivalry_active
+		}
+		triggered_desc = {
+			trigger = {
+				NOT = { exists = primary_title.var:arai_geo_rival_title.holder }
+			}
+			desc = arai_status.0001.desc.rivalry_none
+		}
+
 		# MIV Bridge & Paper-Tiger Status
 		triggered_desc = {
 			trigger = { has_global_variable = miv_is_loaded }
@@ -128,6 +142,24 @@ arai_status.0002 = {
 				scope:arai_intel_target = { has_character_modifier = arai_miv_fractured_vassals }
 			}
 			desc = arai_status.0002.desc.paper_tiger
+		}
+
+		# Geopolitical Rivalry
+		triggered_desc = {
+			trigger = {
+				scope:arai_intel_target = {
+					exists = primary_title.var:arai_geo_rival_title.holder
+				}
+			}
+			desc = arai_status.0002.desc.rivalry_active
+		}
+		triggered_desc = {
+			trigger = {
+				scope:arai_intel_target = {
+					NOT = { exists = primary_title.var:arai_geo_rival_title.holder }
+				}
+			}
+			desc = arai_status.0002.desc.rivalry_none
 		}
 
 		# Grand Ambition Intel (Fair Fog-of-War)

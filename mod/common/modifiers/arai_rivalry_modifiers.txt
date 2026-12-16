@@ -1,0 +1,19 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Modifiers
+# All _desc tooltips are purely evocative & immersive (no raw stat dumps).
+
+arai_geopolitical_rival_stance = {
+	icon = martial_negative
+	ai_boldness = 10
+	ai_war_chance = 0.15
+}
+
+arai_rivalry_common_foe_pact = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	ai_rationality = 15
+}
+
+arai_historic_reconciliation_modifier = {
+	icon = diplomacy_positive
+	ai_rationality = 5
+}

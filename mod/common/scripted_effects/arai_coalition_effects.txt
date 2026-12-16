@@ -233,6 +233,9 @@ arai_evaluate_coalition_against_hegemon_effect = {
 					add_manual_participant = scope:arai_new_member
 				}
 			}
+			scope:existing_coalition_sit = {
+				arai_check_coalition_rivalry_reconciliation_effect = yes
+			}
 		}
 		# Case B: No active coalition Situation yet -> start arai_coalition_crisis if deterrence is realistic
 		else_if = {
@@ -282,6 +285,7 @@ arai_evaluate_coalition_against_hegemon_effect = {
 							add_manual_participant = scope:arai_founding_member
 						}
 					}
+					arai_check_coalition_rivalry_reconciliation_effect = yes
 				}
 
 				scope:hegemon = {

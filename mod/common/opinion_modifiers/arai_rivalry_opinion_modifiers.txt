@@ -1,0 +1,13 @@
+﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Opinion Modifiers
+
+arai_common_foe_opinion = {
+	opinion = 25
+	years = 10
+	decaying = yes
+}
+
+arai_historic_reconciliation_opinion = {
+	opinion = 20
+	years = 15
+	decaying = yes
+}

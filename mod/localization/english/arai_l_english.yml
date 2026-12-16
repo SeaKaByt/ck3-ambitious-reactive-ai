@@ -111,6 +111,11 @@
  setting_arai_high_value_targets_on_desc:0 "AI rulers strongly prioritize declaring war on high-value realms holding special buildings/mines, high development (25+/40+), fertile farmlands/floodplains, or rich monthly income, or prized Trade Goods (Gold, Silver, Gems, Silk, Spices, Iron, Horses) — turning wealthy centers into true contested prizes."
  setting_arai_high_value_targets_off:0 "Disabled"
  setting_arai_high_value_targets_off_desc:0 "Use vanilla war-target valuation."
+ rule_arai_geopolitical_rivalry_rule:0 "Realpolitik AI: Geopolitical Rivalries"
+ setting_arai_geopolitical_rivalry_on:0 "Enabled"
+ setting_arai_geopolitical_rivalry_on_desc:0 "Major neighboring realms with overlapping claims or historic hostility form realm-anchored Geopolitical Rivalries that persist across generations until power shifts, borders resolve, a common coalition threat unites them, or 25+ years of peace bring reconciliation."
+ setting_arai_geopolitical_rivalry_off:0 "Disabled"
+ setting_arai_geopolitical_rivalry_off_desc:0 "Disable Geopolitical Rivalries."
 # v1.6.0 High-Value Homeland Protection
  arai_protect_rich_homeland_reason:0 "Seeking allies to safeguard prized lands and resources: $VALUE|=+0$"
  arai_defending_crown_jewel:0 "Defending the Crown Jewels"

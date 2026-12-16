@@ -111,6 +111,11 @@
  setting_arai_high_value_targets_on_desc:0 "AI 領主宣戰時會強烈垂涎高價值目標：擁有特殊建築／金礦名城、高發展度（25+／40+）、肥沃農田／泛濫平原、高收入或珍稀貿易產品（黃金／白銀／寶石／絲綢／香料／玉石／鐵礦／良馬）的富庶領地，令核心富地真正成為兵家必爭之地（貪婪與野心領主更甚）。"
  setting_arai_high_value_targets_off:0 "關閉"
  setting_arai_high_value_targets_off_desc:0 "恢復原版 AI 宣戰目標評分。"
+ rule_arai_geopolitical_rivalry_rule:0 "現實政治 AI：地緣宿敵系統"
+ setting_arai_geopolitical_rivalry_on:0 "開啟"
+ setting_arai_geopolitical_rivalry_on_desc:0 "擁有法理重疊或歷史敵意的主要鄰國會結成綁定頭銜的地緣宿敵，跨越世代延續，直到實力失衡、邊界爭端消解、共同加入反霸權聯盟，或持續和平 25 年以上達成歷史和解為止。"
+ setting_arai_geopolitical_rivalry_off:0 "關閉"
+ setting_arai_geopolitical_rivalry_off_desc:0 "關閉地緣宿敵系統。"
 # v1.6.0 High-Value Homeland Protection (繁體中文)
  arai_protect_rich_homeland_reason:0 "尋求盟友守護富庶領地與珍稀產地：$VALUE|=+0$"
  arai_defending_crown_jewel:0 "誓守富庶核心領地"

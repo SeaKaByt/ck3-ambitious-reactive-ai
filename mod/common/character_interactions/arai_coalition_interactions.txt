@@ -63,6 +63,7 @@ arai_join_coalition_interaction = {
 			limit = { scope:recipient = { exists = var:arai_active_coalition_situation } }
 			scope:recipient.var:arai_active_coalition_situation = {
 				add_manual_participant = scope:actor
+				arai_check_coalition_rivalry_reconciliation_effect = yes
 			}
 		}
 		else = {
@@ -74,6 +75,7 @@ arai_join_coalition_interaction = {
 						NOT = { var:arai_situation_hegemon ?= scope:actor }
 					}
 					add_manual_participant = scope:actor
+					arai_check_coalition_rivalry_reconciliation_effect = yes
 				}
 			}
 		}

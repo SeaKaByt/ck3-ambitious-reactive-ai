@@ -1,0 +1,40 @@
+﻿l_english:
+ # Modifiers (evocative & immersive, no raw stat dumps)
+ arai_geopolitical_rival_stance:0 "Geopolitical Rivalry"
+ arai_geopolitical_rival_stance_desc:0 "This ruler views a peer neighboring realm as a historic geopolitical adversary, keeping armies sharp and refusing casual dynastic compromises."
+ arai_rivalry_common_foe_pact:0 "Common Foe Pact"
+ arai_rivalry_common_foe_pact_desc:0 "Faced with an overbearing hegemon, former geopolitical rivals have set aside generations of border grudges to stand shoulder to shoulder."
+ arai_historic_reconciliation_modifier:0 "Historic Reconciliation"
+ arai_historic_reconciliation_modifier_desc:0 "Having recently buried an old geopolitical rivalry, this court is disinclined to reignite border feuds anytime soon."
+
+ # Opinion Modifiers
+ arai_common_foe_opinion:0 "United Against a Common Foe"
+ arai_historic_reconciliation_opinion:0 "Historic Reconciliation"
+
+ # Marriage & Diplomatic Interactions
+ arai_geopolitical_rivals_marriage_reason:0 "Geopolitical Rivals: $VALUE|=+0$"
+ arai_propose_historic_reconciliation_interaction:0 "Propose Historic Reconciliation"
+ arai_propose_historic_reconciliation_interaction_desc:0 "Extend an olive branch to your Geopolitical Rival after a decade of peace, formally ending the generations-old rivalry between your two realms."
+ arai_rivalry_reconcile_10_years_tt:0 "You and your Geopolitical Rival must have been at peace with each other for at least 10 years."
+ arai_rivalry_long_peace_reason:0 "Two Decades of Peace: $VALUE|=+0$"
+
+ # Interface Messages
+ arai_msg_rivalry_formed_title:0 "Geopolitical Rivalry Declared"
+ arai_msg_rivalry_formed_desc:0 "Contested borders and strategic ambition have locked your realm into a Geopolitical Rivalry with [rivalry_b.GetPrimaryTitle.GetNameNoTier] ([rivalry_b.GetTitledFirstName])."
+ arai_msg_rivalry_formed_reverse_desc:0 "Contested borders and strategic ambition have locked your realm into a Geopolitical Rivalry with [rivalry_a.GetPrimaryTitle.GetNameNoTier] ([rivalry_a.GetTitledFirstName])."
+
+ arai_msg_rivalry_common_foe_title:0 "Old Rivalries Set Aside Against a Common Foe"
+ arai_msg_rivalry_common_foe_desc:0 "Standing together in the same anti-hegemon Coalition, your realm and [rivalry_b.GetPrimaryTitle.GetNameNoTier] ([rivalry_b.GetTitledFirstName]) have dissolved your Geopolitical Rivalry and forged a Common Foe Pact."
+ arai_msg_rivalry_common_foe_reverse_desc:0 "Standing together in the same anti-hegemon Coalition, your realm and [rivalry_a.GetPrimaryTitle.GetNameNoTier] ([rivalry_a.GetTitledFirstName]) have dissolved your Geopolitical Rivalry and forged a Common Foe Pact."
+
+ arai_msg_rivalry_eclipsed_title:0 "Geopolitical Rival Eclipsed"
+ arai_msg_rivalry_eclipsed_desc:0 "The balance of power has shifted decisively: [eclipse_rival.GetPrimaryTitle.GetNameNoTier] can no longer match your realm as a peer Geopolitical Rival."
+ arai_msg_rivalry_eclipsed_reverse_desc:0 "The balance of power has shifted decisively: your Geopolitical Rivalry with [self_holder.GetPrimaryTitle.GetNameNoTier] has ended."
+
+ arai_msg_rivalry_borders_resolved_title:0 "Geopolitical Disputes Resolved"
+ arai_msg_rivalry_borders_resolved_desc:0 "With fifteen years free of shared borders or overlapping de jure claims, your Geopolitical Rivalry with [rival_holder.GetPrimaryTitle.GetNameNoTier] has naturally faded."
+ arai_msg_rivalry_borders_resolved_reverse_desc:0 "With fifteen years free of shared borders or overlapping de jure claims, your Geopolitical Rivalry with [self_holder.GetPrimaryTitle.GetNameNoTier] has naturally faded."
+
+ arai_msg_rivalry_detente_title:0 "Generational Détente"
+ arai_msg_rivalry_detente_desc:0 "Twenty-five continuous years of peace have healed old wounds: your Geopolitical Rivalry with [rival_holder.GetPrimaryTitle.GetNameNoTier] has come to a peaceful end."
+ arai_msg_rivalry_detente_reverse_desc:0 "Twenty-five continuous years of peace have healed old wounds: your Geopolitical Rivalry with [self_holder.GetPrimaryTitle.GetNameNoTier] has come to a peaceful end."
