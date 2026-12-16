@@ -42,6 +42,8 @@
  # Situation Participant Group: Hegemon Allies
  hegemon_ally:0 "霸權盟友"
  hegemon_ally_desc:0 "與目標霸權結盟的獨立統治者，置身於反霸權懲罰條約之外。"
+ arai_coalition_crisis_participant_group_hegemon_ally:0 "霸權盟友"
+ arai_coalition_crisis_participant_group_hegemon_ally_desc:0 "與目標霸權結盟的獨立統治者，置身於反霸權包圍網之外。"
 
  # Situation Phase Modifier Sets
  arai_coalition_alert_effects:0 "包圍網警戒"

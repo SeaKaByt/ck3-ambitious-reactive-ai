@@ -42,6 +42,8 @@
  # Situation Participant Group: Hegemon Allies
  hegemon_ally:0 "Hegemon Allies"
  hegemon_ally_desc:0 "Independent rulers allied to the targeted hegemon, standing outside the coalition's punitive pact."
+ arai_coalition_crisis_participant_group_hegemon_ally:0 "Hegemon Allies"
+ arai_coalition_crisis_participant_group_hegemon_ally_desc:0 "Independent rulers allied to the target Hegemon, standing outside the anti-hegemon coalition."
 
  # Situation Phase Modifier Sets
  arai_coalition_alert_effects:0 "Coalition Watch"

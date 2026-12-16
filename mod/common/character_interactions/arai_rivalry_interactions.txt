@@ -145,6 +145,10 @@ arai_propose_historic_reconciliation_interaction = {
 		}
 	}
 
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+	}
+
 	ai_potential = {
 		is_adult = yes
 		is_independent_ruler = yes

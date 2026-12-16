@@ -1,257 +1,258 @@
-﻿# Ambitious & Reactive AI v1.0-rc1 - Strategic Status & Foreign Intelligence Events
-
-namespace = arai_status
-
+﻿# Deprecated in v0.7.0-beta: replaced by native dynamic character modifier tooltips & Situation panel
+# Ambitious & Reactive AI v1.0-rc1 - Strategic Status & Foreign Intelligence Events
+# 
+# namespace = arai_status
+# 
 # 0001: Self Strategic Intelligence Ledger
-arai_status.0001 = {
-	type = character_event
-	title = arai_status.0001.title
-	theme = diplomacy
-
-	left_portrait = {
-		character = root
-		animation = personality_rational
-	}
-
-	immediate = {
-		if = {
-			limit = { exists = primary_title.var:arai_geo_rival_title.holder }
-			primary_title.var:arai_geo_rival_title = {
-				save_scope_as = arai_rival_title
-			}
-			primary_title.var:arai_geo_rival_title.holder = {
-				save_scope_as = arai_rival_holder
-			}
-			if = {
-				limit = { primary_title = { has_variable = arai_geo_rivalry_peace_years } }
-				set_variable = {
-					name = arai_geo_peace_display
-					value = primary_title.var:arai_geo_rivalry_peace_years
-				}
-			}
-			else = {
-				set_variable = {
-					name = arai_geo_peace_display
-					value = 0
-				}
-			}
-		}
-	}
-
-	desc = {
-		# Aggressive Expansion
-		triggered_desc = {
-			trigger = { has_variable = arai_ae }
-			desc = arai_status.0001.desc.ae_active
-		}
-		triggered_desc = {
-			trigger = { NOT = { has_variable = arai_ae } }
-			desc = arai_status.0001.desc.ae_none
-		}
-
-		# Coalition & Tension
-		triggered_desc = {
-			trigger = {
-				exists = var:arai_active_coalition_situation
-				has_variable = arai_coalition_tension_display
-			}
-			desc = arai_status.0001.desc.coalition_tension
-		}
-		triggered_desc = {
-			trigger = {
-				exists = var:arai_active_coalition_situation
-				NOT = { has_variable = arai_coalition_tension_display }
-			}
-			desc = arai_status.0001.desc.coalition_no_tension
-		}
-		triggered_desc = {
-			trigger = { NOT = { exists = var:arai_active_coalition_situation } }
-			desc = arai_status.0001.desc.coalition_none
-		}
-
-		# Containment Pact
-		triggered_desc = {
-			trigger = { has_character_modifier = arai_containment_pact }
-			desc = arai_status.0001.desc.containment_pact
-		}
-
-		# Geopolitical Rivalry
-		triggered_desc = {
-			trigger = {
-				exists = primary_title.var:arai_geo_rival_title.holder
-			}
-			desc = arai_status.0001.desc.rivalry_active
-		}
-		triggered_desc = {
-			trigger = {
-				NOT = { exists = primary_title.var:arai_geo_rival_title.holder }
-			}
-			desc = arai_status.0001.desc.rivalry_none
-		}
-
-		# MIV Bridge & Paper-Tiger Status
-		triggered_desc = {
-			trigger = { has_global_variable = miv_is_loaded }
-			desc = arai_status.0001.desc.miv_loaded
-		}
-		triggered_desc = {
-			trigger = { NOT = { has_global_variable = miv_is_loaded } }
-			desc = arai_status.0001.desc.miv_standalone
-		}
-		triggered_desc = {
-			trigger = { has_character_modifier = arai_miv_fractured_vassals }
-			desc = arai_status.0001.desc.paper_tiger
-		}
-	}
-
-	option = {
-		name = arai_status.0001.a
-	}
-}
-
+# arai_status.0001 = {
+# 	type = character_event
+# 	title = arai_status.0001.title
+# 	theme = diplomacy
+# 
+# 	left_portrait = {
+# 		character = root
+# 		animation = personality_rational
+# 	}
+# 
+# 	immediate = {
+# 		if = {
+# 			limit = { exists = primary_title.var:arai_geo_rival_title.holder }
+# 			primary_title.var:arai_geo_rival_title = {
+# 				save_scope_as = arai_rival_title
+# 			}
+# 			primary_title.var:arai_geo_rival_title.holder = {
+# 				save_scope_as = arai_rival_holder
+# 			}
+# 			if = {
+# 				limit = { primary_title = { has_variable = arai_geo_rivalry_peace_years } }
+# 				set_variable = {
+# 					name = arai_geo_peace_display
+# 					value = primary_title.var:arai_geo_rivalry_peace_years
+# 				}
+# 			}
+# 			else = {
+# 				set_variable = {
+# 					name = arai_geo_peace_display
+# 					value = 0
+# 				}
+# 			}
+# 		}
+# 	}
+# 
+# 	desc = {
+# 		# Aggressive Expansion
+# 		triggered_desc = {
+# 			trigger = { has_variable = arai_ae }
+# 			desc = arai_status.0001.desc.ae_active
+# 		}
+# 		triggered_desc = {
+# 			trigger = { NOT = { has_variable = arai_ae } }
+# 			desc = arai_status.0001.desc.ae_none
+# 		}
+# 
+# 		# Coalition & Tension
+# 		triggered_desc = {
+# 			trigger = {
+# 				exists = var:arai_active_coalition_situation
+# 				has_variable = arai_coalition_tension_display
+# 			}
+# 			desc = arai_status.0001.desc.coalition_tension
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				exists = var:arai_active_coalition_situation
+# 				NOT = { has_variable = arai_coalition_tension_display }
+# 			}
+# 			desc = arai_status.0001.desc.coalition_no_tension
+# 		}
+# 		triggered_desc = {
+# 			trigger = { NOT = { exists = var:arai_active_coalition_situation } }
+# 			desc = arai_status.0001.desc.coalition_none
+# 		}
+# 
+# 		# Containment Pact
+# 		triggered_desc = {
+# 			trigger = { has_character_modifier = arai_containment_pact }
+# 			desc = arai_status.0001.desc.containment_pact
+# 		}
+# 
+# 		# Geopolitical Rivalry
+# 		triggered_desc = {
+# 			trigger = {
+# 				exists = primary_title.var:arai_geo_rival_title.holder
+# 			}
+# 			desc = arai_status.0001.desc.rivalry_active
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				NOT = { exists = primary_title.var:arai_geo_rival_title.holder }
+# 			}
+# 			desc = arai_status.0001.desc.rivalry_none
+# 		}
+# 
+# 		# MIV Bridge & Paper-Tiger Status
+# 		triggered_desc = {
+# 			trigger = { has_global_variable = miv_is_loaded }
+# 			desc = arai_status.0001.desc.miv_loaded
+# 		}
+# 		triggered_desc = {
+# 			trigger = { NOT = { has_global_variable = miv_is_loaded } }
+# 			desc = arai_status.0001.desc.miv_standalone
+# 		}
+# 		triggered_desc = {
+# 			trigger = { has_character_modifier = arai_miv_fractured_vassals }
+# 			desc = arai_status.0001.desc.paper_tiger
+# 		}
+# 	}
+# 
+# 	option = {
+# 		name = arai_status.0001.a
+# 	}
+# }
+# 
 # 0002: Foreign Ruler Intelligence Brief
-arai_status.0002 = {
-	type = character_event
-	title = arai_status.0002.title
-	theme = intrigue
-
-	left_portrait = {
-		character = root
-		animation = scheme
-	}
-	right_portrait = {
-		character = scope:arai_intel_target
-		animation = personality_bold
-	}
-
-	immediate = {
-		scope:arai_intel_target = {
-			if = {
-				limit = { exists = primary_title.var:arai_geo_rival_title.holder }
-				primary_title.var:arai_geo_rival_title = {
-					save_scope_as = arai_target_rival_title
-				}
-				primary_title.var:arai_geo_rival_title.holder = {
-					save_scope_as = arai_target_rival_holder
-				}
-			}
-		}
-	}
-
-	desc = {
-		desc = arai_status.0002.desc.intro
-
-		# Target AE
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = { has_variable = arai_ae }
-			}
-			desc = arai_status.0002.desc.ae_active
-		}
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = { NOT = { has_variable = arai_ae } }
-			}
-			desc = arai_status.0002.desc.ae_none
-		}
-
-		# Target Coalition & Tension
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					exists = var:arai_active_coalition_situation
-					has_variable = arai_coalition_tension_display
-				}
-			}
-			desc = arai_status.0002.desc.coalition_tension
-		}
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					exists = var:arai_active_coalition_situation
-					NOT = { has_variable = arai_coalition_tension_display }
-				}
-			}
-			desc = arai_status.0002.desc.coalition_no_tension
-		}
-
-		# Paper-Tiger Status
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = { has_character_modifier = arai_miv_fractured_vassals }
-			}
-			desc = arai_status.0002.desc.paper_tiger
-		}
-
-		# Geopolitical Rivalry
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					exists = primary_title.var:arai_geo_rival_title.holder
-				}
-			}
-			desc = arai_status.0002.desc.rivalry_active
-		}
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					NOT = { exists = primary_title.var:arai_geo_rival_title.holder }
-				}
-			}
-			desc = arai_status.0002.desc.rivalry_none
-		}
-
-		# Grand Ambition Intel (Fair Fog-of-War)
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					has_variable = arai_ambition_target
-					var:arai_ambition_archetype ?= flag:consolidator
-				}
-				OR = {
-					scope:arai_intel_target = { has_variable = arai_leaked_to_target }
-					root = { cp:councillor_spymaster ?= { intrigue >= 15 } }
-				}
-			}
-			desc = arai_status.0002.desc.ambition_consolidator
-		}
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					has_variable = arai_ambition_target
-					var:arai_ambition_archetype ?= flag:puppeteer
-				}
-				OR = {
-					scope:arai_intel_target = { has_variable = arai_leaked_to_target }
-					root = { cp:councillor_spymaster ?= { intrigue >= 15 } }
-				}
-			}
-			desc = arai_status.0002.desc.ambition_puppeteer
-		}
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = {
-					has_variable = arai_ambition_target
-					var:arai_ambition_archetype ?= flag:coalition_architect
-				}
-				OR = {
-					scope:arai_intel_target = { has_variable = arai_leaked_to_target }
-					root = { cp:councillor_spymaster ?= { intrigue >= 15 } }
-				}
-			}
-			desc = arai_status.0002.desc.ambition_architect
-		}
-		triggered_desc = {
-			trigger = {
-				scope:arai_intel_target = { has_variable = arai_ambition_target }
-				NOT = { scope:arai_intel_target = { has_variable = arai_leaked_to_target } }
-				NOT = { root = { cp:councillor_spymaster ?= { intrigue >= 15 } } }
-			}
-			desc = arai_status.0002.desc.ambition_hidden
-		}
-	}
-
-	option = {
-		name = arai_status.0002.a
-	}
-}
+# arai_status.0002 = {
+# 	type = character_event
+# 	title = arai_status.0002.title
+# 	theme = intrigue
+# 
+# 	left_portrait = {
+# 		character = root
+# 		animation = scheme
+# 	}
+# 	right_portrait = {
+# 		character = scope:arai_intel_target
+# 		animation = personality_bold
+# 	}
+# 
+# 	immediate = {
+# 		scope:arai_intel_target = {
+# 			if = {
+# 				limit = { exists = primary_title.var:arai_geo_rival_title.holder }
+# 				primary_title.var:arai_geo_rival_title = {
+# 					save_scope_as = arai_target_rival_title
+# 				}
+# 				primary_title.var:arai_geo_rival_title.holder = {
+# 					save_scope_as = arai_target_rival_holder
+# 				}
+# 			}
+# 		}
+# 	}
+# 
+# 	desc = {
+# 		desc = arai_status.0002.desc.intro
+# 
+# 		# Target AE
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = { has_variable = arai_ae }
+# 			}
+# 			desc = arai_status.0002.desc.ae_active
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = { NOT = { has_variable = arai_ae } }
+# 			}
+# 			desc = arai_status.0002.desc.ae_none
+# 		}
+# 
+# 		# Target Coalition & Tension
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					exists = var:arai_active_coalition_situation
+# 					has_variable = arai_coalition_tension_display
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.coalition_tension
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					exists = var:arai_active_coalition_situation
+# 					NOT = { has_variable = arai_coalition_tension_display }
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.coalition_no_tension
+# 		}
+# 
+# 		# Paper-Tiger Status
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = { has_character_modifier = arai_miv_fractured_vassals }
+# 			}
+# 			desc = arai_status.0002.desc.paper_tiger
+# 		}
+# 
+# 		# Geopolitical Rivalry
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					exists = primary_title.var:arai_geo_rival_title.holder
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.rivalry_active
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					NOT = { exists = primary_title.var:arai_geo_rival_title.holder }
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.rivalry_none
+# 		}
+# 
+# 		# Grand Ambition Intel (Fair Fog-of-War)
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					has_variable = arai_ambition_target
+# 					var:arai_ambition_archetype ?= flag:consolidator
+# 				}
+# 				OR = {
+# 					scope:arai_intel_target = { has_variable = arai_leaked_to_target }
+# 					root = { cp:councillor_spymaster ?= { intrigue >= 15 } }
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.ambition_consolidator
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					has_variable = arai_ambition_target
+# 					var:arai_ambition_archetype ?= flag:puppeteer
+# 				}
+# 				OR = {
+# 					scope:arai_intel_target = { has_variable = arai_leaked_to_target }
+# 					root = { cp:councillor_spymaster ?= { intrigue >= 15 } }
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.ambition_puppeteer
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = {
+# 					has_variable = arai_ambition_target
+# 					var:arai_ambition_archetype ?= flag:coalition_architect
+# 				}
+# 				OR = {
+# 					scope:arai_intel_target = { has_variable = arai_leaked_to_target }
+# 					root = { cp:councillor_spymaster ?= { intrigue >= 15 } }
+# 				}
+# 			}
+# 			desc = arai_status.0002.desc.ambition_architect
+# 		}
+# 		triggered_desc = {
+# 			trigger = {
+# 				scope:arai_intel_target = { has_variable = arai_ambition_target }
+# 				NOT = { scope:arai_intel_target = { has_variable = arai_leaked_to_target } }
+# 				NOT = { root = { cp:councillor_spymaster ?= { intrigue >= 15 } } }
+# 			}
+# 			desc = arai_status.0002.desc.ambition_hidden
+# 		}
+# 	}
+# 
+# 	option = {
+# 		name = arai_status.0002.a
+# 	}
+# }

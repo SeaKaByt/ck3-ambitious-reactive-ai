@@ -2,8 +2,6 @@
  # Story Cycle Visualizations
  story_arai_coalition_tension:0 "反霸權包圍網戰爭張力"
  story_arai_coalition_tension_desc:0 "追蹤新興征服者與周邊反霸權包圍網之間不斷升溫的戰爭張力。"
- story_arai_grand_ambition:0 "宏大野心"
- story_arai_grand_ambition_desc:0 "主要統治者針對選定宿敵推行的多年期地緣戰略圖謀。"
  ARAI_COALITION_TENSION_STORY_STRING:0 "反霸權包圍網正監視此領地的擴張（目前 AE：[Story.GetOwner.MakeScope.Var('arai_ae').GetValue|0]｜戰爭張力：[Story.MakeScope.Var('arai_coalition_tension').GetValue|0]%）。張力會隨高 AE 上升，並在和平時期下降。"
  ARAI_TENSION_COUNTER_LABEL:0 "聯盟戰爭張力"
  ARAI_TENSION_MIN_LABEL:0 "0%（平靜）"

@@ -122,6 +122,23 @@ arai_coalition_crisis = {
 			icon = "gfx/interface/icons/flat_icons/army.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/armory.dds"
 			max_duration = { years = 25 }
+			on_start = {
+				var:arai_situation_hegemon ?= {
+					remove_character_modifier = arai_coalition_tension_critical
+					if = {
+						limit = { NOT = { has_character_modifier = arai_coalition_tension_rising } }
+						add_character_modifier = { modifier = arai_coalition_tension_rising }
+					}
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = msg_joined_confederation
+							title = arai_msg_tension_50_title
+							desc = arai_msg_tension_50_desc
+						}
+					}
+				}
+			}
 			future_phases = {
 				phase_coalition_ultimatum = {
 					takeover_type = points
@@ -166,6 +183,23 @@ arai_coalition_crisis = {
 			icon = "gfx/interface/icons/flat_icons/declare_war.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/battlefield.dds"
 			max_duration = { years = 25 }
+			on_start = {
+				var:arai_situation_hegemon ?= {
+					remove_character_modifier = arai_coalition_tension_rising
+					if = {
+						limit = { NOT = { has_character_modifier = arai_coalition_tension_critical } }
+						add_character_modifier = { modifier = arai_coalition_tension_critical }
+					}
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = msg_joined_confederation
+							title = arai_msg_tension_75_title
+							desc = arai_msg_tension_75_desc
+						}
+					}
+				}
+			}
 			modifier_sets = {
 				arai_coalition_ultimatum_effects = {
 					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"

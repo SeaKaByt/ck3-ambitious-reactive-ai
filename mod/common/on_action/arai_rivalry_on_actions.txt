@@ -7,6 +7,28 @@ yearly_playable_pulse = {
 	}
 }
 
+on_game_start_after_lobby = {
+	on_actions = {
+		arai_on_game_start_fragile_alliances
+	}
+}
+
+arai_on_game_start_fragile_alliances = {
+	trigger = {
+		has_game_rule = arai_geopolitical_rivalry_on
+	}
+	effect = {
+		every_independent_ruler = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_duchy
+			}
+			arai_detect_fragile_alliance_effect = yes
+		}
+	}
+}
+
 on_war_started = {
 	on_actions = {
 		arai_on_war_started_rivalry_reset
@@ -126,19 +148,13 @@ arai_on_yearly_rivalry_maintenance = {
 			else = {
 				scope:rival_title.holder = { save_scope_as = rival_holder }
 
-				# Refresh visible mindset stance modifier (handles ruler succession seamlessly!)
-				if = {
-					limit = { NOT = { has_character_modifier = arai_geopolitical_rival_stance } }
-					add_character_modifier = {
-						modifier = arai_geopolitical_rival_stance
-						years = 2
-					}
-				}
-				else = {
-					add_character_modifier = {
-						modifier = arai_geopolitical_rival_stance
-						years = 2
-					}
+				# Refresh visible mindset stance modifier with live rival title/holder tooltip
+				scope:rival_title = { save_scope_as = arai_rival_title_scope }
+				remove_character_modifier = arai_geopolitical_rival_stance
+				add_character_modifier = {
+					modifier = arai_geopolitical_rival_stance
+					years = 2
+					desc = arai_geopolitical_rival_stance_custom_desc
 				}
 
 				# Update peace years counter on self_title
@@ -305,6 +321,165 @@ arai_on_yearly_rivalry_maintenance = {
 				limit = { exists = scope:arai_rivalry_candidate }
 				scope:arai_rivalry_candidate = { save_scope_as = rivalry_target }
 				arai_establish_geopolitical_rivalry_effect = yes
+			}
+		}
+
+		# C. OPTION A: UNEASY MARRIAGE ALLIANCE MAINTENANCE, AUTO-ESCALATION ON BREAK, & DETECTION
+		if = {
+			limit = {
+				primary_title = { has_variable = arai_fragile_ally_title }
+			}
+			save_scope_as = fragile_self
+			primary_title = { save_scope_as = self_title }
+			primary_title.var:arai_fragile_ally_title = { save_scope_as = fragile_title }
+
+			if = {
+				limit = {
+					OR = {
+						is_independent_ruler = no
+						highest_held_title_tier < tier_duchy
+						NOT = { scope:fragile_title = { exists = holder } }
+						scope:fragile_title.holder = {
+							OR = {
+								is_alive = no
+								is_landed = no
+								is_independent_ruler = no
+								highest_held_title_tier < tier_duchy
+								NOT = { primary_title = scope:fragile_title }
+							}
+						}
+					}
+				}
+				arai_clear_fragile_alliance_effect = yes
+			}
+			else_if = {
+				limit = {
+					NOT = { is_allied_to = scope:fragile_title.holder }
+				}
+				# Marriage tie broke: clear fragile alliance & immediately lock in formal Geopolitical Rivalry!
+				scope:fragile_title.holder = { save_scope_as = fragile_former_ally }
+				arai_clear_fragile_alliance_effect = yes
+				if = {
+					limit = {
+						NOT = { scope:self_title = { has_variable = arai_geo_rival_title } }
+						NOT = { scope:fragile_title = { has_variable = arai_geo_rival_title } }
+					}
+					scope:fragile_former_ally = { save_scope_as = rivalry_target }
+					arai_establish_geopolitical_rivalry_effect = yes
+				}
+			}
+			else_if = {
+				limit = {
+					opinion = { target = scope:fragile_title.holder value >= 35 }
+					scope:fragile_title.holder = {
+						opinion = { target = scope:fragile_self value >= 35 }
+					}
+					NOT = {
+						any_sub_realm_county = {
+							target_is_de_jure_liege_or_above = scope:fragile_title
+						}
+					}
+					scope:fragile_title.holder = {
+						NOT = {
+							any_sub_realm_county = {
+								target_is_de_jure_liege_or_above = scope:self_title
+							}
+						}
+					}
+				}
+				arai_clear_fragile_alliance_effect = yes
+			}
+			else = {
+				scope:fragile_title = { save_scope_as = arai_fragile_ally_title_scope }
+				remove_character_modifier = arai_fragile_marriage_alliance
+				add_character_modifier = {
+					modifier = arai_fragile_marriage_alliance
+					years = 2
+					desc = arai_fragile_marriage_alliance_custom_desc
+				}
+			}
+		}
+		else = {
+			arai_detect_fragile_alliance_effect = yes
+		}
+
+		# D. PART 5: POSITIVE SELF-PRESERVATION & BALANCE-OF-POWER MINDSET MODIFIERS (AI)
+		if = {
+			limit = {
+				is_ai = yes
+				is_independent_ruler = yes
+				is_landed = yes
+			}
+			# 1. Seeking Defensive Pact
+			if = {
+				limit = {
+					any_ally = { count < 2 }
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						NOT = { this = root }
+						NOT = { is_allied_to = root }
+						OR = {
+							max_military_strength >= {
+								value = root.max_military_strength
+								multiply = 2.0
+							}
+							AND = {
+								has_variable = arai_ae
+								var:arai_ae >= 50
+							}
+						}
+					}
+				}
+				add_character_modifier = {
+					modifier = arai_seeking_defensive_ally
+					years = 2
+				}
+			}
+			else = {
+				remove_character_modifier = arai_seeking_defensive_ally
+			}
+
+			# 2. Balance-of-Power Patron
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_kingdom
+					OR = {
+						primary_title = { has_variable = arai_geo_rival_title }
+						any_neighboring_and_across_water_top_liege_realm_owner = {
+							has_variable = arai_ae
+							var:arai_ae >= 50
+						}
+					}
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						has_character_modifier = arai_seeking_defensive_ally
+					}
+				}
+				add_character_modifier = {
+					modifier = arai_balance_of_power_patron
+					years = 2
+				}
+			}
+			else = {
+				remove_character_modifier = arai_balance_of_power_patron
+			}
+
+			# 3. Common-Foe Entente
+			if = {
+				limit = {
+					primary_title = { has_variable = arai_geo_rival_title }
+					any_independent_ruler = {
+						NOT = { this = root }
+						NOT = { is_allied_to = root }
+						exists = primary_title
+						primary_title.var:arai_geo_rival_title ?= root.primary_title.var:arai_geo_rival_title
+					}
+				}
+				add_character_modifier = {
+					modifier = arai_common_foe_entente
+					years = 3
+				}
+			}
+			else = {
+				remove_character_modifier = arai_common_foe_entente
 			}
 		}
 	}

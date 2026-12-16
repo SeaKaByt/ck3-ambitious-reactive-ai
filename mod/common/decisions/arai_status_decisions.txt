@@ -1,39 +1,40 @@
-﻿# Ambitious & Reactive AI v1.0-rc1 - On-Demand Player Strategic Status Decision
-
-arai_check_strategic_status_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
-	}
-	ai_check_interval = 0
-	sort_order = 90
-
-	desc = arai_check_strategic_status_decision_desc
-	selection_tooltip = arai_check_strategic_status_decision_tooltip
-	confirm_text = arai_check_strategic_status_decision_confirm
-
-	is_shown = {
-		is_ai = no
-		OR = {
-			has_variable = arai_ae
-			exists = var:arai_active_coalition_situation
-			has_character_modifier = arai_miv_fractured_vassals
-			has_character_modifier = arai_containment_pact
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		is_alive = yes
-	}
-
-	effect = {
-		trigger_event = arai_status.0001
-	}
-
-	ai_potential = {
-		always = no
-	}
-
-	ai_will_do = {
-		base = 0
-	}
-}
+﻿# Deprecated in v0.7.0-beta: replaced by native dynamic character modifier tooltips & Situation panel
+# Ambitious & Reactive AI v1.0-rc1 - On-Demand Player Strategic Status Decision
+# 
+# arai_check_strategic_status_decision = {
+# 	picture = {
+# 		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+# 	}
+# 	ai_check_interval = 0
+# 	sort_order = 90
+# 
+# 	desc = arai_check_strategic_status_decision_desc
+# 	selection_tooltip = arai_check_strategic_status_decision_tooltip
+# 	confirm_text = arai_check_strategic_status_decision_confirm
+# 
+# 	is_shown = {
+# 		is_ai = no
+# 		OR = {
+# 			has_variable = arai_ae
+# 			exists = var:arai_active_coalition_situation
+# 			has_character_modifier = arai_miv_fractured_vassals
+# 			has_character_modifier = arai_containment_pact
+# 		}
+# 	}
+# 
+# 	is_valid_showing_failures_only = {
+# 		is_alive = yes
+# 	}
+# 
+# 	effect = {
+# 		trigger_event = arai_status.0001
+# 	}
+# 
+# 	ai_potential = {
+# 		always = no
+# 	}
+# 
+# 	ai_will_do = {
+# 		base = 0
+# 	}
+# }

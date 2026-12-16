@@ -16,11 +16,12 @@ arai_sync_ae_modifiers_effect = {
 	}
 	else_if = {
 		limit = { var:arai_ae < 50 }
+		remove_character_modifier = arai_ae_tier_1
 		remove_character_modifier = arai_ae_tier_2
 		remove_character_modifier = arai_ae_tier_3
-		if = {
-			limit = { NOT = { has_character_modifier = arai_ae_tier_1 } }
-			add_character_modifier = { modifier = arai_ae_tier_1 }
+		add_character_modifier = {
+			modifier = arai_ae_tier_1
+			desc = arai_ae_tier_1_custom_desc
 		}
 	}
 	else_if = {
@@ -38,10 +39,11 @@ arai_sync_ae_modifiers_effect = {
 			}
 		}
 		remove_character_modifier = arai_ae_tier_1
+		remove_character_modifier = arai_ae_tier_2
 		remove_character_modifier = arai_ae_tier_3
-		if = {
-			limit = { NOT = { has_character_modifier = arai_ae_tier_2 } }
-			add_character_modifier = { modifier = arai_ae_tier_2 }
+		add_character_modifier = {
+			modifier = arai_ae_tier_2
+			desc = arai_ae_tier_2_custom_desc
 		}
 	}
 	else = {
@@ -59,9 +61,10 @@ arai_sync_ae_modifiers_effect = {
 		}
 		remove_character_modifier = arai_ae_tier_1
 		remove_character_modifier = arai_ae_tier_2
-		if = {
-			limit = { NOT = { has_character_modifier = arai_ae_tier_3 } }
-			add_character_modifier = { modifier = arai_ae_tier_3 }
+		remove_character_modifier = arai_ae_tier_3
+		add_character_modifier = {
+			modifier = arai_ae_tier_3
+			desc = arai_ae_tier_3_custom_desc
 		}
 	}
 }
@@ -402,10 +405,6 @@ arai_disband_active_coalition_with_truces_effect = {
 	}
 	remove_character_modifier = arai_coalition_tension_rising
 	remove_character_modifier = arai_coalition_tension_critical
-	if = {
-		limit = { has_variable = arai_coalition_tension_display }
-		remove_variable = arai_coalition_tension_display
-	}
 }
 
 # Liberate 1 eligible non-core King vassal (root = hegemon; never touches capital county/duchy or directly held titles)

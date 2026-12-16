@@ -3,52 +3,13 @@
 story_arai_coalition_tension = {
 	visible = no
 
-	icon = {
-		trigger = { always = yes }
-		reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds"
-	}
-	background = {
-		reference = "gfx/interface/illustrations/event_scenes/armory.dds"
-	}
-
-	visualization = {
-		custom_string_key = "ARAI_COALITION_TENSION_STORY_STRING"
-		basic_counter = {
-			variable_name = "arai_coalition_tension"
-			min = 0
-			max = 100
-			label = "ARAI_TENSION_COUNTER_LABEL"
-			min_label = "ARAI_TENSION_MIN_LABEL"
-			max_label = "ARAI_TENSION_MAX_LABEL"
-		}
-		modifiers = {
-			arai_coalition_tension_rising
-			arai_coalition_tension_critical
-			arai_containment_pact
-		}
-	}
-
 	on_setup = {
-		set_variable = {
-			name = arai_coalition_tension
-			value = 20
-		}
-		story_owner = {
-			set_variable = {
-				name = arai_coalition_tension_display
-				value = root.var:arai_coalition_tension
-			}
-		}
 	}
 
 	on_end = {
 		story_owner = {
 			remove_character_modifier = arai_coalition_tension_rising
 			remove_character_modifier = arai_coalition_tension_critical
-			if = {
-				limit = { has_variable = arai_coalition_tension_display }
-				remove_variable = arai_coalition_tension_display
-			}
 		}
 	}
 
@@ -87,154 +48,43 @@ story_arai_coalition_tension = {
 				else = {
 					story_owner = { save_scope_as = arai_tension_hegemon }
 
-					# Update tension based on AE tier, coalition size, and peacetime cooling
+					# Job A: Drive Situation catalysts (single source of truth in Situation Panel)
 					if = {
 						limit = { story_owner.var:arai_ae >= 85 }
-						change_variable = { name = arai_coalition_tension add = 18 }
 						story_owner.var:arai_active_coalition_situation ?= {
 							trigger_situation_catalyst = catalyst_arai_tension_tick_large
 						}
 					}
 					else_if = {
 						limit = { story_owner.var:arai_ae >= 65 }
-						change_variable = { name = arai_coalition_tension add = 12 }
 						story_owner.var:arai_active_coalition_situation ?= {
 							trigger_situation_catalyst = catalyst_arai_tension_tick_medium
 						}
 					}
 					else_if = {
 						limit = { story_owner.var:arai_ae >= 50 }
-						change_variable = { name = arai_coalition_tension add = 8 }
 						story_owner.var:arai_active_coalition_situation ?= {
 							trigger_situation_catalyst = catalyst_arai_tension_tick_small
 						}
 					}
 					else_if = {
-						limit = { story_owner = { is_at_war = no } }
-						change_variable = { name = arai_coalition_tension subtract = 10 }
+						limit = {
+							story_owner.var:arai_ae < 50
+							story_owner = { is_at_war = no }
+						}
 						story_owner.var:arai_active_coalition_situation ?= {
 							trigger_situation_catalyst = catalyst_arai_tension_cool
 						}
 					}
 
+					# Job B: When Phase 3 (phase_coalition_ultimatum) is active and hegemon is at peace, fire Ultimatum
 					if = {
 						limit = {
+							story_owner = { is_at_war = no }
 							story_owner.var:arai_active_coalition_situation = {
-								any_situation_participant = {
-									count >= 3
-									NOT = { this = scope:arai_tension_hegemon }
-									NOT = { is_allied_to = scope:arai_tension_hegemon }
-								}
+								situation_current_phase = phase_coalition_ultimatum
 							}
 						}
-						change_variable = { name = arai_coalition_tension add = 6 }
-					}
-
-					if = {
-						limit = { var:arai_coalition_tension < 0 }
-						set_variable = { name = arai_coalition_tension value = 0 }
-					}
-					else_if = {
-						limit = { var:arai_coalition_tension > 100 }
-						set_variable = { name = arai_coalition_tension value = 100 }
-					}
-
-					story_owner = {
-						set_variable = {
-							name = arai_coalition_tension_display
-							value = root.var:arai_coalition_tension
-						}
-					}
-
-					# Visibility warnings, modifiers & Situation phase sync
-					if = {
-						limit = { var:arai_coalition_tension < 50 }
-						if = {
-							limit = { has_variable = arai_warned_50 }
-							remove_variable = arai_warned_50
-						}
-						if = {
-							limit = { has_variable = arai_warned_75 }
-							remove_variable = arai_warned_75
-						}
-						story_owner = {
-							remove_character_modifier = arai_coalition_tension_rising
-							remove_character_modifier = arai_coalition_tension_critical
-							var:arai_active_coalition_situation ?= {
-								if = {
-									limit = { NOT = { situation_current_phase = phase_coalition_alert } }
-									situation_top_sub_region = { change_phase = phase_coalition_alert }
-								}
-							}
-						}
-					}
-					else_if = {
-						limit = {
-							var:arai_coalition_tension >= 50
-							var:arai_coalition_tension < 75
-						}
-						story_owner = {
-							remove_character_modifier = arai_coalition_tension_critical
-							if = {
-								limit = { NOT = { has_character_modifier = arai_coalition_tension_rising } }
-								add_character_modifier = { modifier = arai_coalition_tension_rising }
-							}
-							var:arai_active_coalition_situation ?= {
-								if = {
-									limit = { NOT = { situation_current_phase = phase_coalition_mobilization } }
-									situation_top_sub_region = { change_phase = phase_coalition_mobilization }
-								}
-							}
-						}
-						if = {
-							limit = { NOT = { has_variable = arai_warned_50 } }
-							set_variable = { name = arai_warned_50 value = yes }
-							if = {
-								limit = { story_owner = { is_ai = no } }
-								story_owner = {
-									send_interface_message = {
-										type = msg_joined_confederation
-										title = arai_msg_tension_50_title
-										desc = arai_msg_tension_50_desc
-									}
-								}
-							}
-						}
-					}
-					else_if = {
-						limit = { var:arai_coalition_tension >= 75 }
-						story_owner = {
-							remove_character_modifier = arai_coalition_tension_rising
-							if = {
-								limit = { NOT = { has_character_modifier = arai_coalition_tension_critical } }
-								add_character_modifier = { modifier = arai_coalition_tension_critical }
-							}
-							var:arai_active_coalition_situation ?= {
-								if = {
-									limit = { NOT = { situation_current_phase = phase_coalition_ultimatum } }
-									situation_top_sub_region = { change_phase = phase_coalition_ultimatum }
-								}
-							}
-						}
-						if = {
-							limit = { NOT = { has_variable = arai_warned_75 } }
-							set_variable = { name = arai_warned_75 value = yes }
-							if = {
-								limit = { story_owner = { is_ai = no } }
-								story_owner = {
-									send_interface_message = {
-										type = msg_joined_confederation
-										title = arai_msg_tension_75_title
-										desc = arai_msg_tension_75_desc
-									}
-								}
-							}
-						}
-					}
-
-					# At 100% Tension: pick strongest eligible coalition member and fire Ultimatum event
-					if = {
-						limit = { var:arai_coalition_tension >= 100 }
 						story_owner = { save_scope_as = hegemon }
 						story_owner.var:arai_active_coalition_situation = {
 							ordered_situation_participant = {

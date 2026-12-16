@@ -92,27 +92,32 @@ arai_on_yearly_ai_pulse = {
 			limit = {
 				has_game_rule = arai_ally_realism_on
 				is_at_war = yes
-				OR = {
-					# Homeland under defensive attack while fighting >= 2 wars
-					AND = {
-						any_character_war = { count >= 2 }
-						any_character_war = {
-							primary_defender = root
-						}
-					}
-					# Deeply bankrupt secondary ally (tier-scaled!) without strong honor traits
-					AND = {
-						NOT = { has_trait = brave }
-						NOT = { has_trait = just }
-						NOT = { has_trait = honest }
-						OR = {
-							AND = { primary_title.tier = tier_county gold < -150 }
-							AND = { primary_title.tier = tier_duchy gold < -300 }
-							AND = { primary_title.tier = tier_kingdom gold < -500 }
-							AND = { primary_title.tier >= tier_empire gold < -800 }
-						}
+			OR = {
+				# Homeland under defensive attack while fighting >= 2 wars
+				AND = {
+					any_character_war = { count >= 2 }
+					any_character_war = {
+						primary_defender = root
 					}
 				}
+				# Deeply bankrupt secondary ally (tier-scaled!) without strong honor traits
+				AND = {
+					NOT = { has_trait = brave }
+					NOT = { has_trait = just }
+					NOT = { has_trait = honest }
+					OR = {
+						AND = { primary_title.tier = tier_county gold < -150 }
+						AND = { primary_title.tier = tier_duchy gold < -300 }
+						AND = { primary_title.tier = tier_kingdom gold < -500 }
+						AND = { primary_title.tier >= tier_empire gold < -800 }
+					}
+				}
+				# Uneasy Marriage Alliance: much more willing to abandon a weakened uneasy ally's offensive war
+				AND = {
+					has_character_modifier = arai_fragile_marriage_alliance
+					gold < 100
+				}
+			}
 			}
 			every_character_war = {
 				limit = {
@@ -120,10 +125,19 @@ arai_on_yearly_ai_pulse = {
 					NOT = { primary_defender = root }
 					is_attacker = root
 					attacker_war_score < 50
-					primary_attacker = {
-						NOT = { is_close_family_of = root }
-						NOT = { has_relation_friend = root }
-						NOT = { has_relation_best_friend = root }
+					OR = {
+						primary_attacker = {
+							NOT = { is_close_family_of = root }
+							NOT = { has_relation_friend = root }
+							NOT = { has_relation_best_friend = root }
+						}
+						AND = {
+							root = { has_character_modifier = arai_fragile_marriage_alliance }
+							primary_attacker = {
+								exists = primary_title
+								root.primary_title.var:arai_fragile_ally_title ?= primary_title
+							}
+						}
 					}
 				}
 				primary_attacker = { save_scope_as = arai_war_leader }

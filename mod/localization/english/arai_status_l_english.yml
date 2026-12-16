@@ -2,8 +2,6 @@
  # Story Cycle Visualizations
  story_arai_coalition_tension:0 "Anti-Hegemon Coalition Tension"
  story_arai_coalition_tension_desc:0 "Tracks the escalating war tension between a rising conqueror and the surrounding anti-hegemon coalition."
- story_arai_grand_ambition:0 "Grand Ambition"
- story_arai_grand_ambition_desc:0 "A multi-year geopolitical agenda pursued by a major ruler against a chosen rival."
  ARAI_COALITION_TENSION_STORY_STRING:0 "An anti-hegemon coalition monitors this realm's expansion (Current AE: [Story.GetOwner.MakeScope.Var('arai_ae').GetValue|0] | War Tension: [Story.MakeScope.Var('arai_coalition_tension').GetValue|0]%). Tension rises with high AE and falls during peace."
  ARAI_TENSION_COUNTER_LABEL:0 "Coalition War Tension"
  ARAI_TENSION_MIN_LABEL:0 "0% (Calm)"
