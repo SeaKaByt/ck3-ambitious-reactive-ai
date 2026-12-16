@@ -109,7 +109,7 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 ## Companion Mods & Load Order
 
 **One-Click Recommended Collection (Steam Workshop):**
-- **[Strategic & Immersive CK3 (1.21 Florin)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142)** — Curated modlist combining **More Interactive Vassals**, **Realpolitik AI**, and **Smart Building Conversion**.
+- **[Strategic & Immersive CK3 (1.21 Florin)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142)** — Curated modlist combining **More Interactive Vassals**, **Realpolitik AI**, **Smart Building Conversion**, and **Court Education Manager**.
 
 1. **[More Interactive Vassals (MIV)](https://steamcommunity.com/sharedfiles/filedetails/?id=2712590542)** — MIV lets vassals join wars, stay neutral, or switch sides; Realpolitik AI makes rulers, allies, dynasties, and unlanded talents think strategically.
 2. **[Smart Building Conversion](https://github.com/SeaKaByt/ck3-smart-building-conversion)** — Companion QoL mod that preserves building levels (`Old - 1` or `100%`) when using CK3's native Replace Building button.
