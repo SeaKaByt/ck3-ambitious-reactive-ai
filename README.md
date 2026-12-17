@@ -5,10 +5,9 @@
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
 [![Version](https://img.shields.io/badge/Release-v1.0.0-brightgreen)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3855532713-blue)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)
 
 > **Steam Workshop**: **[Realpolitik AI (ID: 3855532713)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)** | **Collection**: **[Strategic & Immersive CK3 (1.21 Florin)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142)**
-> **For Contributors**: Read [AGENTS.md](AGENTS.md) and [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) before modifying or adding scripts.
 
 ---
 
