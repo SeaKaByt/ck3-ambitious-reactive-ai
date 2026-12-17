@@ -185,6 +185,8 @@ arai_propose_historic_reconciliation_interaction = {
 
 arai_declare_geopolitical_rival_interaction = {
 	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 55
 	desc = arai_declare_geopolitical_rival_interaction_desc
 	auto_accept = yes
 
@@ -248,6 +250,8 @@ arai_declare_geopolitical_rival_interaction = {
 
 arai_drop_geopolitical_rival_interaction = {
 	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 55
 	desc = arai_drop_geopolitical_rival_interaction_desc
 	auto_accept = yes
 

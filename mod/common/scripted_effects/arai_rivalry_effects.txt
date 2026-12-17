@@ -113,7 +113,6 @@ arai_establish_geopolitical_rivalry_effect = {
 				}
 			}
 			set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
-			set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
 		}
 
 		scope:title_b = { save_scope_as = arai_rival_title_scope }
@@ -144,7 +143,6 @@ arai_establish_geopolitical_rivalry_effect = {
 					target = scope:title_a
 				}
 				set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
-				set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
 			}
 			scope:rivalry_b = {
 				arai_refresh_rival_stance_modifier_effect = yes
