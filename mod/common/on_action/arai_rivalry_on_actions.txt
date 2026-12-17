@@ -47,15 +47,15 @@ arai_on_war_started_rivalry_reset = {
 	}
 
 	effect = {
-		scope:attacker.top_liege.primary_title = {
+		scope:attacker.top_liege.primary_title ?= {
 			if = {
-				limit = { has_variable = arai_geo_rival_title }
+				limit = { has_variable_list = arai_geo_rival_list }
 				set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
 			}
 		}
-		scope:defender.top_liege.primary_title = {
+		scope:defender.top_liege.primary_title ?= {
 			if = {
-				limit = { has_variable = arai_geo_rival_title }
+				limit = { has_variable_list = arai_geo_rival_list }
 				set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
 			}
 		}
@@ -68,217 +68,135 @@ arai_on_yearly_rivalry_maintenance = {
 		has_game_rule = arai_geopolitical_rivalry_on
 		is_alive = yes
 		is_landed = yes
+		is_ruler = yes
+		highest_held_title_tier >= tier_county
 		exists = primary_title
 	}
 
 	effect = {
-		# A. MAINTAIN EXISTING GEOPOLITICAL RIVALRY & CHECK 4 NATURAL EXIT CONDITIONS
+		# A. MAINTAIN EXISTING GEOPOLITICAL RIVALRIES & CHECK EXIT CONDITIONS
 		if = {
 			limit = {
-				primary_title = { has_variable = arai_geo_rival_title }
+				arai_has_any_geopolitical_rival_trigger = yes
 			}
 			save_scope_as = self_holder
-			primary_title = { save_scope_as = self_title }
-			primary_title.var:arai_geo_rival_title = { save_scope_as = rival_title }
+			primary_title ?= {
+				save_scope_as = self_title
+				every_in_list = {
+					variable = arai_geo_rival_list
+					save_scope_as = rival_title
 
-			# Exit 1: Power Eclipse (no living independent holder, dropped below Duchy, or < 35% military strength)
-			if = {
-				limit = {
-					OR = {
-						is_independent_ruler = no
-						highest_held_title_tier < tier_duchy
-						NOT = { scope:rival_title = { exists = holder } }
-						scope:rival_title.holder = {
+					# Exit 1: Power Eclipse (no living independent holder, dropped below Duchy, or < 35% military strength)
+					if = {
+						limit = {
 							OR = {
-								is_alive = no
-								is_landed = no
-								is_independent_ruler = no
-								highest_held_title_tier < tier_duchy
-								NOT = { primary_title = scope:rival_title }
-								max_military_strength < scope:self_holder.arai_rivalry_eclipse_min_strength
+								scope:self_holder = { is_independent_ruler = no }
+								scope:self_holder = { highest_held_title_tier < tier_duchy }
+								NOT = { scope:rival_title = { exists = holder } }
+								scope:rival_title.holder = {
+									OR = {
+										is_alive = no
+										is_landed = no
+										is_independent_ruler = no
+										highest_held_title_tier < tier_duchy
+										NOT = { primary_title ?= scope:rival_title }
+										max_military_strength < scope:self_holder.arai_rivalry_eclipse_min_strength
+									}
+								}
+								scope:self_holder = {
+									max_military_strength < scope:rival_title.holder.arai_rivalry_eclipse_min_strength
+								}
 							}
 						}
-						max_military_strength < scope:rival_title.holder.arai_rivalry_eclipse_min_strength
-					}
-				}
-				if = {
-					limit = { scope:rival_title = { exists = holder } }
-					scope:rival_title.holder = { save_scope_as = eclipse_rival }
-				}
-				arai_dissolve_geopolitical_rivalry_effect = yes
-				if = {
-					limit = {
-						is_ai = no
-						exists = scope:eclipse_rival
-					}
-					send_interface_message = {
-						type = event_generic_good_text
-						title = arai_msg_rivalry_eclipsed_title
-						desc = arai_msg_rivalry_eclipsed_desc
-						left_icon = scope:eclipse_rival
-					}
-				}
-				else_if = {
-					limit = {
-						exists = scope:eclipse_rival
-						scope:eclipse_rival = {
-							is_alive = yes
-							is_ai = no
-						}
-					}
-					scope:eclipse_rival = {
-						send_interface_message = {
-							type = event_generic_good_text
-							title = arai_msg_rivalry_eclipsed_title
-							desc = arai_msg_rivalry_eclipsed_reverse_desc
-							left_icon = scope:self_holder
-						}
-					}
-				}
-			}
-			# Exit 2: Common Greater Threat (both rivals joined the SAME anti-hegemon Coalition Situation!)
-			else_if = {
-				limit = {
-					arai_in_same_coalition_against_third_trigger = { TARGET = scope:rival_title.holder }
-				}
-				save_scope_as = rivalry_a
-				scope:rival_title.holder = { save_scope_as = rivalry_b }
-				arai_reconcile_rivals_common_foe_effect = yes
-			}
-			else = {
-				scope:rival_title.holder = { save_scope_as = rival_holder }
-
-				# Refresh visible mindset stance modifier with live rival title/holder tooltip
-				scope:rival_title = { save_scope_as = arai_rival_title_scope }
-				remove_character_modifier = arai_geopolitical_rival_stance
-				add_character_modifier = {
-					modifier = arai_geopolitical_rival_stance
-					years = 2
-					desc = arai_geopolitical_rival_stance_custom_desc
-				}
-
-				# Update peace years counter on self_title
-				if = {
-					limit = { is_at_war_with = scope:rival_holder }
-					scope:self_title = {
-						set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
-					}
-				}
-				else = {
-					scope:self_title = {
 						if = {
-							limit = { NOT = { has_variable = arai_geo_rivalry_peace_years } }
-							set_variable = { name = arai_geo_rivalry_peace_years value = 1 }
+							limit = { scope:rival_title = { exists = holder } }
+							scope:rival_title.holder = { save_scope_as = eclipse_rival }
 						}
-						else = {
-							change_variable = { name = arai_geo_rivalry_peace_years add = 1 }
-						}
-					}
-				}
-
-				# Update no-border / no-claim years counter on self_title
-				if = {
-					limit = {
-						NOT = {
-							any_neighboring_and_across_water_top_liege_realm_owner = {
-								this = scope:rival_holder
+						arai_dissolve_geopolitical_rivalry_effect = yes
+						if = {
+							limit = {
+								scope:self_holder = { is_ai = no }
+								exists = scope:eclipse_rival
+							}
+							scope:self_holder = {
+								send_interface_message = {
+									type = event_generic_good_text
+									title = arai_msg_rivalry_eclipsed_title
+									desc = arai_msg_rivalry_eclipsed_desc
+									left_icon = scope:eclipse_rival
+								}
 							}
 						}
-						NOT = {
-							any_sub_realm_county = {
-								target_is_de_jure_liege_or_above = scope:rival_title
+						else_if = {
+							limit = {
+								exists = scope:eclipse_rival
+								scope:eclipse_rival = {
+									is_alive = yes
+									is_ai = no
+								}
 							}
-						}
-						scope:rival_holder = {
-							NOT = {
-								any_sub_realm_county = {
-									target_is_de_jure_liege_or_above = scope:self_title
+							scope:eclipse_rival = {
+								send_interface_message = {
+									type = event_generic_good_text
+									title = arai_msg_rivalry_eclipsed_title
+									desc = arai_msg_rivalry_eclipsed_reverse_desc
+									left_icon = scope:self_holder
 								}
 							}
 						}
 					}
-					scope:self_title = {
-						if = {
-							limit = { NOT = { has_variable = arai_geo_rivalry_no_border_years } }
-							set_variable = { name = arai_geo_rivalry_no_border_years value = 1 }
-						}
-						else = {
-							change_variable = { name = arai_geo_rivalry_no_border_years add = 1 }
-						}
-					}
-				}
-				else = {
-					scope:self_title = {
-						set_variable = { name = arai_geo_rivalry_no_border_years value = 0 }
-					}
-				}
-
-				# Exit 3: Border & Claim Resolution (>= 15 years with no border and no de jure overlap)
-				if = {
-					limit = {
-						scope:self_title = {
-							has_variable = arai_geo_rivalry_no_border_years
-							var:arai_geo_rivalry_no_border_years >= 15
-						}
-					}
-					arai_dissolve_geopolitical_rivalry_effect = yes
-					if = {
-						limit = { is_ai = no }
-						send_interface_message = {
-							type = event_generic_good_text
-							title = arai_msg_rivalry_borders_resolved_title
-							desc = arai_msg_rivalry_borders_resolved_desc
-							left_icon = scope:rival_holder
-						}
-					}
-					if = {
-						limit = { scope:rival_holder = { is_ai = no } }
-						scope:rival_holder = {
-							send_interface_message = {
-								type = event_generic_good_text
-								title = arai_msg_rivalry_borders_resolved_title
-								desc = arai_msg_rivalry_borders_resolved_reverse_desc
-								left_icon = scope:self_holder
+					# Exit 2: Common Greater Threat (both rivals joined the SAME anti-hegemon Coalition Situation!)
+					else_if = {
+						limit = {
+							scope:self_holder = {
+								arai_in_same_coalition_against_third_trigger = { TARGET = scope:rival_title.holder }
 							}
 						}
-					}
-				}
-				# Exit 4: Generational Detente (>= 25 continuous years of peace)
-				else_if = {
-					limit = {
-						scope:self_title = {
-							has_variable = arai_geo_rivalry_peace_years
-							var:arai_geo_rivalry_peace_years >= 25
-						}
-					}
-					arai_dissolve_geopolitical_rivalry_effect = yes
-					if = {
-						limit = { is_ai = no }
-						send_interface_message = {
-							type = event_generic_good_text
-							title = arai_msg_rivalry_detente_title
-							desc = arai_msg_rivalry_detente_desc
-							left_icon = scope:rival_holder
-						}
-					}
-					if = {
-						limit = { scope:rival_holder = { is_ai = no } }
-						scope:rival_holder = {
-							send_interface_message = {
-								type = event_generic_good_text
-								title = arai_msg_rivalry_detente_title
-								desc = arai_msg_rivalry_detente_reverse_desc
-								left_icon = scope:self_holder
-							}
-						}
+						scope:self_holder = { save_scope_as = rivalry_a }
+						scope:rival_title.holder = { save_scope_as = rivalry_b }
+						arai_reconcile_rivals_common_foe_effect = yes
 					}
 				}
 			}
+
+			# Update peace-years counter
+			if = {
+				limit = {
+					primary_title ?= {
+						has_variable_list = arai_geo_rival_list
+						any_in_list = {
+							variable = arai_geo_rival_list
+							exists = holder
+							holder = {
+								is_alive = yes
+								is_at_war_with = scope:self_holder
+							}
+						}
+					}
+				}
+				scope:self_title = {
+					set_variable = { name = arai_geo_rivalry_peace_years value = 0 }
+				}
+			}
+			else = {
+				scope:self_title = {
+					if = {
+						limit = { NOT = { has_variable = arai_geo_rivalry_peace_years } }
+						set_variable = { name = arai_geo_rivalry_peace_years value = 1 }
+					}
+					else = {
+						change_variable = { name = arai_geo_rivalry_peace_years add = 1 }
+					}
+				}
+			}
+
+			arai_refresh_rival_stance_modifier_effect = yes
 		}
 
-		# B. ORGANIC FORMATION FOR ELIGIBLE INDEPENDENT REALMS WITHOUT AN ACTIVE RIVAL
-		else_if = {
+		# B. ORGANIC AI FORMATION FOR ELIGIBLE INDEPENDENT REALMS WITH A FREE RIVAL SLOT
+		if = {
 			limit = {
+				is_ai = yes
 				arai_rivalry_eligible_realm_trigger = yes
 			}
 			ordered_neighboring_and_across_water_top_liege_realm_owner = {
@@ -287,29 +205,9 @@ arai_on_yearly_rivalry_maintenance = {
 					is_alive = yes
 					is_landed = yes
 					is_independent_ruler = yes
-					is_imprisoned = no
-					in_diplomatic_range = root
-					max_military_strength >= 1500
-					max_military_strength >= root.arai_rivalry_min_strength
-					max_military_strength <= root.arai_rivalry_max_strength
-					OR = {
-						highest_held_title_tier >= tier_kingdom
-						AND = {
-							highest_held_title_tier = tier_duchy
-							sub_realm_size >= 10
-						}
-					}
-					NOT = { is_allied_to = root }
-					NOT = { has_relation_friend = root }
 					NOT = { has_character_modifier = arai_historic_reconciliation_modifier }
-					exists = primary_title
-					primary_title = { NOT = { has_variable = arai_geo_rival_title } }
-					NOT = {
-						root = {
-							arai_in_same_coalition_against_third_trigger = { TARGET = prev }
-						}
-					}
 					root = {
+						arai_valid_peer_rivalry_target_trigger = { TARGET = prev }
 						arai_rivalry_has_spark_trigger = { TARGET = prev }
 					}
 				}
@@ -326,10 +224,10 @@ arai_on_yearly_rivalry_maintenance = {
 		# C. OPTION A: UNEASY MARRIAGE ALLIANCE MAINTENANCE, AUTO-ESCALATION ON BREAK, & DETECTION
 		if = {
 			limit = {
-				primary_title = { has_variable = arai_fragile_ally_title }
+				primary_title ?= { has_variable = arai_fragile_ally_title }
 			}
 			save_scope_as = fragile_self
-			primary_title = { save_scope_as = self_title }
+			primary_title ?= { save_scope_as = self_title }
 			primary_title.var:arai_fragile_ally_title = { save_scope_as = fragile_title }
 
 			if = {
@@ -344,7 +242,7 @@ arai_on_yearly_rivalry_maintenance = {
 								is_landed = no
 								is_independent_ruler = no
 								highest_held_title_tier < tier_duchy
-								NOT = { primary_title = scope:fragile_title }
+								NOT = { primary_title ?= scope:fragile_title }
 							}
 						}
 					}
@@ -355,17 +253,13 @@ arai_on_yearly_rivalry_maintenance = {
 				limit = {
 					NOT = { is_allied_to = scope:fragile_title.holder }
 				}
-				# Marriage tie broke: clear fragile alliance & immediately lock in formal Geopolitical Rivalry!
+				# Marriage tie broke: clear fragile alliance & escalate to formal Geopolitical Rivalry if eligible!
 				scope:fragile_title.holder = { save_scope_as = fragile_former_ally }
 				arai_clear_fragile_alliance_effect = yes
 				if = {
 					limit = {
-						NOT = { scope:self_title = { has_variable = arai_geo_rival_title } }
-						NOT = { scope:fragile_title = { has_variable = arai_geo_rival_title } }
-						in_diplomatic_range = scope:fragile_former_ally
-						any_neighboring_and_across_water_top_liege_realm_owner = {
-							this = scope:fragile_former_ally
-						}
+						arai_has_free_rival_slot_trigger = yes
+						arai_valid_peer_rivalry_target_trigger = { TARGET = scope:fragile_former_ally }
 					}
 					scope:fragile_former_ally = { save_scope_as = rivalry_target }
 					arai_establish_geopolitical_rivalry_effect = yes
@@ -418,6 +312,8 @@ arai_on_yearly_rivalry_maintenance = {
 				limit = {
 					any_ally = { count < 2 }
 					any_neighboring_and_across_water_top_liege_realm_owner = {
+						is_alive = yes
+						is_landed = yes
 						NOT = { this = root }
 						NOT = { is_allied_to = root }
 						OR = {
@@ -446,13 +342,17 @@ arai_on_yearly_rivalry_maintenance = {
 				limit = {
 					highest_held_title_tier >= tier_kingdom
 					OR = {
-						primary_title = { has_variable = arai_geo_rival_title }
+						arai_has_any_geopolitical_rival_trigger = yes
 						any_neighboring_and_across_water_top_liege_realm_owner = {
+							is_alive = yes
+							is_landed = yes
 							has_variable = arai_ae
 							var:arai_ae >= 50
 						}
 					}
 					any_neighboring_and_across_water_top_liege_realm_owner = {
+						is_alive = yes
+						is_landed = yes
 						has_character_modifier = arai_seeking_defensive_ally
 					}
 				}
@@ -468,12 +368,15 @@ arai_on_yearly_rivalry_maintenance = {
 			# 3. Common-Foe Entente
 			if = {
 				limit = {
-					primary_title = { has_variable = arai_geo_rival_title }
+					arai_has_any_geopolitical_rival_trigger = yes
 					any_independent_ruler = {
+						is_alive = yes
+						is_landed = yes
 						NOT = { this = root }
 						NOT = { is_allied_to = root }
-						exists = primary_title
-						primary_title.var:arai_geo_rival_title ?= root.primary_title.var:arai_geo_rival_title
+						root = {
+							arai_share_common_geopolitical_rival_trigger = { TARGET = prev }
+						}
 					}
 				}
 				add_character_modifier = {

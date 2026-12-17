@@ -6,7 +6,166 @@ arai_are_geopolitical_rivals_trigger = {
 	exists = top_liege.primary_title
 	exists = $TARGET$.top_liege
 	exists = $TARGET$.top_liege.primary_title
-	top_liege.primary_title.var:arai_geo_rival_title ?= $TARGET$.top_liege.primary_title
+	OR = {
+		top_liege.primary_title ?= {
+			has_variable_list = arai_geo_rival_list
+			is_target_in_variable_list = {
+				name = arai_geo_rival_list
+				target = $TARGET$.top_liege.primary_title
+			}
+		}
+		$TARGET$.top_liege.primary_title ?= {
+			has_variable_list = arai_geo_rival_list
+			is_target_in_variable_list = {
+				name = arai_geo_rival_list
+				target = root.top_liege.primary_title
+			}
+		}
+	}
+}
+
+# True when root has at least one Geopolitical Rival in its primary_title's list
+arai_has_any_geopolitical_rival_trigger = {
+	exists = primary_title
+	primary_title ?= {
+		has_variable_list = arai_geo_rival_list
+		variable_list_size = {
+			name = arai_geo_rival_list
+			value >= 1
+		}
+	}
+}
+
+# True when root has at least one free Geopolitical Rivalry slot
+arai_has_free_rival_slot_trigger = {
+	arai_rivalry_max_slots >= 1
+	exists = primary_title
+	primary_title ?= {
+		OR = {
+			NOT = { has_variable_list = arai_geo_rival_list }
+			variable_list_size = {
+				name = arai_geo_rival_list
+				value < root.arai_rivalry_max_slots
+			}
+		}
+	}
+}
+
+# True when root and $TARGET$ are within +/-1 Title Tier peer band
+arai_rivalry_tier_peer_trigger = {
+	OR = {
+		AND = {
+			highest_held_title_tier >= tier_empire
+			$TARGET$ = { highest_held_title_tier >= tier_empire }
+		}
+		AND = {
+			highest_held_title_tier >= tier_empire
+			$TARGET$ = {
+				highest_held_title_tier = tier_kingdom
+				sub_realm_size >= 20
+			}
+		}
+		AND = {
+			highest_held_title_tier = tier_kingdom
+			sub_realm_size >= 20
+			$TARGET$ = { highest_held_title_tier >= tier_empire }
+		}
+		AND = {
+			highest_held_title_tier = tier_kingdom
+			$TARGET$ = { highest_held_title_tier = tier_kingdom }
+		}
+		AND = {
+			highest_held_title_tier = tier_kingdom
+			$TARGET$ = {
+				highest_held_title_tier = tier_duchy
+				sub_realm_size >= 10
+			}
+		}
+		AND = {
+			highest_held_title_tier = tier_duchy
+			sub_realm_size >= 10
+			$TARGET$ = { highest_held_title_tier = tier_kingdom }
+		}
+		AND = {
+			highest_held_title_tier = tier_duchy
+			sub_realm_size >= 10
+			$TARGET$ = {
+				highest_held_title_tier = tier_duchy
+				sub_realm_size >= 10
+			}
+		}
+	}
+}
+
+# True when root and $TARGET$ satisfy strict peer-level rivalry requirements (used by AI formation & Player Declare Rival)
+arai_valid_peer_rivalry_target_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_ruler = yes
+	is_independent_ruler = yes
+	is_imprisoned = no
+	exists = primary_title
+	max_military_strength >= 1500
+	NOT = { this = $TARGET$ }
+	$TARGET$ = {
+		is_alive = yes
+		is_landed = yes
+		is_ruler = yes
+		is_independent_ruler = yes
+		is_imprisoned = no
+		exists = primary_title
+		max_military_strength >= 1500
+		max_military_strength >= root.arai_rivalry_min_strength
+		max_military_strength <= root.arai_rivalry_max_strength
+	}
+	arai_rivalry_tier_peer_trigger = { TARGET = $TARGET$ }
+	in_diplomatic_range = $TARGET$
+	OR = {
+		any_neighboring_and_across_water_top_liege_realm_owner = {
+			this = $TARGET$
+		}
+		any_sub_realm_county = {
+			target_is_de_jure_liege_or_above = $TARGET$.primary_title
+		}
+		$TARGET$ = {
+			any_sub_realm_county = {
+				target_is_de_jure_liege_or_above = root.primary_title
+			}
+		}
+	}
+	NOT = { is_allied_to = $TARGET$ }
+	NOT = { has_relation_friend = $TARGET$ }
+	NOT = { arai_in_same_coalition_against_third_trigger = { TARGET = $TARGET$ } }
+	NOT = {
+		primary_title ?= {
+			has_variable_list = arai_geo_rival_list
+			is_target_in_variable_list = {
+				name = arai_geo_rival_list
+				target = $TARGET$.primary_title
+			}
+		}
+	}
+}
+
+# True when root and $TARGET$ share at least one Geopolitical Rival in common
+arai_share_common_geopolitical_rival_trigger = {
+	NOT = { this = $TARGET$ }
+	exists = primary_title
+	exists = $TARGET$.primary_title
+	primary_title ?= {
+		has_variable_list = arai_geo_rival_list
+		any_in_list = {
+			variable = arai_geo_rival_list
+			save_temporary_scope_as = arai_shared_rival_check
+			$TARGET$.primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				is_target_in_variable_list = {
+					name = arai_geo_rival_list
+					target = scope:arai_shared_rival_check
+				}
+			}
+		}
+	}
 }
 
 # True when root and $TARGET$ are both manual participants in the same anti-hegemon Coalition Situation (and neither is the hegemon)
@@ -49,6 +208,7 @@ arai_rivalry_eligible_realm_trigger = {
 	has_game_rule = arai_geopolitical_rivalry_on
 	is_alive = yes
 	is_landed = yes
+	is_ruler = yes
 	is_independent_ruler = yes
 	is_imprisoned = no
 	max_military_strength >= 1500
@@ -60,8 +220,5 @@ arai_rivalry_eligible_realm_trigger = {
 		}
 	}
 	NOT = { has_character_modifier = arai_historic_reconciliation_modifier }
-	exists = primary_title
-	primary_title = {
-		NOT = { has_variable = arai_geo_rival_title }
-	}
+	arai_has_free_rival_slot_trigger = yes
 }

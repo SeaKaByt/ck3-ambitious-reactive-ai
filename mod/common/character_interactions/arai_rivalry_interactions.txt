@@ -39,16 +39,11 @@ arai_propose_historic_reconciliation_interaction = {
 			is_imprisoned = no
 		}
 		custom_tooltip = {
-			text = arai_rivalry_reconcile_10_years_tt
-			OR = {
-				AND = {
-					exists = scope:actor.primary_title.var:arai_geo_rivalry_peace_years
-					scope:actor.primary_title.var:arai_geo_rivalry_peace_years >= 10
-				}
-				AND = {
-					exists = scope:recipient.primary_title.var:arai_geo_rivalry_peace_years
-					scope:recipient.primary_title.var:arai_geo_rivalry_peace_years >= 10
-				}
+			text = arai_rivalry_reconcile_ready_tt
+			scope:actor = {
+				NOT = { has_variable = arai_rivalry_change_cooldown }
+				NOT = { is_at_war_with = scope:recipient }
+				NOT = { has_truce = scope:recipient }
 			}
 		}
 	}
@@ -153,7 +148,7 @@ arai_propose_historic_reconciliation_interaction = {
 		is_adult = yes
 		is_independent_ruler = yes
 		prestige >= 500
-		exists = primary_title.var:arai_geo_rival_title
+		arai_has_any_geopolitical_rival_trigger = yes
 		OR = {
 			has_trait = forgiving
 			has_trait = just
@@ -176,6 +171,139 @@ arai_propose_historic_reconciliation_interaction = {
 			add = 25
 			exists = scope:actor.primary_title.var:arai_geo_rivalry_peace_years
 			scope:actor.primary_title.var:arai_geo_rivalry_peace_years >= 15
+		}
+	}
+}
+
+arai_declare_geopolitical_rival_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_declare_geopolitical_rival_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		scope:actor = {
+			is_ai = no
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			arai_rivalry_max_slots >= 1
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			NOT = { this = scope:actor }
+			highest_held_title_tier >= tier_duchy
+		}
+		NOT = {
+			scope:actor.primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				is_target_in_variable_list = {
+					name = arai_geo_rival_list
+					target = scope:recipient.primary_title
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			custom_tooltip = {
+				text = arai_rivalry_cooldown_tt
+				NOT = { has_variable = arai_rivalry_change_cooldown }
+			}
+		}
+		custom_tooltip = {
+			text = arai_rivalry_slot_available_tt
+			scope:actor = { arai_has_free_rival_slot_trigger = yes }
+		}
+		custom_tooltip = {
+			text = arai_rivalry_peer_requirement_tt
+			scope:actor = { arai_valid_peer_rivalry_target_trigger = { TARGET = scope:recipient } }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = rivalry_target }
+		scope:actor = {
+			arai_establish_geopolitical_rivalry_effect = yes
+			set_variable = {
+				name = arai_rivalry_change_cooldown
+				value = yes
+				years = 5
+			}
+		}
+	}
+}
+
+arai_drop_geopolitical_rival_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_drop_geopolitical_rival_interaction_desc
+	auto_accept = yes
+
+	cost = {
+		prestige = 250
+	}
+
+	is_shown = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		scope:actor = {
+			is_ai = no
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			exists = primary_title
+		}
+		scope:recipient = {
+			is_alive = yes
+			exists = primary_title
+		}
+		scope:actor.primary_title ?= {
+			has_variable_list = arai_geo_rival_list
+			is_target_in_variable_list = {
+				name = arai_geo_rival_list
+				target = scope:recipient.primary_title
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			prestige >= 250
+			NOT = { is_at_war_with = scope:recipient }
+			custom_tooltip = {
+				text = arai_rivalry_cooldown_tt
+				NOT = { has_variable = arai_rivalry_change_cooldown }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor.primary_title = {
+			if = {
+				limit = {
+					has_variable_list = arai_geo_rival_list
+					is_target_in_variable_list = {
+						name = arai_geo_rival_list
+						target = scope:recipient.primary_title
+					}
+				}
+				remove_list_variable = {
+					name = arai_geo_rival_list
+					target = scope:recipient.primary_title
+				}
+			}
+		}
+		scope:actor = {
+			set_variable = {
+				name = arai_rivalry_change_cooldown
+				value = yes
+				years = 5
+			}
+			arai_refresh_rival_stance_modifier_effect = yes
 		}
 	}
 }

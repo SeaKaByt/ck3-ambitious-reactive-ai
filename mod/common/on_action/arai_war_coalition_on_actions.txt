@@ -273,6 +273,9 @@ arai_on_offensive_war_won_ae = {
 				limit = {
 					exists = var:arai_active_coalition_situation
 					var:arai_last_ae_gain >= 6
+					var:arai_active_coalition_situation = {
+						NOT = { situation_current_phase = phase_coalition_ultimatum }
+					}
 				}
 				if = {
 					limit = { var:arai_last_ae_gain >= 20 }

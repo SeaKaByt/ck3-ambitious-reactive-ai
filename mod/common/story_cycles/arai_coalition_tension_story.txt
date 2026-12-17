@@ -50,47 +50,54 @@ story_arai_coalition_tension = {
 
 					# Job A: Drive Situation catalysts (single source of truth in Situation Panel)
 					if = {
-						limit = { story_owner.var:arai_ae >= 85 }
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_tick_large
-						}
-					}
-					else_if = {
-						limit = { story_owner.var:arai_ae >= 65 }
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_tick_medium
-						}
-					}
-					else_if = {
 						limit = {
-							OR = {
-								story_owner.var:arai_ae >= 50
-								AND = {
-									has_game_rule = arai_threat_coalition_drama
-									story_owner.var:arai_ae >= 40
-								}
+							story_owner.var:arai_active_coalition_situation ?= {
+								NOT = { situation_current_phase = phase_coalition_ultimatum }
 							}
 						}
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_tick_small
+						if = {
+							limit = { story_owner.var:arai_ae >= 85 }
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_tick_large
+							}
 						}
-					}
-					else_if = {
-						limit = {
-							OR = {
-								AND = {
-									has_game_rule = arai_threat_coalition_drama
-									story_owner.var:arai_ae < 40
-								}
-								AND = {
-									NOT = { has_game_rule = arai_threat_coalition_drama }
-									story_owner.var:arai_ae < 50
+						else_if = {
+							limit = { story_owner.var:arai_ae >= 65 }
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_tick_medium
+							}
+						}
+						else_if = {
+							limit = {
+								OR = {
+									story_owner.var:arai_ae >= 50
+									AND = {
+										has_game_rule = arai_threat_coalition_drama
+										story_owner.var:arai_ae >= 40
+									}
 								}
 							}
-							story_owner = { is_at_war = no }
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_tick_small
+							}
 						}
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_cool
+						else_if = {
+							limit = {
+								OR = {
+									AND = {
+										has_game_rule = arai_threat_coalition_drama
+										story_owner.var:arai_ae < 40
+									}
+									AND = {
+										NOT = { has_game_rule = arai_threat_coalition_drama }
+										story_owner.var:arai_ae < 50
+									}
+								}
+								story_owner = { is_at_war = no }
+							}
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_cool
+							}
 						}
 					}
 

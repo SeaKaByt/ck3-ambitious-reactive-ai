@@ -26,4 +26,10 @@ NAI = {
 	MARRIAGE_MALE_DESPERATION_AGE = 30
 	MARRIAGE_FEMALE_DESPERATION_AGE = 28
 	MARRIAGE_DESPERATION_AGE_MULTIPLIER = 30
+
+	# Allow rational non-Warmonger AI to continue expanding instead of freezing at -1 offensive war opinion (vanilla 0.0)
+	AI_WAR_MAX_OFFENSIVE_WAR_PENALTY = 25.0
+
+	# Snappier post-war cadence for opportunistic/expansionist AI (vanilla 50 days)
+	AI_WAR_BASE_COOLDOWN = 25
 }

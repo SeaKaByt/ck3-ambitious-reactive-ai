@@ -111,7 +111,10 @@ arai_apply_oathbreaker_fallout_effect = {
 			if = {
 				limit = { exists = var:arai_active_coalition_situation }
 				var:arai_active_coalition_situation = {
-					trigger_situation_catalyst = catalyst_arai_tension_tick_large
+					if = {
+						limit = { NOT = { situation_current_phase = phase_coalition_ultimatum } }
+						trigger_situation_catalyst = catalyst_arai_tension_tick_large
+					}
 				}
 			}
 			set_variable = {
@@ -165,12 +168,12 @@ arai_apply_oathbreaker_fallout_effect = {
 						is_independent_ruler = yes
 						highest_held_title_tier >= tier_duchy
 						exists = primary_title
-						NOT = { primary_title = { has_variable = arai_geo_rival_title } }
+						arai_has_free_rival_slot_trigger = yes
+						NOT = { arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_oathbreaker } }
 						scope:arai_oathbreaker = {
 							is_independent_ruler = yes
 							highest_held_title_tier >= tier_duchy
 							exists = primary_title
-							NOT = { primary_title = { has_variable = arai_geo_rival_title } }
 						}
 						in_diplomatic_range = scope:arai_oathbreaker
 						any_neighboring_and_across_water_top_liege_realm_owner = {
@@ -335,13 +338,12 @@ arai_execute_sow_discord_effect = {
 						}
 						exists = primary_title
 						primary_title = {
-							NOT = { has_variable = arai_geo_rival_title }
 							NOT = { has_variable = arai_fragile_ally_title }
 						}
+						NOT = { arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_discord_ally } }
 					}
 					exists = primary_title
 					primary_title = {
-						NOT = { has_variable = arai_geo_rival_title }
 						NOT = { has_variable = arai_fragile_ally_title }
 					}
 					OR = {
