@@ -9,6 +9,25 @@ on_title_gain_inheritance = {
 yearly_playable_pulse = {
 	on_actions = {
 		arai_on_yearly_succession_crisis_check
+		arai_on_yearly_treacherous_betrayal_check
+	}
+}
+
+on_death = {
+	on_actions = {
+		arai_on_death_oathbreaker_check
+	}
+}
+
+on_scheme_discovered = {
+	on_actions = {
+		arai_on_scheme_discovered_oathbreaker_check
+	}
+}
+
+on_war_started = {
+	on_actions = {
+		arai_on_war_started_partition_pact
 	}
 }
 
@@ -38,6 +57,10 @@ arai_on_succession_crisis_check = {
 				OR = {
 					arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_vulnerable_heir }
 					var:arai_ambition_target ?= scope:arai_vulnerable_heir
+					AND = {
+						has_character_modifier = arai_revanchist_drive
+						var:arai_revanchist_target_title ?= scope:arai_vulnerable_heir.primary_title
+					}
 				}
 			}
 			send_interface_message = {
@@ -72,6 +95,274 @@ arai_on_yearly_succession_crisis_check = {
 		add_character_modifier = {
 			modifier = arai_succession_vulnerability
 			years = 2
+		}
+	}
+}
+
+# B2: Yearly AI Treacherous Betrayal Plotter
+arai_on_yearly_treacherous_betrayal_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_ai = yes
+		is_alive = yes
+		is_landed = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_duchy
+		intrigue >= 14
+		NOT = { has_variable = arai_treacherous_plot_cooldown }
+		OR = {
+			has_trait = deceitful
+			has_trait = callous
+			has_trait = sadistic
+			has_trait = vengeful
+		}
+		NOR = {
+			has_trait = honest
+			has_trait = just
+			has_trait = compassionate
+		}
+		OR = {
+			has_character_modifier = arai_fragile_marriage_alliance
+			var:arai_ambition_archetype ?= flag:puppeteer
+		}
+	}
+
+	effect = {
+		random = {
+			chance = 18
+			if = {
+				limit = {
+					exists = primary_title
+					primary_title = { has_variable = arai_fragile_ally_title }
+					exists = primary_title.var:arai_fragile_ally_title.holder
+					primary_title.var:arai_fragile_ally_title.holder = {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				primary_title.var:arai_fragile_ally_title.holder = {
+					save_scope_as = arai_betrayal_target
+				}
+			}
+			else_if = {
+				limit = {
+					exists = var:arai_ambition_target
+					var:arai_ambition_target = {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				var:arai_ambition_target = {
+					save_scope_as = arai_betrayal_target
+				}
+			}
+
+			if = {
+				limit = {
+					exists = scope:arai_betrayal_target
+					can_start_scheme = {
+						type = murder
+						target_character = scope:arai_betrayal_target
+					}
+				}
+				start_scheme = {
+					type = murder
+					target_character = scope:arai_betrayal_target
+				}
+				set_variable = {
+					name = arai_treacherous_plot_target
+					value = scope:arai_betrayal_target
+					years = 5
+				}
+				set_variable = {
+					name = arai_treacherous_plot_cooldown
+					value = yes
+					years = 8
+				}
+				if = {
+					limit = {
+						scope:arai_betrayal_target = {
+							is_ai = no
+							exists = cp:councillor_spymaster
+							cp:councillor_spymaster = {
+								is_alive = yes
+								intrigue >= 12
+							}
+						}
+					}
+					scope:arai_betrayal_target = {
+						send_interface_message = {
+							type = event_generic_bad_text
+							title = arai_msg_treacherous_plot_warning_title
+							desc = arai_msg_treacherous_plot_warning_desc
+							left_icon = root
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# B2: "The North Remembers" Oathbreaker Fallout on Murder Death
+arai_on_death_oathbreaker_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:killer
+		highest_held_title_tier >= tier_duchy
+		is_independent_ruler = yes
+		scope:killer = {
+			is_alive = yes
+			is_independent_ruler = yes
+			NOT = { this = root }
+		}
+		OR = {
+			scope:killer = { is_allied_to = root }
+			scope:killer = { var:arai_treacherous_plot_target ?= root }
+			AND = {
+				exists = scope:killer.primary_title
+				exists = root.primary_title
+				scope:killer.primary_title.var:arai_fragile_ally_title ?= root.primary_title
+			}
+		}
+	}
+
+	effect = {
+		scope:killer = { save_scope_as = arai_oathbreaker }
+		save_scope_as = arai_victim
+		arai_apply_oathbreaker_fallout_effect = yes
+	}
+}
+
+# B2: "The North Remembers" Oathbreaker Fallout on Discovered Murder Scheme (root = scheme)
+arai_on_scheme_discovered_oathbreaker_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		scheme_type = murder
+		exists = scheme_owner
+		exists = scheme_target_character
+		scheme_owner = {
+			is_alive = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		scheme_target_character = {
+			is_alive = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		OR = {
+			scheme_owner = { is_allied_to = root.scheme_target_character }
+			scheme_owner = { var:arai_treacherous_plot_target ?= root.scheme_target_character }
+			AND = {
+				exists = scheme_owner.primary_title
+				exists = scheme_target_character.primary_title
+				scheme_owner.primary_title.var:arai_fragile_ally_title ?= root.scheme_target_character.primary_title
+			}
+		}
+	}
+
+	effect = {
+		scheme_owner = { save_scope_as = arai_oathbreaker }
+		scheme_target_character = { save_scope_as = arai_victim }
+		arai_apply_oathbreaker_fallout_effect = yes
+	}
+}
+
+# D1: Synchronized Second-Front Strike when Secret Partition Pact initiator declares war on target
+arai_on_war_started_partition_pact = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:war
+		exists = scope:attacker
+		exists = scope:defender
+		scope:attacker = {
+			has_variable = arai_partition_target
+			has_variable = arai_partition_partner
+			exists = scope:defender.primary_title
+			var:arai_partition_target = scope:defender.primary_title
+		}
+	}
+
+	effect = {
+		scope:attacker = { save_scope_as = arai_pact_initiator }
+		scope:defender = { save_scope_as = arai_pact_victim }
+		scope:war = { save_scope_as = arai_pact_war }
+		scope:attacker.var:arai_partition_partner = { save_scope_as = arai_pact_partner }
+
+		scope:attacker = {
+			if = {
+				limit = { has_variable = arai_partition_partner }
+				remove_variable = arai_partition_partner
+			}
+			if = {
+				limit = { has_variable = arai_partition_target }
+				remove_variable = arai_partition_target
+			}
+			remove_character_modifier = arai_secret_partition_pact
+		}
+
+		if = {
+			limit = { exists = scope:arai_pact_partner }
+			scope:arai_pact_partner = {
+				if = {
+					limit = { has_variable = arai_partition_partner }
+					remove_variable = arai_partition_partner
+				}
+				if = {
+					limit = { has_variable = arai_partition_target }
+					remove_variable = arai_partition_target
+				}
+				remove_character_modifier = arai_secret_partition_pact
+			}
+
+			if = {
+				limit = {
+					scope:arai_pact_partner = {
+						is_alive = yes
+						is_independent_ruler = yes
+						is_landed = yes
+						is_imprisoned = no
+						NOT = { is_allied_to = scope:defender }
+						NOT = { has_truce = scope:defender }
+						NOT = { is_at_war_with = scope:defender }
+					}
+				}
+				if = {
+					limit = { scope:arai_pact_partner = { is_ai = yes } }
+					scope:war = {
+						if = {
+							limit = {
+								NOT = { is_participant = scope:arai_pact_partner }
+							}
+							hidden_effect = {
+								set_called_to = scope:arai_pact_partner
+							}
+							add_attacker = scope:arai_pact_partner
+						}
+					}
+					scope:arai_pact_partner = {
+						add_prestige = 150
+					}
+					if = {
+						limit = { scope:defender = { is_ai = no } }
+						scope:defender = {
+							send_interface_message = {
+								type = event_generic_bad_text
+								title = arai_msg_partition_triggered_title
+								desc = arai_msg_partition_triggered_desc
+								left_icon = scope:arai_pact_initiator
+								right_icon = scope:arai_pact_partner
+							}
+						}
+					}
+				}
+				else = {
+					scope:arai_pact_partner = {
+						trigger_event = arai_v11_drama.0001
+					}
+				}
+			}
 		}
 	}
 }

@@ -82,3 +82,301 @@ arai_apply_proxy_war_subsidies_effect = {
 		}
 	}
 }
+
+# B2: "The North Remembers" Oathbreaker Fallout (expects scope:arai_oathbreaker and scope:arai_victim)
+arai_apply_oathbreaker_fallout_effect = {
+	if = {
+		limit = {
+			exists = scope:arai_oathbreaker
+			exists = scope:arai_victim
+			scope:arai_oathbreaker = { is_alive = yes }
+		}
+		scope:arai_oathbreaker = {
+			remove_character_modifier = arai_bloody_oathbreaker
+			add_character_modifier = {
+				modifier = arai_bloody_oathbreaker
+				years = 15
+			}
+			add_dread = 30
+			if = {
+				limit = { NOT = { has_variable = arai_ae } }
+				set_variable = { name = arai_ae value = 0 }
+			}
+			change_variable = { name = arai_ae add = 25 }
+			if = {
+				limit = { var:arai_ae > 120 }
+				set_variable = { name = arai_ae value = 120 }
+			}
+			arai_sync_ae_modifiers_effect = yes
+			if = {
+				limit = { exists = var:arai_active_coalition_situation }
+				var:arai_active_coalition_situation = {
+					trigger_situation_catalyst = catalyst_arai_tension_tick_large
+				}
+			}
+			set_variable = {
+				name = arai_treacherous_plot_cooldown
+				value = yes
+				years = 8
+			}
+			if = {
+				limit = { has_variable = arai_treacherous_plot_target }
+				remove_variable = arai_treacherous_plot_target
+			}
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = arai_msg_oathbreaker_exposed_title
+					desc = arai_msg_oathbreaker_exposed_desc
+					left_icon = scope:arai_victim
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				scope:arai_victim = { is_alive = yes }
+			}
+			scope:arai_victim = { save_scope_as = arai_avenger }
+		}
+		else_if = {
+			limit = {
+				scope:arai_victim = {
+					exists = primary_heir
+					primary_heir = {
+						is_alive = yes
+						NOT = { this = scope:arai_oathbreaker }
+					}
+				}
+			}
+			scope:arai_victim.primary_heir = { save_scope_as = arai_avenger }
+		}
+
+		if = {
+			limit = { exists = scope:arai_avenger }
+			scope:arai_avenger = {
+				add_opinion = {
+					target = scope:arai_oathbreaker
+					modifier = arai_oathbreaker_vengeance_opinion
+				}
+				if = {
+					limit = {
+						is_independent_ruler = yes
+						highest_held_title_tier >= tier_duchy
+						exists = primary_title
+						NOT = { primary_title = { has_variable = arai_geo_rival_title } }
+						scope:arai_oathbreaker = {
+							is_independent_ruler = yes
+							highest_held_title_tier >= tier_duchy
+							exists = primary_title
+							NOT = { primary_title = { has_variable = arai_geo_rival_title } }
+						}
+						in_diplomatic_range = scope:arai_oathbreaker
+						any_neighboring_and_across_water_top_liege_realm_owner = {
+							this = scope:arai_oathbreaker
+						}
+					}
+					scope:arai_oathbreaker = { save_scope_as = rivalry_target }
+					arai_establish_geopolitical_rivalry_effect = yes
+				}
+				if = {
+					limit = { is_ai = no }
+					send_interface_message = {
+						type = event_generic_bad_text
+						title = arai_msg_north_remembers_title
+						desc = arai_msg_north_remembers_desc
+						left_icon = scope:arai_oathbreaker
+					}
+				}
+			}
+		}
+	}
+}
+
+# D1: Establish Secret Partition Pact between scope:actor and scope:recipient
+arai_establish_partition_pact_effect = {
+	scope:actor = {
+		ordered_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_alive = yes
+				is_independent_ruler = yes
+				highest_held_title_tier >= tier_kingdom
+				NOT = { this = scope:actor }
+				NOT = { this = scope:recipient }
+				NOT = { is_allied_to = scope:actor }
+				NOT = { is_allied_to = scope:recipient }
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					this = scope:recipient
+				}
+				OR = {
+					has_character_modifier = arai_miv_fractured_vassals
+					has_character_modifier = arai_succession_vulnerability
+					has_character_modifier = arai_ae_tier_2
+					has_character_modifier = arai_ae_tier_3
+					scope:actor = { arai_are_geopolitical_rivals_trigger = { TARGET = prev } }
+				}
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+
+			save_scope_as = arai_partition_victim
+			primary_title = { save_scope_as = arai_partition_target_title }
+
+			scope:actor = {
+				set_variable = {
+					name = arai_partition_partner
+					value = scope:recipient
+					years = 5
+				}
+				set_variable = {
+					name = arai_partition_target
+					value = scope:arai_partition_target_title
+					years = 5
+				}
+				set_variable = {
+					name = arai_partition_cooldown
+					value = yes
+					years = 5
+				}
+				remove_character_modifier = arai_secret_partition_pact
+				add_character_modifier = {
+					modifier = arai_secret_partition_pact
+					years = 5
+					desc = arai_secret_partition_pact_custom_desc
+				}
+			}
+
+			scope:recipient = {
+				set_variable = {
+					name = arai_partition_partner
+					value = scope:actor
+					years = 5
+				}
+				set_variable = {
+					name = arai_partition_target
+					value = scope:arai_partition_target_title
+					years = 5
+				}
+				set_variable = {
+					name = arai_partition_cooldown
+					value = yes
+					years = 5
+				}
+				remove_character_modifier = arai_secret_partition_pact
+				add_character_modifier = {
+					modifier = arai_secret_partition_pact
+					years = 5
+					desc = arai_secret_partition_pact_custom_desc
+				}
+			}
+
+			if = {
+				limit = {
+					is_ai = no
+					exists = cp:councillor_spymaster
+					cp:councillor_spymaster = {
+						is_alive = yes
+						intrigue >= 15
+					}
+				}
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = arai_msg_partition_leaked_title
+					desc = arai_msg_partition_leaked_desc
+					left_icon = scope:actor
+					right_icon = scope:recipient
+				}
+			}
+		}
+	}
+}
+
+# D3: Diplomatic Sow Discord between scope:recipient and their strongest Duke+ independent ally
+arai_execute_sow_discord_effect = {
+	scope:actor = {
+		set_variable = {
+			name = arai_sow_discord_cooldown
+			value = yes
+			years = 5
+		}
+	}
+
+	scope:recipient = {
+		ordered_ally = {
+			limit = {
+				is_alive = yes
+				is_independent_ruler = yes
+				highest_held_title_tier >= tier_duchy
+				NOT = { this = scope:actor }
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+
+			save_scope_as = arai_discord_ally
+			add_opinion = {
+				target = scope:recipient
+				modifier = arai_sowed_discord_opinion
+			}
+			scope:recipient = {
+				add_opinion = {
+					target = scope:arai_discord_ally
+					modifier = arai_sowed_discord_opinion
+				}
+			}
+
+			if = {
+				limit = {
+					scope:recipient = {
+						in_diplomatic_range = scope:arai_discord_ally
+						any_neighboring_and_across_water_top_liege_realm_owner = {
+							this = scope:arai_discord_ally
+						}
+						exists = primary_title
+						primary_title = {
+							NOT = { has_variable = arai_geo_rival_title }
+							NOT = { has_variable = arai_fragile_ally_title }
+						}
+					}
+					exists = primary_title
+					primary_title = {
+						NOT = { has_variable = arai_geo_rival_title }
+						NOT = { has_variable = arai_fragile_ally_title }
+					}
+					OR = {
+						opinion = { target = scope:recipient value < 15 }
+						scope:recipient = { opinion = { target = scope:arai_discord_ally value < 15 } }
+					}
+				}
+				scope:recipient = {
+					scope:arai_discord_ally = { save_scope_as = fragile_target }
+					arai_establish_fragile_alliance_effect = yes
+				}
+			}
+
+			if = {
+				limit = {
+					scope:recipient = {
+						is_ai = no
+						exists = cp:councillor_spymaster
+						cp:councillor_spymaster = {
+							is_alive = yes
+							intrigue >= 14
+						}
+					}
+				}
+				scope:recipient = {
+					send_interface_message = {
+						type = event_generic_bad_text
+						title = arai_msg_discord_exposed_title
+						desc = arai_msg_discord_exposed_desc
+						left_icon = scope:actor
+						right_icon = scope:arai_discord_ally
+					}
+				}
+			}
+		}
+	}
+}

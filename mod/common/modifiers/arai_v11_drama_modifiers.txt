@@ -18,3 +18,16 @@ arai_revanchist_drive = {
 	ai_boldness = 15
 	ai_war_chance = 0.25
 }
+
+arai_bloody_oathbreaker = {
+	icon = intrigue_negative
+	independent_ruler_opinion = -25
+	vassal_opinion = -10
+	dread_baseline_add = 25
+}
+
+arai_secret_partition_pact = {
+	icon = intrigue_positive
+	ai_boldness = 15
+	ai_war_chance = 0.25
+}

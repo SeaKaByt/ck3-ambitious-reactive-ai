@@ -102,3 +102,264 @@ arai_fund_proxy_war_interaction = {
 		}
 	}
 }
+
+# D1: Secret Partition Pact
+arai_propose_partition_pact_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_propose_partition_pact_interaction_desc
+	use_diplomatic_range = yes
+	ai_maybe = yes
+	ai_min_reply_days = 3
+	ai_max_reply_days = 7
+
+	cost = {
+		prestige = 150
+	}
+
+	is_shown = {
+		has_game_rule = arai_realpolitik_drama_on
+		NOT = { scope:actor = scope:recipient }
+		scope:actor = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			NOT = { has_variable = arai_partition_target }
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			NOT = { has_variable = arai_partition_target }
+		}
+		NOT = {
+			scope:actor = { is_at_war_with = scope:recipient }
+		}
+		NOT = {
+			scope:actor = { arai_are_geopolitical_rivals_trigger = { TARGET = scope:recipient } }
+		}
+		scope:actor = {
+			any_neighboring_and_across_water_top_liege_realm_owner = {
+				is_alive = yes
+				is_independent_ruler = yes
+				highest_held_title_tier >= tier_kingdom
+				NOT = { this = scope:actor }
+				NOT = { this = scope:recipient }
+				NOT = { is_allied_to = scope:actor }
+				NOT = { is_allied_to = scope:recipient }
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					this = scope:recipient
+				}
+				OR = {
+					has_character_modifier = arai_miv_fractured_vassals
+					has_character_modifier = arai_succession_vulnerability
+					has_character_modifier = arai_ae_tier_2
+					has_character_modifier = arai_ae_tier_3
+					scope:actor = { arai_are_geopolitical_rivals_trigger = { TARGET = prev } }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			prestige >= 150
+			NOT = { has_variable = arai_partition_cooldown }
+		}
+		scope:recipient = {
+			is_imprisoned = no
+		}
+	}
+
+	ai_accept = {
+		base = -15
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.4
+		}
+		modifier = {
+			add = 25
+			scope:recipient = {
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+					has_trait = deceitful
+					has_trait = callous
+				}
+			}
+			desc = arai_partition_accept_ambitious_reason
+		}
+		modifier = {
+			add = 25
+			scope:actor = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_alive = yes
+					is_independent_ruler = yes
+					highest_held_title_tier >= tier_kingdom
+					NOT = { this = scope:actor }
+					NOT = { this = scope:recipient }
+					NOT = { is_allied_to = scope:actor }
+					NOT = { is_allied_to = scope:recipient }
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						this = scope:recipient
+					}
+					OR = {
+						scope:recipient = { arai_are_geopolitical_rivals_trigger = { TARGET = prev } }
+						has_character_modifier = arai_ae_tier_2
+						has_character_modifier = arai_ae_tier_3
+					}
+				}
+			}
+			desc = arai_partition_accept_shared_foe_reason
+		}
+		modifier = {
+			add = -40
+			scope:recipient = {
+				OR = {
+					has_trait = honest
+					has_trait = just
+					has_trait = content
+				}
+			}
+			desc = arai_partition_accept_honorable_reason
+		}
+	}
+
+	on_accept = {
+		arai_establish_partition_pact_effect = yes
+		custom_tooltip = arai_propose_partition_pact_interaction_tt
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 5
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 48
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_potential = {
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_duchy
+		prestige >= 250
+		NOT = { has_variable = arai_partition_target }
+		NOT = { has_variable = arai_partition_cooldown }
+		OR = {
+			has_trait = ambitious
+			has_trait = greedy
+			has_trait = deceitful
+			ai_boldness >= 20
+		}
+	}
+
+	ai_will_do = {
+		base = 25
+	}
+}
+
+# D3: Diplomatic Sow Discord
+arai_sow_discord_alliance_interaction = {
+	category = interaction_category_diplomacy
+	desc = arai_sow_discord_alliance_interaction_desc
+	auto_accept = yes
+	use_diplomatic_range = yes
+
+	cost = {
+		gold = 100
+		prestige = 150
+	}
+
+	is_shown = {
+		has_game_rule = arai_realpolitik_drama_on
+		NOT = { scope:actor = scope:recipient }
+		scope:actor = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		NOT = {
+			scope:actor = { is_allied_to = scope:recipient }
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			any_ally = {
+				is_alive = yes
+				is_independent_ruler = yes
+				highest_held_title_tier >= tier_duchy
+				NOT = { this = scope:actor }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			gold >= 100
+			prestige >= 150
+			NOT = { has_variable = arai_sow_discord_cooldown }
+			OR = {
+				diplomacy >= 12
+				intrigue >= 12
+			}
+		}
+	}
+
+	on_accept = {
+		arai_execute_sow_discord_effect = yes
+		custom_tooltip = arai_sow_discord_alliance_interaction_tt
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 5
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 48
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_potential = {
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_duchy
+		gold >= 250
+		prestige >= 300
+		NOT = { has_variable = arai_sow_discord_cooldown }
+		OR = {
+			diplomacy >= 14
+			intrigue >= 14
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 40
+			OR = {
+				scope:actor = { arai_are_geopolitical_rivals_trigger = { TARGET = scope:recipient } }
+				AND = {
+					scope:recipient = { has_variable = arai_ae }
+					scope:recipient.var:arai_ae >= 50
+				}
+				scope:actor.var:arai_ambition_target ?= scope:recipient
+			}
+		}
+	}
+}
