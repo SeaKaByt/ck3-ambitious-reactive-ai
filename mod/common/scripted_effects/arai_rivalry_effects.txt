@@ -2,6 +2,10 @@
 
 # Refresh visible mindset stance modifier with up to 3 live rival titles/holders
 arai_refresh_rival_stance_modifier_effect = {
+	clear_saved_scope = arai_rival_title_1
+	clear_saved_scope = arai_rival_title_2
+	clear_saved_scope = arai_rival_title_3
+	clear_saved_scope = arai_rival_title_scope
 	remove_character_modifier = arai_geopolitical_rival_stance
 	if = {
 		limit = {
@@ -210,10 +214,6 @@ arai_dissolve_geopolitical_rivalry_effect = {
 		}
 		scope:self_title.holder = {
 			arai_refresh_rival_stance_modifier_effect = yes
-			add_character_modifier = {
-				modifier = arai_historic_reconciliation_modifier
-				years = 15
-			}
 		}
 	}
 
@@ -225,10 +225,6 @@ arai_dissolve_geopolitical_rivalry_effect = {
 		}
 		scope:rival_title.holder = {
 			arai_refresh_rival_stance_modifier_effect = yes
-			add_character_modifier = {
-				modifier = arai_historic_reconciliation_modifier
-				years = 15
-			}
 		}
 	}
 }
@@ -244,6 +240,10 @@ arai_reconcile_rivals_common_foe_effect = {
 		add_character_modifier = {
 			modifier = arai_rivalry_common_foe_pact
 			years = 10
+		}
+		add_character_modifier = {
+			modifier = arai_historic_reconciliation_modifier
+			years = 15
 		}
 		add_opinion = {
 			target = scope:rivalry_b
@@ -263,6 +263,10 @@ arai_reconcile_rivals_common_foe_effect = {
 		add_character_modifier = {
 			modifier = arai_rivalry_common_foe_pact
 			years = 10
+		}
+		add_character_modifier = {
+			modifier = arai_historic_reconciliation_modifier
+			years = 15
 		}
 		add_opinion = {
 			target = scope:rivalry_a

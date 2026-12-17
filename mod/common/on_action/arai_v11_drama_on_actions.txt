@@ -484,10 +484,6 @@ arai_on_yearly_ai_expansion_claim = {
 			has_character_modifier = arai_revanchist_drive
 			has_character_modifier = arai_expansionist_momentum
 		}
-		OR = {
-			NOT = { has_variable = arai_ae }
-			var:arai_ae < 60
-		}
 	}
 
 	effect = {
@@ -498,90 +494,92 @@ arai_on_yearly_ai_expansion_claim = {
 			}
 			remove_character_modifier = arai_expansionist_momentum
 		}
-		random = {
-			chance = {
-				value = 35
-				if = {
-					limit = { has_game_rule = arai_threat_coalition_drama }
-					add = 15
-				}
-			}
-			ordered_neighboring_and_across_water_top_liege_realm_owner = {
-				limit = {
-					NOT = { this = root }
-					is_alive = yes
-					is_landed = yes
-					is_independent_ruler = yes
-					NOT = { is_allied_to = root }
-					NOT = { has_truce = root }
-					NOT = { is_at_war_with = root }
-					OR = {
-						max_military_strength <= {
-							value = root.max_military_strength
-							multiply = 0.90
-						}
-						root = {
-							arai_are_geopolitical_rivals_trigger = { TARGET = prev }
-						}
-					}
-					OR = {
-						any_held_title = {
-							tier = tier_duchy
-							is_titular = no
-							is_head_of_faith = no
-							NOT = { root = { has_claim_on = prev } }
-						}
-						any_sub_realm_county = {
-							is_head_of_faith = no
-							NOT = { root = { has_claim_on = prev } }
-						}
+		else = {
+			random = {
+				chance = {
+					value = 35
+					if = {
+						limit = { has_game_rule = arai_threat_coalition_drama }
+						add = 15
 					}
 				}
-				order_by = {
-					value = max_military_strength
-					multiply = -1
-				}
-				max = 1
-				check_range_bounds = no
-
-				if = {
+				ordered_neighboring_and_across_water_top_liege_realm_owner = {
 					limit = {
-						any_held_title = {
-							tier = tier_duchy
-							is_titular = no
-							is_head_of_faith = no
-							NOT = { root = { has_claim_on = prev } }
+						NOT = { this = root }
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = yes
+						NOT = { is_allied_to = root }
+						NOT = { has_truce = root }
+						NOT = { is_at_war_with = root }
+						OR = {
+							max_military_strength <= {
+								value = root.max_military_strength
+								multiply = 0.90
+							}
+							root = {
+								arai_are_geopolitical_rivals_trigger = { TARGET = prev }
+							}
+						}
+						OR = {
+							any_held_title = {
+								tier = tier_duchy
+								is_titular = no
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+							any_sub_realm_county = {
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
 						}
 					}
-					random_held_title = {
-						limit = {
-							tier = tier_duchy
-							is_titular = no
-							is_head_of_faith = no
-							NOT = { root = { has_claim_on = prev } }
-						}
-						save_scope_as = arai_fabricated_claim
+					order_by = {
+						value = max_military_strength
+						multiply = -1
 					}
-				}
-				else = {
-					random_sub_realm_county = {
-						limit = {
-							is_head_of_faith = no
-							NOT = { root = { has_claim_on = prev } }
-						}
-						save_scope_as = arai_fabricated_claim
-					}
-				}
+					max = 1
+					check_range_bounds = no
 
-				if = {
-					limit = { exists = scope:arai_fabricated_claim }
-					root = {
-						remove_short_term_gold = 100
-						add_unpressed_claim = scope:arai_fabricated_claim
-						set_variable = {
-							name = arai_ai_claim_fab_cooldown
-							value = yes
-							years = 4
+					if = {
+						limit = {
+							any_held_title = {
+								tier = tier_duchy
+								is_titular = no
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+						}
+						random_held_title = {
+							limit = {
+								tier = tier_duchy
+								is_titular = no
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+							save_scope_as = arai_fabricated_claim
+						}
+					}
+					else = {
+						random_sub_realm_county = {
+							limit = {
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+							save_scope_as = arai_fabricated_claim
+						}
+					}
+
+					if = {
+						limit = { exists = scope:arai_fabricated_claim }
+						root = {
+							remove_short_term_gold = 100
+							add_unpressed_claim = scope:arai_fabricated_claim
+							set_variable = {
+								name = arai_ai_claim_fab_cooldown
+								value = yes
+								years = 4
+							}
 						}
 					}
 				}

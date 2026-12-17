@@ -108,6 +108,7 @@ arai_on_yearly_rivalry_maintenance = {
 								}
 							}
 						}
+						clear_saved_scope = eclipse_rival
 						if = {
 							limit = { scope:rival_title = { exists = holder } }
 							scope:rival_title.holder = { save_scope_as = eclipse_rival }

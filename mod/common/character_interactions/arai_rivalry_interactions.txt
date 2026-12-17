@@ -54,12 +54,20 @@ arai_propose_historic_reconciliation_interaction = {
 		arai_dissolve_geopolitical_rivalry_effect = yes
 
 		scope:actor = {
+			add_character_modifier = {
+				modifier = arai_historic_reconciliation_modifier
+				years = 15
+			}
 			add_opinion = {
 				target = scope:recipient
 				modifier = arai_historic_reconciliation_opinion
 			}
 		}
 		scope:recipient = {
+			add_character_modifier = {
+				modifier = arai_historic_reconciliation_modifier
+				years = 15
+			}
 			add_opinion = {
 				target = scope:actor
 				modifier = arai_historic_reconciliation_opinion

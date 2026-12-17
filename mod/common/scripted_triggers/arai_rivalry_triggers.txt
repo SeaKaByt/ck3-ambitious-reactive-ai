@@ -2,6 +2,7 @@
 
 # True when root and $TARGET$ (or their top lieges) hold realms locked in a Geopolitical Rivalry
 arai_are_geopolitical_rivals_trigger = {
+	save_temporary_scope_as = arai_self_check
 	exists = top_liege
 	exists = top_liege.primary_title
 	exists = $TARGET$.top_liege
@@ -18,7 +19,7 @@ arai_are_geopolitical_rivals_trigger = {
 			has_variable_list = arai_geo_rival_list
 			is_target_in_variable_list = {
 				name = arai_geo_rival_list
-				target = root.top_liege.primary_title
+				target = scope:arai_self_check.top_liege.primary_title
 			}
 		}
 	}
@@ -38,6 +39,7 @@ arai_has_any_geopolitical_rival_trigger = {
 
 # True when root has at least one free Geopolitical Rivalry slot
 arai_has_free_rival_slot_trigger = {
+	save_temporary_scope_as = arai_self_check
 	arai_rivalry_max_slots >= 1
 	exists = primary_title
 	primary_title ?= {
@@ -45,7 +47,7 @@ arai_has_free_rival_slot_trigger = {
 			NOT = { has_variable_list = arai_geo_rival_list }
 			variable_list_size = {
 				name = arai_geo_rival_list
-				value < root.arai_rivalry_max_slots
+				value < scope:arai_self_check.arai_rivalry_max_slots
 			}
 		}
 	}
@@ -99,6 +101,7 @@ arai_rivalry_tier_peer_trigger = {
 
 # True when root and $TARGET$ satisfy strict peer-level rivalry requirements (used by AI formation & Player Declare Rival)
 arai_valid_peer_rivalry_target_trigger = {
+	save_temporary_scope_as = arai_self_check
 	is_alive = yes
 	is_landed = yes
 	is_ruler = yes
@@ -115,8 +118,8 @@ arai_valid_peer_rivalry_target_trigger = {
 		is_imprisoned = no
 		exists = primary_title
 		max_military_strength >= 1500
-		max_military_strength >= root.arai_rivalry_min_strength
-		max_military_strength <= root.arai_rivalry_max_strength
+		max_military_strength >= scope:arai_self_check.arai_rivalry_min_strength
+		max_military_strength <= scope:arai_self_check.arai_rivalry_max_strength
 	}
 	arai_rivalry_tier_peer_trigger = { TARGET = $TARGET$ }
 	in_diplomatic_range = $TARGET$
@@ -129,7 +132,7 @@ arai_valid_peer_rivalry_target_trigger = {
 		}
 		$TARGET$ = {
 			any_sub_realm_county = {
-				target_is_de_jure_liege_or_above = root.primary_title
+				target_is_de_jure_liege_or_above = scope:arai_self_check.primary_title
 			}
 		}
 	}
@@ -170,17 +173,19 @@ arai_share_common_geopolitical_rival_trigger = {
 
 # True when root and $TARGET$ are both manual participants in the same anti-hegemon Coalition Situation (and neither is the hegemon)
 arai_in_same_coalition_against_third_trigger = {
+	save_temporary_scope_as = arai_self_check
 	any_character_situation = {
 		situation_type = arai_coalition_crisis
-		is_manual_participant = root
+		is_manual_participant = scope:arai_self_check
 		is_manual_participant = $TARGET$
-		NOT = { var:arai_situation_hegemon ?= root }
+		NOT = { var:arai_situation_hegemon ?= scope:arai_self_check }
 		NOT = { var:arai_situation_hegemon ?= $TARGET$ }
 	}
 }
 
 # True when root and $TARGET$ share at least one real geopolitical spark
 arai_rivalry_has_spark_trigger = {
+	save_temporary_scope_as = arai_self_check
 	OR = {
 		# 1. Overlapping de jure holdings / claims
 		any_sub_realm_county = {
@@ -188,7 +193,7 @@ arai_rivalry_has_spark_trigger = {
 		}
 		$TARGET$ = {
 			any_sub_realm_county = {
-				target_is_de_jure_liege_or_above = root.primary_title
+				target_is_de_jure_liege_or_above = scope:arai_self_check.primary_title
 			}
 		}
 		# 2. Currently at war with each other
@@ -199,7 +204,7 @@ arai_rivalry_has_spark_trigger = {
 		opinion = { target = $TARGET$ value <= -20 }
 		# 4. Grand Ambition targeting each other
 		var:arai_ambition_target ?= $TARGET$
-		$TARGET$.var:arai_ambition_target ?= root
+		$TARGET$.var:arai_ambition_target ?= scope:arai_self_check
 	}
 }
 
