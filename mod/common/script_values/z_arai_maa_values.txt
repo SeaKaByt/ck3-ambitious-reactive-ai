@@ -86,8 +86,32 @@ counter_synergy_ai_weight_pikemen = {
 	if = {
 		limit = {
 			has_game_rule = arai_geopolitical_rivalry_on
-			exists = primary_title.var:arai_geo_rival_title.holder
-			primary_title.var:arai_geo_rival_title.holder = {
+			primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				any_in_list = {
+					variable = arai_geo_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						OR = {
+							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = light_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = camel_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = elephant_cavalry value >= 1 }
+						}
+					}
+				}
+			}
+		}
+		add = 65
+	}
+	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			has_character_modifier = arai_revanchist_drive
+			exists = var:arai_revanchist_target_title.holder
+			var:arai_revanchist_target_title.holder = {
 				is_alive = yes
 				OR = {
 					number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
@@ -97,7 +121,7 @@ counter_synergy_ai_weight_pikemen = {
 				}
 			}
 		}
-		add = 65
+		add = 75
 	}
 }
 
@@ -170,8 +194,30 @@ counter_synergy_ai_weight_archers = {
 	if = {
 		limit = {
 			has_game_rule = arai_geopolitical_rivalry_on
-			exists = primary_title.var:arai_geo_rival_title.holder
-			primary_title.var:arai_geo_rival_title.holder = {
+			primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				any_in_list = {
+					variable = arai_geo_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						OR = {
+							number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+						}
+					}
+				}
+			}
+		}
+		add = 65
+	}
+	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			has_character_modifier = arai_revanchist_drive
+			exists = var:arai_revanchist_target_title.holder
+			var:arai_revanchist_target_title.holder = {
 				is_alive = yes
 				OR = {
 					number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
@@ -179,7 +225,7 @@ counter_synergy_ai_weight_archers = {
 				}
 			}
 		}
-		add = 65
+		add = 75
 	}
 }
 
@@ -240,8 +286,30 @@ counter_synergy_ai_weight_crossbowmen = {
 	if = {
 		limit = {
 			has_game_rule = arai_geopolitical_rivalry_on
-			exists = primary_title.var:arai_geo_rival_title.holder
-			primary_title.var:arai_geo_rival_title.holder = {
+			primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				any_in_list = {
+					variable = arai_geo_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						OR = {
+							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+						}
+					}
+				}
+			}
+		}
+		add = 65
+	}
+	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			has_character_modifier = arai_revanchist_drive
+			exists = var:arai_revanchist_target_title.holder
+			var:arai_revanchist_target_title.holder = {
 				is_alive = yes
 				OR = {
 					number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
@@ -249,7 +317,7 @@ counter_synergy_ai_weight_crossbowmen = {
 				}
 			}
 		}
-		add = 65
+		add = 75
 	}
 }
 
@@ -313,13 +381,32 @@ counter_synergy_ai_weight_heavy_infantry = {
 	if = {
 		limit = {
 			has_game_rule = arai_geopolitical_rivalry_on
-			exists = primary_title.var:arai_geo_rival_title.holder
-			primary_title.var:arai_geo_rival_title.holder = {
+			primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				any_in_list = {
+					variable = arai_geo_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+					}
+				}
+			}
+		}
+		add = 65
+	}
+	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			has_character_modifier = arai_revanchist_drive
+			exists = var:arai_revanchist_target_title.holder
+			var:arai_revanchist_target_title.holder = {
 				is_alive = yes
 				number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
 			}
 		}
-		add = 65
+		add = 75
 	}
 }
 
@@ -380,12 +467,31 @@ counter_synergy_ai_weight_light_cavalry = {
 	if = {
 		limit = {
 			has_game_rule = arai_geopolitical_rivalry_on
-			exists = primary_title.var:arai_geo_rival_title.holder
-			primary_title.var:arai_geo_rival_title.holder = {
+			primary_title ?= {
+				has_variable_list = arai_geo_rival_list
+				any_in_list = {
+					variable = arai_geo_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						number_maa_regiments_of_base_type = { type = archers value >= 2 }
+					}
+				}
+			}
+		}
+		add = 65
+	}
+	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			has_character_modifier = arai_revanchist_drive
+			exists = var:arai_revanchist_target_title.holder
+			var:arai_revanchist_target_title.holder = {
 				is_alive = yes
 				number_maa_regiments_of_base_type = { type = archers value >= 2 }
 			}
 		}
-		add = 65
+		add = 75
 	}
 }

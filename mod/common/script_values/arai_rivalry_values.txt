@@ -18,3 +18,23 @@ arai_rivalry_eclipse_min_strength = {
 	value = max_military_strength
 	multiply = 0.35
 }
+
+# Multi-slot Geopolitical Rivalry cap by tier
+arai_rivalry_max_slots = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		add = 3
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		add = 2
+	}
+	else_if = {
+		limit = {
+			highest_held_title_tier = tier_duchy
+			sub_realm_size >= 10
+		}
+		add = 1
+	}
+}

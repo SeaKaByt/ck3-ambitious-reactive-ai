@@ -1,0 +1,589 @@
+﻿# Realpolitik AI v1.1.0-beta - Succession Crisis Opportunism On-Actions
+
+on_title_gain_inheritance = {
+	on_actions = {
+		arai_on_succession_crisis_check
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_succession_crisis_check
+		arai_on_yearly_treacherous_betrayal_check
+		arai_on_yearly_ai_expansion_claim
+	}
+}
+
+on_war_won_attacker = {
+	on_actions = {
+		arai_on_war_won_expansionist_momentum
+	}
+}
+
+on_war_lost_attacker = {
+	on_actions = {
+		arai_on_war_lost_attacker_clear_momentum
+	}
+}
+
+on_war_lost_defender = {
+	on_actions = {
+		arai_on_war_lost_defender_clear_momentum
+	}
+}
+
+on_death = {
+	on_actions = {
+		arai_on_death_oathbreaker_check
+	}
+}
+
+on_scheme_discovered = {
+	on_actions = {
+		arai_on_scheme_discovered_oathbreaker_check
+	}
+}
+
+on_war_started = {
+	on_actions = {
+		arai_on_war_started_partition_pact
+	}
+}
+
+arai_on_succession_crisis_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_alive = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+		scope:title = primary_title
+		OR = {
+			is_adult = no
+			any_ally = { count < 2 }
+		}
+	}
+
+	effect = {
+		save_scope_as = arai_vulnerable_heir
+		add_character_modifier = {
+			modifier = arai_succession_vulnerability
+			years = 2
+		}
+		every_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_ai = no
+				is_alive = yes
+				OR = {
+					arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_vulnerable_heir }
+					var:arai_ambition_target ?= scope:arai_vulnerable_heir
+					AND = {
+						has_character_modifier = arai_revanchist_drive
+						var:arai_revanchist_target_title ?= scope:arai_vulnerable_heir.primary_title
+					}
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_msg_succession_crisis_title
+				desc = arai_msg_succession_crisis_desc
+				left_icon = scope:arai_vulnerable_heir
+			}
+		}
+	}
+}
+
+arai_on_yearly_succession_crisis_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_alive = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+		years_as_ruler < 2
+		NOT = { has_character_modifier = arai_succession_vulnerability }
+		OR = {
+			is_adult = no
+			any_vassal = {
+				is_powerful_vassal = yes
+				opinion = { target = root value <= -25 }
+				count >= 2
+			}
+		}
+	}
+
+	effect = {
+		add_character_modifier = {
+			modifier = arai_succession_vulnerability
+			years = 2
+		}
+	}
+}
+
+# B2: Yearly AI Treacherous Betrayal Plotter
+arai_on_yearly_treacherous_betrayal_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_ai = yes
+		is_alive = yes
+		is_landed = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_duchy
+		intrigue >= 14
+		NOT = { has_variable = arai_treacherous_plot_cooldown }
+		OR = {
+			has_trait = deceitful
+			has_trait = callous
+			has_trait = sadistic
+			has_trait = vengeful
+		}
+		NOR = {
+			has_trait = honest
+			has_trait = just
+			has_trait = compassionate
+		}
+		OR = {
+			has_character_modifier = arai_fragile_marriage_alliance
+			var:arai_ambition_archetype ?= flag:puppeteer
+		}
+	}
+
+	effect = {
+		random = {
+			chance = 18
+			if = {
+				limit = {
+					exists = primary_title
+					primary_title = { has_variable = arai_fragile_ally_title }
+					exists = primary_title.var:arai_fragile_ally_title.holder
+					primary_title.var:arai_fragile_ally_title.holder = {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				primary_title.var:arai_fragile_ally_title.holder = {
+					save_scope_as = arai_betrayal_target
+				}
+			}
+			else_if = {
+				limit = {
+					exists = var:arai_ambition_target
+					var:arai_ambition_target = {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				var:arai_ambition_target = {
+					save_scope_as = arai_betrayal_target
+				}
+			}
+
+			if = {
+				limit = {
+					exists = scope:arai_betrayal_target
+					can_start_scheme = {
+						type = murder
+						target_character = scope:arai_betrayal_target
+					}
+				}
+				start_scheme = {
+					type = murder
+					target_character = scope:arai_betrayal_target
+				}
+				set_variable = {
+					name = arai_treacherous_plot_target
+					value = scope:arai_betrayal_target
+					years = 5
+				}
+				set_variable = {
+					name = arai_treacherous_plot_cooldown
+					value = yes
+					years = 8
+				}
+				if = {
+					limit = {
+						scope:arai_betrayal_target = {
+							is_ai = no
+							exists = cp:councillor_spymaster
+							cp:councillor_spymaster = {
+								is_alive = yes
+								intrigue >= 12
+							}
+						}
+					}
+					save_scope_as = arai_betrayal_plotter
+					scope:arai_betrayal_target = {
+						send_interface_message = {
+							type = event_generic_bad_text
+							title = arai_msg_treacherous_plot_warning_title
+							desc = arai_msg_treacherous_plot_warning_desc
+							left_icon = scope:arai_betrayal_plotter
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# B2: "The North Remembers" Oathbreaker Fallout on Murder Death
+arai_on_death_oathbreaker_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:killer
+		highest_held_title_tier >= tier_duchy
+		is_independent_ruler = yes
+		scope:killer = {
+			is_alive = yes
+			is_independent_ruler = yes
+			NOT = { this = root }
+		}
+		OR = {
+			scope:killer = { is_allied_to = root }
+			scope:killer = { var:arai_treacherous_plot_target ?= root }
+			AND = {
+				exists = scope:killer.primary_title
+				exists = root.primary_title
+				scope:killer.primary_title.var:arai_fragile_ally_title ?= root.primary_title
+			}
+		}
+	}
+
+	effect = {
+		scope:killer = { save_scope_as = arai_oathbreaker }
+		save_scope_as = arai_victim
+		arai_apply_oathbreaker_fallout_effect = yes
+	}
+}
+
+# B2: "The North Remembers" Oathbreaker Fallout on Discovered Murder Scheme (root = scheme)
+arai_on_scheme_discovered_oathbreaker_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		scheme_type = murder
+		exists = scheme_owner
+		exists = scheme_target_character
+		scheme_owner = {
+			is_alive = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		scheme_target_character = {
+			is_alive = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		OR = {
+			scheme_owner = { is_allied_to = root.scheme_target_character }
+			scheme_owner = { var:arai_treacherous_plot_target ?= root.scheme_target_character }
+			AND = {
+				exists = scheme_owner.primary_title
+				exists = scheme_target_character.primary_title
+				scheme_owner.primary_title.var:arai_fragile_ally_title ?= root.scheme_target_character.primary_title
+			}
+		}
+	}
+
+	effect = {
+		scheme_owner = { save_scope_as = arai_oathbreaker }
+		scheme_target_character = { save_scope_as = arai_victim }
+		arai_apply_oathbreaker_fallout_effect = yes
+	}
+}
+
+# D1: Synchronized Second-Front Strike when Secret Partition Pact initiator declares war on target
+arai_on_war_started_partition_pact = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:war
+		exists = scope:attacker
+		exists = scope:defender
+		scope:attacker = {
+			has_variable = arai_partition_target
+			has_variable = arai_partition_partner
+			exists = scope:defender.primary_title
+			var:arai_partition_target = scope:defender.primary_title
+		}
+	}
+
+	effect = {
+		scope:attacker = { save_scope_as = arai_pact_initiator }
+		scope:defender = { save_scope_as = arai_pact_victim }
+		scope:war = { save_scope_as = arai_pact_war }
+		scope:attacker.var:arai_partition_partner = { save_scope_as = arai_pact_partner }
+
+		scope:attacker = {
+			if = {
+				limit = { has_variable = arai_partition_partner }
+				remove_variable = arai_partition_partner
+			}
+			if = {
+				limit = { has_variable = arai_partition_target }
+				remove_variable = arai_partition_target
+			}
+			remove_character_modifier = arai_secret_partition_pact
+		}
+
+		if = {
+			limit = { exists = scope:arai_pact_partner }
+			scope:arai_pact_partner = {
+				if = {
+					limit = { has_variable = arai_partition_partner }
+					remove_variable = arai_partition_partner
+				}
+				if = {
+					limit = { has_variable = arai_partition_target }
+					remove_variable = arai_partition_target
+				}
+				remove_character_modifier = arai_secret_partition_pact
+			}
+
+			if = {
+				limit = {
+					scope:arai_pact_partner = {
+						is_alive = yes
+						is_independent_ruler = yes
+						is_landed = yes
+						is_imprisoned = no
+						NOT = { is_allied_to = scope:defender }
+						NOT = { has_truce = scope:defender }
+						NOT = { is_at_war_with = scope:defender }
+					}
+				}
+				if = {
+					limit = { scope:arai_pact_partner = { is_ai = yes } }
+					scope:war = {
+						if = {
+							limit = {
+								NOT = { is_participant = scope:arai_pact_partner }
+							}
+							hidden_effect = {
+								set_called_to = scope:arai_pact_partner
+							}
+							add_attacker = scope:arai_pact_partner
+						}
+					}
+					scope:arai_pact_partner = {
+						add_prestige = 150
+					}
+					if = {
+						limit = { scope:defender = { is_ai = no } }
+						scope:defender = {
+							send_interface_message = {
+								type = event_generic_bad_text
+								title = arai_msg_partition_triggered_title
+								desc = arai_msg_partition_triggered_desc
+								left_icon = scope:arai_pact_initiator
+								right_icon = scope:arai_pact_partner
+							}
+						}
+					}
+				}
+				else = {
+					scope:arai_pact_partner = {
+						trigger_event = arai_v11_drama.0001
+					}
+				}
+			}
+		}
+	}
+}
+
+# Part 2: Zero-Cheat AI Expansion Engine
+arai_on_war_won_expansionist_momentum = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:attacker
+		scope:attacker = {
+			is_ai = yes
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			NOR = {
+				has_trait = content
+				has_trait = craven
+			}
+			OR = {
+				has_trait = ambitious
+				has_trait = wrathful
+				has_trait = greedy
+				var:arai_ambition_archetype ?= flag:consolidator
+				has_character_modifier = arai_revanchist_drive
+			}
+			OR = {
+				NOT = { has_variable = arai_ae }
+				var:arai_ae < 60
+			}
+		}
+	}
+
+	effect = {
+		scope:attacker = {
+			remove_character_modifier = arai_expansionist_momentum
+			add_character_modifier = {
+				modifier = arai_expansionist_momentum
+				years = 5
+			}
+		}
+	}
+}
+
+arai_on_war_lost_attacker_clear_momentum = {
+	trigger = {
+		exists = scope:attacker
+		scope:attacker = {
+			is_alive = yes
+			has_character_modifier = arai_expansionist_momentum
+		}
+	}
+
+	effect = {
+		scope:attacker = {
+			remove_character_modifier = arai_expansionist_momentum
+		}
+	}
+}
+
+arai_on_war_lost_defender_clear_momentum = {
+	trigger = {
+		exists = scope:defender
+		scope:defender = {
+			is_alive = yes
+			has_character_modifier = arai_expansionist_momentum
+		}
+	}
+
+	effect = {
+		scope:defender = {
+			remove_character_modifier = arai_expansionist_momentum
+		}
+	}
+}
+
+arai_on_yearly_ai_expansion_claim = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_ai = yes
+		is_alive = yes
+		is_landed = yes
+		is_ruler = yes
+		is_independent_ruler = yes
+		is_imprisoned = no
+		is_at_war = no
+		highest_held_title_tier >= tier_duchy
+		gold >= 150
+		NOT = { has_variable = arai_ai_claim_fab_cooldown }
+		NOR = {
+			has_trait = content
+			has_trait = craven
+		}
+		OR = {
+			has_trait = ambitious
+			has_trait = wrathful
+			has_trait = greedy
+			var:arai_ambition_archetype ?= flag:consolidator
+			has_character_modifier = arai_revanchist_drive
+			has_character_modifier = arai_expansionist_momentum
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = arai_ae
+				var:arai_ae >= 60
+			}
+			remove_character_modifier = arai_expansionist_momentum
+		}
+		else = {
+			random = {
+				chance = {
+					value = 35
+					if = {
+						limit = { has_game_rule = arai_threat_coalition_drama }
+						add = 15
+					}
+				}
+				ordered_neighboring_and_across_water_top_liege_realm_owner = {
+					limit = {
+						NOT = { this = root }
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = yes
+						NOT = { is_allied_to = root }
+						NOT = { has_truce = root }
+						NOT = { is_at_war_with = root }
+						OR = {
+							max_military_strength <= {
+								value = root.max_military_strength
+								multiply = 0.90
+							}
+							root = {
+								arai_are_geopolitical_rivals_trigger = { TARGET = prev }
+							}
+						}
+						OR = {
+							any_held_title = {
+								tier = tier_duchy
+								is_titular = no
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+							any_sub_realm_county = {
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+						}
+					}
+					order_by = {
+						value = max_military_strength
+						multiply = -1
+					}
+					max = 1
+					check_range_bounds = no
+
+					if = {
+						limit = {
+							any_held_title = {
+								tier = tier_duchy
+								is_titular = no
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+						}
+						random_held_title = {
+							limit = {
+								tier = tier_duchy
+								is_titular = no
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+							save_scope_as = arai_fabricated_claim
+						}
+					}
+					else = {
+						random_sub_realm_county = {
+							limit = {
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+							}
+							save_scope_as = arai_fabricated_claim
+						}
+					}
+
+					if = {
+						limit = { exists = scope:arai_fabricated_claim }
+						root = {
+							remove_short_term_gold = 100
+							add_unpressed_claim = scope:arai_fabricated_claim
+							set_variable = {
+								name = arai_ai_claim_fab_cooldown
+								value = yes
+								years = 4
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

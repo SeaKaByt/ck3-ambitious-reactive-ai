@@ -25,6 +25,7 @@ arai_threat_coalition_rule = {
 	default = arai_threat_coalition_on
 
 	arai_threat_coalition_on = {}
+	arai_threat_coalition_drama = {}
 	arai_threat_coalition_off = {}
 }
 
@@ -106,4 +107,12 @@ arai_geopolitical_rivalry_rule = {
 
 	arai_geopolitical_rivalry_on = {}
 	arai_geopolitical_rivalry_off = {}
+}
+
+arai_realpolitik_drama_rule = {
+	categories = { arai }
+	default = arai_realpolitik_drama_on
+
+	arai_realpolitik_drama_on = {}
+	arai_realpolitik_drama_off = {}
 }

@@ -1,0 +1,26 @@
+﻿# Realpolitik AI v1.1.0-beta - Drama Opinion Modifiers
+
+arai_proxy_war_sponsor_opinion = {
+	opinion = 15
+	years = 5
+}
+
+arai_oathbreaker_vengeance_opinion = {
+	opinion = -60
+	years = 25
+}
+
+arai_honored_partition_pact_opinion = {
+	opinion = 25
+	years = 10
+}
+
+arai_broken_partition_pact_opinion = {
+	opinion = -40
+	years = 15
+}
+
+arai_sowed_discord_opinion = {
+	opinion = -35
+	years = 5
+}

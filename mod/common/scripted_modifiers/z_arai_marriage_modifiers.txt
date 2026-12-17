@@ -499,7 +499,7 @@ marriage_ai_accept_succession_modifier = {
 	# AI rulers facing a dangerous oversized common neighbor unite via marriage alliances!
 	#####################################
 	modifier = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		scope:recipient = {
 			is_ai = yes
 			is_independent_ruler = yes
@@ -874,6 +874,8 @@ marriage_ai_accept_succession_modifier = {
 		NOT = {
 			scope:recipient = {
 				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_alive = yes
+					is_landed = yes
 					NOT = { is_allied_to = scope:recipient }
 					OR = {
 						max_military_strength >= {
@@ -900,8 +902,10 @@ marriage_ai_accept_succession_modifier = {
 			is_independent_ruler = yes
 			highest_held_title_tier >= tier_kingdom
 			OR = {
-				primary_title = { has_variable = arai_geo_rival_title }
+				arai_has_any_geopolitical_rival_trigger = yes
 				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_alive = yes
+					is_landed = yes
 					has_variable = arai_ae
 					var:arai_ae >= 50
 				}
@@ -914,16 +918,23 @@ marriage_ai_accept_succession_modifier = {
 		}
 		scope:recipient = {
 			OR = {
-				AND = {
-					exists = primary_title.var:arai_geo_rival_title.holder
-					primary_title.var:arai_geo_rival_title.holder = {
-						NOT = { is_allied_to = scope:puppet_or_actor }
-						any_neighboring_and_across_water_top_liege_realm_owner = {
-							this = scope:puppet_or_actor
+				primary_title ?= {
+					has_variable_list = arai_geo_rival_list
+					any_in_list = {
+						variable = arai_geo_rival_list
+						exists = holder
+						holder = {
+							is_alive = yes
+							NOT = { is_allied_to = scope:puppet_or_actor }
+							any_neighboring_and_across_water_top_liege_realm_owner = {
+								this = scope:puppet_or_actor
+							}
 						}
 					}
 				}
 				any_neighboring_and_across_water_top_liege_realm_owner = {
+					is_alive = yes
+					is_landed = yes
 					has_variable = arai_ae
 					var:arai_ae >= 50
 					NOT = { is_allied_to = scope:puppet_or_actor }
@@ -942,15 +953,45 @@ marriage_ai_accept_succession_modifier = {
 		scope:recipient = {
 			is_ai = yes
 			is_independent_ruler = yes
-			exists = primary_title
-			primary_title = { has_variable = arai_geo_rival_title }
+			arai_has_any_geopolitical_rival_trigger = yes
 		}
 		scope:puppet_or_actor = {
 			is_independent_ruler = yes
-			exists = primary_title
-			primary_title.var:arai_geo_rival_title ?= scope:recipient.primary_title.var:arai_geo_rival_title
+			arai_has_any_geopolitical_rival_trigger = yes
+		}
+		scope:recipient = {
+			arai_share_common_geopolitical_rival_trigger = { TARGET = scope:puppet_or_actor }
 		}
 		add = 40
 		desc = arai_common_foe_entente_reason
+	}
+
+	#####################################
+	# ARAI v1.1 PART 4 (D2): REVANCHIST ANTI-CONQUEROR ALLIANCE
+	#####################################
+	modifier = {
+		has_game_rule = arai_realpolitik_drama_on
+		scope:recipient = {
+			is_ai = yes
+			is_independent_ruler = yes
+			has_character_modifier = arai_revanchist_drive
+			exists = var:arai_revanchist_target_title.holder
+		}
+		scope:puppet_or_actor = {
+			is_independent_ruler = yes
+			NOT = { this = scope:recipient.var:arai_revanchist_target_title.holder }
+			NOT = { is_allied_to = scope:recipient.var:arai_revanchist_target_title.holder }
+			OR = {
+				arai_are_geopolitical_rivals_trigger = { TARGET = scope:recipient.var:arai_revanchist_target_title.holder }
+				AND = {
+					opinion = { target = scope:recipient.var:arai_revanchist_target_title.holder value < 0 }
+					any_neighboring_and_across_water_top_liege_realm_owner = {
+						this = scope:recipient.var:arai_revanchist_target_title.holder
+					}
+				}
+			}
+		}
+		add = 50
+		desc = arai_revanchist_alliance_reason
 	}
 }

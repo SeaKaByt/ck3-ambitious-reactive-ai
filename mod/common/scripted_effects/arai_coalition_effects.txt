@@ -125,7 +125,7 @@ arai_evaluate_coalition_against_hegemon_effect = {
 		if = {
 			limit = {
 				OR = {
-					NOT = { has_game_rule = arai_threat_coalition_on }
+					has_game_rule = arai_threat_coalition_off
 					is_alive = no
 					is_landed = no
 					is_independent_ruler = no
@@ -151,14 +151,24 @@ arai_evaluate_coalition_against_hegemon_effect = {
 
 	if = {
 		limit = {
-			has_game_rule = arai_threat_coalition_on
+			NOT = { has_game_rule = arai_threat_coalition_off }
 			is_alive = yes
 			is_landed = yes
 			is_independent_ruler = yes
 			highest_held_title_tier >= tier_kingdom
-			realm_size >= 20
 			has_variable = arai_ae
-			var:arai_ae >= 50
+			OR = {
+				AND = {
+					has_game_rule = arai_threat_coalition_drama
+					realm_size >= 12
+					var:arai_ae >= 40
+				}
+				AND = {
+					has_game_rule = arai_threat_coalition_on
+					realm_size >= 20
+					var:arai_ae >= 50
+				}
+			}
 		}
 
 		# Ring 1: Direct land/across-water neighbors
@@ -193,6 +203,15 @@ arai_evaluate_coalition_against_hegemon_effect = {
 					limit = { highest_held_title_tier >= tier_empire }
 					scope:hegemon = { var:arai_ae >= 85 }
 					max_military_strength <= scope:hegemon.arai_coalition_max_superpower_member_strength
+				}
+				trigger_else_if = {
+					limit = {
+						OR = {
+							arai_are_geopolitical_rivals_trigger = { TARGET = scope:hegemon }
+							has_opinion_modifier = { modifier = arai_ae_opinion_same_faith target = scope:hegemon }
+						}
+					}
+					max_military_strength <= scope:hegemon.arai_coalition_max_rival_member_strength
 				}
 				trigger_else = {
 					max_military_strength <= scope:hegemon.arai_coalition_max_member_strength

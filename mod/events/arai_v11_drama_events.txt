@@ -1,0 +1,69 @@
+﻿# Realpolitik AI v1.1.0-beta - Secret Partition Pact Events
+
+namespace = arai_v11_drama
+
+# Synchronized Second-Front Strike: Human player called to honor or break a Secret Partition Pact
+arai_v11_drama.0001 = {
+	type = character_event
+	title = arai_v11_drama.0001.t
+	desc = arai_v11_drama.0001.desc
+	theme = war
+	left_portrait = {
+		character = scope:arai_pact_initiator
+		animation = war_over_map
+	}
+	right_portrait = {
+		character = scope:arai_pact_victim
+		animation = worry
+	}
+
+	# Option A: Honor the Pact — join the war on the second front
+	option = {
+		name = arai_v11_drama.0001.a
+		trigger = {
+			exists = scope:arai_pact_war
+			scope:arai_pact_war = {
+				is_war_leader = scope:arai_pact_initiator
+			}
+			NOT = { is_allied_to = scope:arai_pact_victim }
+			NOT = { has_truce = scope:arai_pact_victim }
+			NOT = { is_at_war_with = scope:arai_pact_victim }
+		}
+		scope:arai_pact_war = {
+			if = {
+				limit = {
+					NOT = { is_participant = root }
+				}
+				hidden_effect = {
+					set_called_to = root
+				}
+				add_attacker = root
+			}
+		}
+		add_prestige = 150
+		scope:arai_pact_initiator = {
+			add_opinion = {
+				target = root
+				modifier = arai_honored_partition_pact_opinion
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	# Option B: Break the Pact — stay out and suffer the diplomatic fallout
+	option = {
+		name = arai_v11_drama.0001.b
+		add_prestige = -150
+		scope:arai_pact_initiator = {
+			add_opinion = {
+				target = root
+				modifier = arai_broken_partition_pact_opinion
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}

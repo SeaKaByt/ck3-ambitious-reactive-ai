@@ -8,7 +8,7 @@ arai_join_coalition_interaction = {
 	ignores_pending_interaction_block = yes
 
 	is_shown = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		scope:actor = {
 			is_ai = no
 			is_independent_ruler = yes

@@ -1,0 +1,40 @@
+﻿# Realpolitik AI v1.1.0-beta - Drama Modifiers (Proxy War, Succession Crisis, Revanchism)
+
+arai_foreign_war_subsidies = {
+	icon = stewardship_positive
+	levy_reinforcement_rate = 0.15
+	army_maintenance_mult = -0.15
+}
+
+arai_succession_vulnerability = {
+	icon = martial_negative
+	ai_war_chance = -0.20
+	ai_boldness = -10
+}
+
+arai_revanchist_drive = {
+	icon = martial_positive
+	levy_reinforcement_rate = 0.15
+	ai_boldness = 15
+	ai_war_chance = 0.25
+}
+
+arai_bloody_oathbreaker = {
+	icon = intrigue_negative
+	independent_ruler_opinion = -25
+	vassal_opinion = -10
+	dread_baseline_add = 25
+}
+
+arai_secret_partition_pact = {
+	icon = intrigue_positive
+	ai_boldness = 15
+	ai_war_chance = 0.25
+}
+
+arai_expansionist_momentum = {
+	icon = martial_positive
+	ai_war_chance = 0.40
+	ai_boldness = 25
+	ai_energy = 25
+}

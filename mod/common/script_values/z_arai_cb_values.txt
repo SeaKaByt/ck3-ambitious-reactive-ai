@@ -220,6 +220,40 @@ common_cb_ai_score_mult_additive = {
 		}
 		add = 2.0
 	}
+
+	# ARAI v1.1 Part 3 (B3): Succession Crisis Opportunism
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			exists = scope:attacker
+			exists = scope:defender
+			scope:defender = {
+				has_character_modifier = arai_succession_vulnerability
+			}
+			scope:attacker = {
+				OR = {
+					arai_are_geopolitical_rivals_trigger = { TARGET = scope:defender }
+					var:arai_ambition_target ?= scope:defender
+					has_character_modifier = arai_harboring_rival_claimant
+				}
+			}
+		}
+		add = 1.25
+	}
+
+	# ARAI v1.1 Part 4 (D2): Revanchism ("Vengeance for Lost Homeland")
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			exists = scope:attacker
+			exists = scope:defender
+			scope:attacker = {
+				has_character_modifier = arai_revanchist_drive
+				var:arai_revanchist_target_title ?= scope:defender.primary_title
+			}
+		}
+		add = 2.0
+	}
 }
 
 arai_adventurer_relocate_max_prey_strength = {

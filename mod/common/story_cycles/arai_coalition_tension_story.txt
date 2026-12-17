@@ -18,7 +18,7 @@ story_arai_coalition_tension = {
 	}
 
 	effect_group = {
-		days = 180
+		days = 90
 
 		triggered_effect = {
 			trigger = { always = yes }
@@ -27,7 +27,7 @@ story_arai_coalition_tension = {
 				if = {
 					limit = {
 						OR = {
-							NOT = { has_game_rule = arai_threat_coalition_on }
+							has_game_rule = arai_threat_coalition_off
 							NOT = { has_game_rule = arai_coalition_war_on }
 							NOT = { exists = story_owner }
 							story_owner = {
@@ -50,37 +50,70 @@ story_arai_coalition_tension = {
 
 					# Job A: Drive Situation catalysts (single source of truth in Situation Panel)
 					if = {
-						limit = { story_owner.var:arai_ae >= 85 }
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_tick_large
-						}
-					}
-					else_if = {
-						limit = { story_owner.var:arai_ae >= 65 }
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_tick_medium
-						}
-					}
-					else_if = {
-						limit = { story_owner.var:arai_ae >= 50 }
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_tick_small
-						}
-					}
-					else_if = {
 						limit = {
-							story_owner.var:arai_ae < 50
-							story_owner = { is_at_war = no }
+							story_owner.var:arai_active_coalition_situation ?= {
+								NOT = { situation_current_phase = phase_coalition_ultimatum }
+							}
 						}
-						story_owner.var:arai_active_coalition_situation ?= {
-							trigger_situation_catalyst = catalyst_arai_tension_cool
+						if = {
+							limit = { story_owner.var:arai_ae >= 85 }
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_tick_large
+							}
+						}
+						else_if = {
+							limit = { story_owner.var:arai_ae >= 65 }
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_tick_medium
+							}
+						}
+						else_if = {
+							limit = {
+								OR = {
+									story_owner.var:arai_ae >= 50
+									AND = {
+										has_game_rule = arai_threat_coalition_drama
+										story_owner.var:arai_ae >= 40
+									}
+								}
+							}
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_tick_small
+							}
+						}
+						else_if = {
+							limit = {
+								OR = {
+									AND = {
+										has_game_rule = arai_threat_coalition_drama
+										story_owner.var:arai_ae < 40
+									}
+									AND = {
+										NOT = { has_game_rule = arai_threat_coalition_drama }
+										story_owner.var:arai_ae < 50
+									}
+								}
+								story_owner = { is_at_war = no }
+							}
+							story_owner.var:arai_active_coalition_situation ?= {
+								trigger_situation_catalyst = catalyst_arai_tension_cool
+							}
 						}
 					}
 
-					# Job B: When Phase 3 (phase_coalition_ultimatum) is active and hegemon is at peace, fire Ultimatum
+					# Job B: When Phase 3 (phase_coalition_ultimatum) is active, fire Ultimatum (with 3-year cooldown, closes is_at_war = no loophole)
 					if = {
 						limit = {
-							story_owner = { is_at_war = no }
+							story_owner = {
+								NOT = { has_variable = arai_ultimatum_cooldown }
+								NOT = { any_character_war = { using_cb = arai_coalition_punitive_war } }
+								OR = {
+									is_at_war = no
+									has_character_modifier = arai_humiliating_defeat
+									has_character_modifier = arai_miv_fractured_vassals
+									var:arai_ae >= 75
+								}
+							}
 							story_owner.var:arai_active_coalition_situation = {
 								situation_current_phase = phase_coalition_ultimatum
 							}
@@ -107,6 +140,11 @@ story_arai_coalition_tension = {
 						if = {
 							limit = { exists = scope:coalition_leader }
 							story_owner = {
+								set_variable = {
+									name = arai_ultimatum_cooldown
+									value = yes
+									years = 3
+								}
 								trigger_event = arai_coalition.0001
 							}
 						}
