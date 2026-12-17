@@ -190,12 +190,13 @@ arai_on_yearly_treacherous_betrayal_check = {
 							}
 						}
 					}
+					save_scope_as = arai_betrayal_plotter
 					scope:arai_betrayal_target = {
 						send_interface_message = {
 							type = event_generic_bad_text
 							title = arai_msg_treacherous_plot_warning_title
 							desc = arai_msg_treacherous_plot_warning_desc
-							left_icon = root
+							left_icon = scope:arai_betrayal_plotter
 						}
 					}
 				}

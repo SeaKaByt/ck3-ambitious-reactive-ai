@@ -221,7 +221,6 @@ arai_establish_partition_pact_effect = {
 			max = 1
 			check_range_bounds = no
 
-			save_scope_as = arai_partition_victim
 			primary_title = { save_scope_as = arai_partition_target_title }
 
 			scope:actor = {

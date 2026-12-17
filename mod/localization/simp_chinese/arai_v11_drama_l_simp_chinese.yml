@@ -21,7 +21,7 @@
  arai_bloody_oathbreaker_desc:0 "背信棄義與血洗盟約的惡名籠罩著這座宮廷，諸侯無不心懷戒懼。"
  arai_oathbreaker_vengeance_opinion:0 "血債血償（背盟謀害）"
  arai_msg_treacherous_plot_warning_title:0 "盟友宮廷暗藏殺機"
- arai_msg_treacherous_plot_warning_desc:0 "間諜首腦密報：我們那位表面上以聯姻結盟的盟友 [left_icon.GetTitledFirstName]，正暗中策劃一場針對我方的致命陰謀。"
+ arai_msg_treacherous_plot_warning_desc:0 "間諜首腦密報：我們那位表面上以聯姻結盟的盟友 [arai_betrayal_plotter.GetTitledFirstName]，正暗中策劃一場針對我方的致命陰謀。"
  arai_msg_oathbreaker_exposed_title:0 "背信棄義之名昭彰天下！"
  arai_msg_oathbreaker_exposed_desc:0 "我們背棄盟誓、圖謀加害 [arai_victim.GetTitledFirstName] 的惡行已傳遍四方，各國君主皆對我方深懷戒心。"
  arai_msg_north_remembers_title:0 "北境永誌不忘！"

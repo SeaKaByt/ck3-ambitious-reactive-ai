@@ -21,7 +21,7 @@
  arai_bloody_oathbreaker_desc:0 "A stain of kin-slaying and broken oaths clings to this court; foreign monarchs keep one hand on their daggers."
  arai_oathbreaker_vengeance_opinion:0 "Murdered My House's Ally"
  arai_msg_treacherous_plot_warning_title:0 "Whispered Betrayal in an Ally's Court"
- arai_msg_treacherous_plot_warning_desc:0 "Our Spymaster warns that [ROOT.Char.GetTitledFirstName]'s supposed ally, [left_icon.GetTitledFirstName], has begun weaving a murderous plot behind smiles and marriage vows."
+ arai_msg_treacherous_plot_warning_desc:0 "Our Spymaster warns that our supposed ally, [arai_betrayal_plotter.GetTitledFirstName], has begun weaving a murderous plot behind smiles and marriage vows."
  arai_msg_oathbreaker_exposed_title:0 "Branded a Bloody Oathbreaker!"
  arai_msg_oathbreaker_exposed_desc:0 "Word of our treacherous plot against [arai_victim.GetTitledFirstName] has spread across Christendom and beyond. Foreign courts recoil from our infamy."
  arai_msg_north_remembers_title:0 "The North Remembers!"
