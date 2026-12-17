@@ -7,7 +7,7 @@ arai_coalition_punitive_war = {
 	should_show_war_goal_subview = no
 
 	allowed_for_character = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		has_game_rule = arai_coalition_war_on
 		any_character_situation = {
 			situation_type = arai_coalition_crisis

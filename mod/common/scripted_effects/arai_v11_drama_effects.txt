@@ -1,0 +1,84 @@
+﻿# Realpolitik AI v1.1.0-beta - Drama Scripted Effects
+
+# Apply proxy war subsidies, opinion, and Spymaster leak check (expects scope:actor and scope:recipient)
+arai_apply_proxy_war_subsidies_effect = {
+	scope:actor = {
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			pay_short_term_gold = {
+				target = scope:recipient
+				gold = 250
+			}
+		}
+		else = {
+			pay_short_term_gold = {
+				target = scope:recipient
+				gold = 150
+			}
+		}
+		set_variable = {
+			name = arai_proxy_funding_cooldown
+			value = yes
+			years = 3
+		}
+	}
+
+	scope:recipient = {
+		add_character_modifier = {
+			modifier = arai_foreign_war_subsidies
+			years = 3
+		}
+		add_opinion = {
+			target = scope:actor
+			modifier = arai_proxy_war_sponsor_opinion
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_good_text
+				title = arai_msg_proxy_received_title
+				desc = arai_msg_proxy_received_desc
+				left_icon = scope:actor
+			}
+		}
+
+		random_character_war = {
+			limit = {
+				primary_defender = scope:recipient
+				primary_attacker = {
+					save_temporary_scope_as = arai_proxy_leak_att
+					OR = {
+						scope:actor = { arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_proxy_leak_att } }
+						exists = var:arai_active_coalition_situation
+						AND = {
+							has_variable = arai_ae
+							var:arai_ae >= 50
+							any_neighboring_and_across_water_top_liege_realm_owner = {
+								this = scope:actor
+							}
+						}
+					}
+				}
+			}
+			primary_attacker = {
+				if = {
+					limit = {
+						is_ai = no
+						exists = cp:councillor_spymaster
+						cp:councillor_spymaster = {
+							is_alive = yes
+							intrigue >= 13
+						}
+					}
+					send_interface_message = {
+						type = event_generic_bad_text
+						title = arai_msg_proxy_exposed_title
+						desc = arai_msg_proxy_exposed_desc
+						left_icon = scope:actor
+						right_icon = scope:recipient
+					}
+				}
+			}
+		}
+	}
+}

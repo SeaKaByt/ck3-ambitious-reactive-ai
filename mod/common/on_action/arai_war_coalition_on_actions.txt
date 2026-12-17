@@ -35,7 +35,7 @@ on_death = {
 # v2.3.0: Measures ACTUAL conquered counties inside scope:war.casus_belli target_titles + each county's own value!
 arai_on_offensive_war_won_ae = {
 	trigger = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		exists = scope:attacker
 		exists = scope:defender
 		exists = scope:war
@@ -94,6 +94,34 @@ arai_on_offensive_war_won_ae = {
 						count >= 1
 					}
 				}
+				# ARAI v1.1 Part 4 (D2): Revanchism ("Vengeance for Lost Homeland") on defeated independent Duke+
+				if = {
+					limit = {
+						has_game_rule = arai_realpolitik_drama_on
+						scope:defender = {
+							is_alive = yes
+							is_landed = yes
+							is_independent_ruler = yes
+							highest_held_title_tier >= tier_duchy
+						}
+						scope:attacker = { exists = primary_title }
+					}
+					scope:attacker.primary_title = { save_scope_as = arai_revanchist_foe_title }
+					scope:defender = {
+						set_variable = {
+							name = arai_revanchist_target_title
+							value = scope:attacker.primary_title
+							years = 10
+						}
+						remove_character_modifier = arai_revanchist_drive
+						add_character_modifier = {
+							modifier = arai_revanchist_drive
+							years = 10
+							desc = arai_revanchist_drive_custom_desc
+						}
+					}
+				}
+
 				every_in_list = {
 					list = arai_seized_counties
 					scope:attacker = {
@@ -240,12 +268,41 @@ arai_on_offensive_war_won_ae = {
 				}
 			}
 
-			# Immediately evaluate Coalition formation/expansion if a Kingdom+ (20+ realm) conqueror hits 50+ AE
+			# Event-driven Coalition Situation catalyst spike if conqueror already faces an active Coalition
 			if = {
 				limit = {
-					var:arai_ae >= 50
+					exists = var:arai_active_coalition_situation
+					var:arai_last_ae_gain >= 6
+				}
+				if = {
+					limit = { var:arai_last_ae_gain >= 20 }
+					var:arai_active_coalition_situation = {
+						trigger_situation_catalyst = catalyst_arai_tension_tick_large
+					}
+				}
+				else = {
+					var:arai_active_coalition_situation = {
+						trigger_situation_catalyst = catalyst_arai_tension_tick_medium
+					}
+				}
+			}
+
+			# Immediately evaluate Coalition formation/expansion if a Kingdom+ conqueror hits threshold (40+ / 12+ in Drama, 50+ / 20+ in Standard)
+			if = {
+				limit = {
 					highest_held_title_tier >= tier_kingdom
-					realm_size >= 20
+					OR = {
+						AND = {
+							has_game_rule = arai_threat_coalition_drama
+							realm_size >= 12
+							var:arai_ae >= 40
+						}
+						AND = {
+							has_game_rule = arai_threat_coalition_on
+							realm_size >= 20
+							var:arai_ae >= 50
+						}
+					}
 				}
 				arai_evaluate_coalition_against_hegemon_effect = yes
 			}
@@ -256,7 +313,7 @@ arai_on_offensive_war_won_ae = {
 # Humbling defeat when attacker loses an offensive war cools AE by 25 (e.g., beaten back by a Coalition!)
 arai_on_offensive_war_lost_ae_cooldown = {
 	trigger = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		exists = scope:attacker
 		exists = scope:war
 		scope:war = { using_civil_war_cb_trigger = no }
@@ -291,7 +348,7 @@ arai_on_offensive_war_lost_ae_cooldown = {
 # White Peace slightly cools tensions (-10 AE)
 arai_on_war_white_peace_ae_cooldown = {
 	trigger = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		exists = scope:attacker
 		exists = scope:war
 		scope:war = { using_civil_war_cb_trigger = no }
@@ -375,7 +432,7 @@ arai_on_ruler_death_ae_inheritance = {
 # Automatic Defensive Coalition Joining when the Hegemon declares war on any Coalition member
 arai_on_war_started_coalition_defense = {
 	trigger = {
-		has_game_rule = arai_threat_coalition_on
+		NOT = { has_game_rule = arai_threat_coalition_off }
 		exists = scope:war
 		exists = scope:attacker
 		exists = scope:defender

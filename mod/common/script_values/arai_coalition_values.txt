@@ -8,10 +8,16 @@ arai_coalition_min_anchor_strength = {
 	min = 600
 }
 
-# Maximum military strength a regular (non-Empire) coalition member can have relative to target (<= 80%)
+# Maximum military strength a regular (non-Empire) coalition member can have relative to target (<= 100%)
 arai_coalition_max_member_strength = {
 	value = max_military_strength
-	multiply = 0.80
+	multiply = 1.00
+}
+
+# Maximum military strength a Geopolitical Rival or same-faith Ring 1 neighbor can have relative to target (<= 125%)
+arai_coalition_max_rival_member_strength = {
+	value = max_military_strength
+	multiply = 1.25
 }
 
 # Maximum military strength an Empire can have to join a Global 85+ AE coalition against an overwhelming threat (<= 75%)

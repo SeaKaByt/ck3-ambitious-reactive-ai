@@ -17,15 +17,17 @@ arai_on_yearly_ae_maintenance = {
 	}
 
 	effect = {
-		# Base yearly AE decay (-5), faster for skilled diplomats (-2) and peaceful rulers (-2)
-		change_variable = { name = arai_ae subtract = 5 }
+		# Wartime AE decays slowly (-2/yr, no peacetime bonus) so conquering kings cross 50+ AE; peacetime decays briskly (-6/yr, +2 if diplomacy >= 15)
 		if = {
-			limit = { diplomacy >= 15 }
+			limit = { is_at_war = yes }
 			change_variable = { name = arai_ae subtract = 2 }
 		}
-		if = {
-			limit = { is_at_war = no }
-			change_variable = { name = arai_ae subtract = 2 }
+		else = {
+			change_variable = { name = arai_ae subtract = 6 }
+			if = {
+				limit = { diplomacy >= 15 }
+				change_variable = { name = arai_ae subtract = 2 }
+			}
 		}
 
 		if = {
@@ -35,15 +37,25 @@ arai_on_yearly_ae_maintenance = {
 
 		arai_sync_ae_modifiers_effect = yes
 
-		# Re-evaluate coalition formation/expansion (e.g. when a neighbor's truce expires or AE crosses 50 / 85)
+		# Re-evaluate coalition formation/expansion (e.g. when a neighbor's truce expires or AE crosses threshold)
 		if = {
 			limit = {
-				has_game_rule = arai_threat_coalition_on
+				NOT = { has_game_rule = arai_threat_coalition_off }
 				is_independent_ruler = yes
 				highest_held_title_tier >= tier_kingdom
-				realm_size >= 20
 				has_variable = arai_ae
-				var:arai_ae >= 50
+				OR = {
+					AND = {
+						has_game_rule = arai_threat_coalition_drama
+						realm_size >= 12
+						var:arai_ae >= 40
+					}
+					AND = {
+						has_game_rule = arai_threat_coalition_on
+						realm_size >= 20
+						var:arai_ae >= 50
+					}
+				}
 			}
 			arai_evaluate_coalition_against_hegemon_effect = yes
 		}

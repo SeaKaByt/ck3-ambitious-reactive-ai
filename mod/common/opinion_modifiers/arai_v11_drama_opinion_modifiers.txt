@@ -1,0 +1,6 @@
+﻿# Realpolitik AI v1.1.0-beta - Drama Opinion Modifiers
+
+arai_proxy_war_sponsor_opinion = {
+	opinion = 15
+	years = 5
+}

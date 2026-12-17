@@ -17,6 +17,8 @@
  rule_arai_threat_coalition_rule:0 "Realpolitik AI: EU4-Style AE & Anti-Hegemon Coalitions"
  setting_arai_threat_coalition_on:0 "Enabled"
  setting_arai_threat_coalition_on_desc:0 "Winning offensive expansion wars generates Aggressive Expansion (AE) scaled by actual conquered counties in the war target, each county's prosperity and special districts, and CB legitimacy (non-territorial wars generate negligible AE). Ring-1 co-religionists take double shock (-24); Ring-2 co-religionists take distant alarm (-10). At 50+ AE (Kingdom+, 20+ realm), uncapped weaker neighbors unite in a target-named defensive Confederation; at 85+ AE, Ring-2 and weaker Empires (<=75% strength) can join. Losing an offensive war cools AE (-25), dissolving below 30 AE."
+ setting_arai_threat_coalition_drama:0 "Drama / Observer (40 AE, 12+ Counties)"
+ setting_arai_threat_coalition_drama_desc:0 "Lower coalition entry thresholds (40+ AE, 12+ realm size) and faster escalation for dramatic campaigns and observer runs."
  setting_arai_threat_coalition_off:0 "Disabled"
  setting_arai_threat_coalition_off_desc:0 "Disable Aggressive Expansion tracking and Anti-Hegemon Coalitions."
 
@@ -116,6 +118,11 @@
  setting_arai_geopolitical_rivalry_on_desc:0 "Major neighboring realms with overlapping claims or historic hostility form realm-anchored Geopolitical Rivalries that persist across generations until power shifts, borders resolve, a common coalition threat unites them, or 25+ years of peace bring reconciliation."
  setting_arai_geopolitical_rivalry_off:0 "Disabled"
  setting_arai_geopolitical_rivalry_off_desc:0 "Disable Geopolitical Rivalries."
+ rule_arai_realpolitik_drama_rule:0 "Realpolitik AI: High-Drama Diplomacy & Opportunism (v1.1)"
+ setting_arai_realpolitik_drama_on:0 "Enabled"
+ setting_arai_realpolitik_drama_on_desc:0 "Enables Proxy War Funding, Succession Crisis Opportunism, and Revanchism for conquered realms."
+ setting_arai_realpolitik_drama_off:0 "Disabled"
+ setting_arai_realpolitik_drama_off_desc:0 "Disables v1.1 High-Drama Diplomacy & Opportunism systems."
 # v1.6.0 High-Value Homeland Protection
  arai_protect_rich_homeland_reason:0 "Seeking allies to safeguard prized lands and resources: $VALUE|=+0$"
  arai_defending_crown_jewel:0 "Defending the Crown Jewels"

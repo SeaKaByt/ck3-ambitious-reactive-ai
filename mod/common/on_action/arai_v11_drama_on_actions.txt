@@ -1,0 +1,77 @@
+﻿# Realpolitik AI v1.1.0-beta - Succession Crisis Opportunism On-Actions
+
+on_title_gain_inheritance = {
+	on_actions = {
+		arai_on_succession_crisis_check
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_succession_crisis_check
+	}
+}
+
+arai_on_succession_crisis_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_alive = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+		scope:title = primary_title
+		OR = {
+			is_adult = no
+			any_ally = { count < 2 }
+		}
+	}
+
+	effect = {
+		save_scope_as = arai_vulnerable_heir
+		add_character_modifier = {
+			modifier = arai_succession_vulnerability
+			years = 2
+		}
+		every_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_ai = no
+				is_alive = yes
+				OR = {
+					arai_are_geopolitical_rivals_trigger = { TARGET = scope:arai_vulnerable_heir }
+					var:arai_ambition_target ?= scope:arai_vulnerable_heir
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_msg_succession_crisis_title
+				desc = arai_msg_succession_crisis_desc
+				left_icon = scope:arai_vulnerable_heir
+			}
+		}
+	}
+}
+
+arai_on_yearly_succession_crisis_check = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		is_alive = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+		years_as_ruler < 2
+		NOT = { has_character_modifier = arai_succession_vulnerability }
+		OR = {
+			is_adult = no
+			any_vassal = {
+				is_powerful_vassal = yes
+				opinion = { target = root value <= -25 }
+				count >= 2
+			}
+		}
+	}
+
+	effect = {
+		add_character_modifier = {
+			modifier = arai_succession_vulnerability
+			years = 2
+		}
+	}
+}
