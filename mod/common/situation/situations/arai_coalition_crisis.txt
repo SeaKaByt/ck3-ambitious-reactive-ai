@@ -104,7 +104,10 @@ arai_coalition_crisis = {
 				}
 			}
 			if = {
-				limit = { exists = var:arai_situation_hegemon }
+				limit = {
+					exists = var:arai_situation_hegemon
+					var:arai_situation_hegemon = { is_alive = yes }
+				}
 				var:arai_situation_hegemon = {
 					if = {
 						limit = { has_variable = arai_active_coalition_situation }
