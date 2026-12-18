@@ -1,12 +1,6 @@
 ﻿# Ambitious & Reactive AI v1.2.0 - Behavioral & Political Modifiers
 # Zero free gold, zero free troops, zero stat cheats.
 
-arai_opportunistic_ambition = {
-	icon = martial_positive
-	ai_boldness = 30
-	ai_war_chance = 0.35
-}
-
 arai_war_exhaustion_caution = {
 	icon = stewardship_negative
 	ai_boldness = -35

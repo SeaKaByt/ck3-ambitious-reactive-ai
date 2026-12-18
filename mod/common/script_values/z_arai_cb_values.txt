@@ -9,7 +9,7 @@ common_cb_ai_score_mult_additive = {
 	# ARAI: Strategic Value / Contested Prizes (fast O(1) capital core evaluation)
 	if = {
 		limit = {
-			has_game_rule = arai_high_value_targets_on
+			has_game_rule = arai_counter_maa_on
 			exists = scope:defender
 			exists = scope:attacker
 			exists = scope:defender.capital_county

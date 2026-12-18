@@ -77,7 +77,7 @@ arai_on_yearly_ai_pulse = {
 		#####################################
 		if = {
 			limit = {
-				has_game_rule = arai_eugenics_education_on
+				NOT = { has_game_rule = arai_dynastic_ambition_off }
 				exists = primary_heir
 				primary_heir = {
 					age >= 6
@@ -102,7 +102,7 @@ arai_on_yearly_ai_pulse = {
 		#####################################
 		if = {
 			limit = {
-				has_game_rule = arai_ally_realism_on
+				has_game_rule = arai_counter_maa_on
 				is_at_war = yes
 			OR = {
 				# Homeland under defensive attack while fighting >= 2 wars
@@ -177,51 +177,20 @@ arai_on_yearly_ai_pulse = {
 		# (v0.1.0 Triage: Forced monastic vows fluff removed to keep ARAI lean and player-visible.)
 
 		#####################################
-		# 3. OPPORTUNISTIC WARFARE & WAR ECONOMY DISCIPLINE
+		# 3. WAR ECONOMY DISCIPLINE
 		#####################################
 		if = {
 			limit = {
-				has_game_rule = arai_opportunism_on
+				has_game_rule = arai_counter_maa_on
 				is_independent_ruler = yes
-			}
-			if = {
-				limit = {
-					OR = {
-						gold < -150
-						any_character_war = { count >= 2 }
-					}
-				}
-				remove_character_modifier = arai_opportunistic_ambition
-				add_character_modifier = {
-					modifier = arai_war_exhaustion_caution
-					days = 365
+				OR = {
+					gold < -150
+					any_character_war = { count >= 2 }
 				}
 			}
-			else_if = {
-				limit = {
-					is_at_war = no
-					gold >= 100
-					NOT = { has_trait = content }
-					NOT = { has_trait = craven }
-					any_neighboring_and_across_water_top_liege_realm_owner = {
-						NOT = { is_allied_to = root }
-						NOT = { has_truce = root }
-						OR = {
-							is_at_war = yes
-							is_adult = no
-							gold < -100
-						}
-						max_military_strength <= {
-							value = root.max_military_strength
-							multiply = 1.15
-						}
-					}
-				}
-				remove_character_modifier = arai_war_exhaustion_caution
-				add_character_modifier = {
-					modifier = arai_opportunistic_ambition
-					days = 365
-				}
+			add_character_modifier = {
+				modifier = arai_war_exhaustion_caution
+				days = 365
 			}
 		}
 
@@ -231,7 +200,7 @@ arai_on_yearly_ai_pulse = {
 		#####################################
 		if = {
 			limit = {
-				has_game_rule = arai_high_value_targets_on
+				has_game_rule = arai_counter_maa_on
 				is_at_war = yes
 				any_character_war = { primary_defender = root }
 				exists = capital_county

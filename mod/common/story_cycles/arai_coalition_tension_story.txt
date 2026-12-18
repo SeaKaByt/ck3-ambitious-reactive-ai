@@ -28,7 +28,10 @@ story_arai_coalition_tension = {
 					limit = {
 						OR = {
 							has_game_rule = arai_threat_coalition_off
-							NOT = { has_game_rule = arai_coalition_war_on }
+							NOR = {
+								has_game_rule = arai_threat_coalition_on
+								has_game_rule = arai_threat_coalition_drama
+							}
 							NOT = { exists = story_owner }
 							story_owner = {
 								OR = {

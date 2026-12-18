@@ -8,7 +8,10 @@ arai_coalition_punitive_war = {
 
 	allowed_for_character = {
 		NOT = { has_game_rule = arai_threat_coalition_off }
-		has_game_rule = arai_coalition_war_on
+		OR = {
+			has_game_rule = arai_threat_coalition_on
+			has_game_rule = arai_threat_coalition_drama
+		}
 		any_character_situation = {
 			situation_type = arai_coalition_crisis
 		}
@@ -52,6 +55,7 @@ arai_coalition_punitive_war = {
 						NOT = { this = scope:defender }
 						NOT = { is_allied_to = scope:defender }
 						NOT = { has_truce = scope:defender }
+						NOT = { is_at_war_with = scope:defender }
 					}
 					save_scope_as = member
 					scope:arai_punitive_war = {

@@ -371,7 +371,10 @@ arai_evaluate_coalition_against_hegemon_effect = {
 		# v0.2.0: Start Coalition Tension story cycle on the Hegemon if offensive coalitions are enabled
 		if = {
 			limit = {
-				has_game_rule = arai_coalition_war_on
+				OR = {
+					has_game_rule = arai_threat_coalition_on
+					has_game_rule = arai_threat_coalition_drama
+				}
 				exists = scope:hegemon.var:arai_active_coalition_situation
 				scope:hegemon.var:arai_active_coalition_situation = {
 					any_situation_participant = {

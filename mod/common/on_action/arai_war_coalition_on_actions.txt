@@ -53,7 +53,13 @@ arai_on_offensive_war_won_ae = {
 
 	effect = {
 		scope:defender = { save_scope_as = arai_defeated_target }
-		scope:defender.top_liege = { save_scope_as = arai_defeated_top_liege }
+		if = {
+			limit = {
+				exists = scope:defender.top_liege
+				scope:defender.top_liege = { is_alive = yes }
+			}
+			scope:defender.top_liege = { save_scope_as = arai_defeated_top_liege }
+		}
 		scope:attacker = {
 			save_scope_as = arai_conqueror
 			if = {
@@ -218,7 +224,7 @@ arai_on_offensive_war_won_ae = {
 					limit = {
 						NOT = { this = scope:attacker }
 						NOT = { this = scope:arai_defeated_target }
-						NOT = { this = scope:arai_defeated_top_liege }
+						NOT = { scope:arai_defeated_top_liege ?= this }
 						NOT = { is_allied_to = scope:attacker }
 					}
 					if = {
@@ -239,7 +245,7 @@ arai_on_offensive_war_won_ae = {
 						limit = {
 							NOT = { this = scope:attacker }
 							NOT = { this = scope:arai_defeated_target }
-							NOT = { this = scope:arai_defeated_top_liege }
+							NOT = { scope:arai_defeated_top_liege ?= this }
 							NOT = { is_allied_to = scope:attacker }
 							NOT = { any_neighboring_and_across_water_top_liege_realm_owner = { this = scope:attacker } }
 							faith = scope:arai_defeated_target.faith

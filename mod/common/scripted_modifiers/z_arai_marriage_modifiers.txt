@@ -531,7 +531,7 @@ marriage_ai_accept_succession_modifier = {
 	# Rulers holding prized mines, luxury trade goods, or wealthy centers actively seek defensive alliances!
 	#####################################
 	modifier = {
-		has_game_rule = arai_high_value_targets_on
+		has_game_rule = arai_counter_maa_on
 		scope:recipient = {
 			is_ai = yes
 			is_independent_ruler = yes
@@ -574,7 +574,7 @@ marriage_ai_accept_succession_modifier = {
 	# Ambitious & prestigious AI rulers actively seek good congenital traits and avoid bad ones!
 	#####################################
 	modifier = {
-		has_game_rule = arai_eugenics_education_on
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
 		scope:recipient = {
 			is_ai = yes
 			is_ruler = yes
@@ -623,7 +623,7 @@ marriage_ai_accept_succession_modifier = {
 	}
 
 	modifier = {
-		has_game_rule = arai_eugenics_education_on
+		NOT = { has_game_rule = arai_dynastic_ambition_off }
 		scope:recipient = {
 			is_ai = yes
 			is_ruler = yes
@@ -832,7 +832,11 @@ marriage_ai_accept_succession_modifier = {
 	modifier = {
 		has_game_rule = arai_geopolitical_rivalry_on
 		scope:recipient = {
+			is_independent_ruler = yes
 			arai_are_geopolitical_rivals_trigger = { TARGET = scope:actor }
+		}
+		scope:actor = {
+			is_independent_ruler = yes
 		}
 		add = -180
 		desc = arai_geopolitical_rivals_marriage_reason
