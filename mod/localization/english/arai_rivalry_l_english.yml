@@ -38,7 +38,7 @@
  arai_declare_geopolitical_rival_interaction_desc:0 "Formally proclaim this neighboring peer realm a Geopolitical Rival, rallying your court's strategic focus and signaling hostility across the frontier."
  arai_drop_geopolitical_rival_interaction:0 "Revoke Rival Declaration"
  arai_drop_geopolitical_rival_interaction_desc:0 "Formally withdraw your unilateral Geopolitical Rivalry declaration against this realm, freeing a rivalry slot for other strategic threats."
- arai_rivalry_slot_available_tt:0 "You must have an open Geopolitical Rivalry slot (Duchy 10+ counties: 1, Kingdom: 2, Empire: 3)."
+ arai_rivalry_slot_available_tt:0 "You must have an open Geopolitical Rivalry slot (Duchy 5+ counties: 1, Kingdom: 2, Empire: 3)."
  arai_rivalry_peer_requirement_tt:0 "Target must be an independent peer realm (±1 Title Tier, 50%–200% military strength, neighboring or de jure overlap, and not allied or friendly)."
  arai_rivalry_cooldown_tt:0 "You must wait 5 years between Geopolitical Rivalry declarations or revocations."
 

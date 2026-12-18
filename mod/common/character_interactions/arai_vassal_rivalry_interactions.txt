@@ -1,0 +1,137 @@
+﻿# Realpolitik AI v1.2.0-beta - Same-Liege Vassal Rivalry Diplomatic Interactions
+
+arai_declare_vassal_rival_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 55
+	desc = arai_declare_vassal_rival_interaction_desc
+	auto_accept = yes
+
+	is_shown = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		scope:actor = {
+			is_ai = no
+			arai_vassal_rivalry_eligible_trigger = yes
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = no
+			exists = liege
+			liege = scope:actor.liege
+			highest_held_title_tier >= tier_duchy
+			NOT = { this = scope:actor }
+		}
+		NOT = {
+			scope:actor.primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				is_target_in_variable_list = {
+					name = arai_vassal_rival_list
+					target = scope:recipient.primary_title
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			custom_tooltip = {
+				text = arai_vassal_rivalry_cooldown_tt
+				NOT = { has_variable = arai_vassal_rivalry_cooldown }
+			}
+		}
+		custom_tooltip = {
+			text = arai_vassal_rivalry_slot_available_tt
+			scope:actor = { arai_has_free_vassal_rival_slot_trigger = yes }
+		}
+		custom_tooltip = {
+			text = arai_vassal_rivalry_peer_requirement_tt
+			scope:actor = { arai_valid_vassal_rival_target_trigger = { TARGET = scope:recipient } }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = vassal_rivalry_target }
+		scope:actor = {
+			arai_establish_vassal_rivalry_effect = yes
+			set_variable = {
+				name = arai_vassal_rivalry_cooldown
+				value = yes
+				years = 5
+			}
+		}
+	}
+}
+
+arai_drop_vassal_rival_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 55
+	desc = arai_drop_vassal_rival_interaction_desc
+	auto_accept = yes
+
+	cost = {
+		prestige = 150
+	}
+
+	is_shown = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		scope:actor = {
+			is_ai = no
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = no
+			exists = primary_title
+		}
+		scope:recipient = {
+			is_alive = yes
+			exists = primary_title
+		}
+		scope:actor.primary_title ?= {
+			has_variable_list = arai_vassal_rival_list
+			is_target_in_variable_list = {
+				name = arai_vassal_rival_list
+				target = scope:recipient.primary_title
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_imprisoned = no
+			prestige >= 150
+			NOT = { is_at_war_with = scope:recipient }
+			custom_tooltip = {
+				text = arai_vassal_rivalry_cooldown_tt
+				NOT = { has_variable = arai_vassal_rivalry_cooldown }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor.primary_title = {
+			if = {
+				limit = {
+					has_variable_list = arai_vassal_rival_list
+					is_target_in_variable_list = {
+						name = arai_vassal_rival_list
+						target = scope:recipient.primary_title
+					}
+				}
+				remove_list_variable = {
+					name = arai_vassal_rival_list
+					target = scope:recipient.primary_title
+				}
+			}
+		}
+		scope:actor = {
+			set_variable = {
+				name = arai_vassal_rivalry_cooldown
+				value = yes
+				years = 5
+			}
+			arai_refresh_vassal_rival_stance_effect = yes
+		}
+	}
+}

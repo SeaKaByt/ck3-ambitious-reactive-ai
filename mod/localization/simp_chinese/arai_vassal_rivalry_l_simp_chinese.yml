@@ -1,0 +1,20 @@
+﻿l_simp_chinese:
+ # Modifiers (evocative & immersive, no raw stat dumps)
+ arai_vassal_rival_stance:0 "同僚宿敵"
+ arai_vassal_rival_stance_desc:0 "與同一領主麾下的另一位封臣陷入宮廷權勢與領地之爭，這位顯貴時刻緊盯著內閣席位與邊界宣稱。"
+ arai_vassal_rival_stance_custom_desc:0 "同僚宿敵：[SCOPE.sTitle('arai_vassal_rival_scope').GetNameNoTier]（[SCOPE.sTitle('arai_vassal_rival_scope').GetHolder.GetTitledFirstName]）"
+ arai_vassal_rival_stance_custom_desc_2:0 "同僚宿敵：[SCOPE.sTitle('arai_vassal_rival_1').GetNameNoTier]、[SCOPE.sTitle('arai_vassal_rival_2').GetNameNoTier]"
+
+ # Diplomatic Interactions
+ arai_declare_vassal_rival_interaction:0 "宣布同僚宿敵"
+ arai_declare_vassal_rival_interaction_desc:0 "正式將同一領主麾下的這位封臣列為同僚宿敵，凝聚家族在國內爭雄與內閣角力中的戰略重心。"
+ arai_drop_vassal_rival_interaction:0 "撤銷同僚宿敵"
+ arai_drop_vassal_rival_interaction_desc:0 "撤回對這位同僚封臣的同僚宿敵宣告，騰出欄位以應對國內其他競爭者。"
+ arai_vassal_rivalry_slot_available_tt:0 "你必須擁有空餘的同僚宿敵欄位（公爵封臣：1；國王封臣：2）。"
+ arai_vassal_rivalry_peer_requirement_tt:0 "目標必須是同一位國王以上領主麾下的公爵以上封臣、軍力介於 50%–200%，且非盟友或摯友。"
+ arai_vassal_rivalry_cooldown_tt:0 "每次宣布或撤銷同僚宿敵之間必須間隔 5 年。"
+
+ # Interface Messages
+ arai_msg_vassal_rivalry_formed_title:0 "同僚宿敵確立"
+ arai_msg_vassal_rivalry_formed_desc:0 "宮廷野心與法理爭端令你的家族與[vassal_rival_b.GetPrimaryTitle.GetNameNoTier]（[vassal_rival_b.GetTitledFirstName]）結成了同僚宿敵。"
+ arai_msg_vassal_rivalry_formed_reverse_desc:0 "宮廷野心與法理爭端令你的家族與[vassal_rival_a.GetPrimaryTitle.GetNameNoTier]（[vassal_rival_a.GetTitledFirstName]）結成了同僚宿敵。"

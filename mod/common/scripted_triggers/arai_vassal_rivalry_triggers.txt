@@ -1,0 +1,152 @@
+﻿# Realpolitik AI v1.2.0-beta - Same-Liege Vassal Rivalry Scripted Triggers
+# NEVER use `root` inside scripted triggers called from interactions/effects; always save_temporary_scope_as = arai_self_check.
+
+# True when current character and $TARGET$ are same-liege vassals locked in a Realm Rivalry
+arai_are_vassal_rivals_trigger = {
+	save_temporary_scope_as = arai_self_check
+	is_independent_ruler = no
+	exists = liege
+	liege = { is_alive = yes }
+	exists = primary_title
+	$TARGET$ = {
+		is_independent_ruler = no
+		exists = liege
+		liege = scope:arai_self_check.liege
+		exists = primary_title
+	}
+	OR = {
+		primary_title ?= {
+			has_variable_list = arai_vassal_rival_list
+			is_target_in_variable_list = {
+				name = arai_vassal_rival_list
+				target = $TARGET$.primary_title
+			}
+		}
+		$TARGET$.primary_title ?= {
+			has_variable_list = arai_vassal_rival_list
+			is_target_in_variable_list = {
+				name = arai_vassal_rival_list
+				target = scope:arai_self_check.primary_title
+			}
+		}
+	}
+}
+
+# True when current character has at least one Realm Rival in its primary_title's list
+arai_has_any_vassal_rival_trigger = {
+	exists = primary_title
+	primary_title ?= {
+		has_variable_list = arai_vassal_rival_list
+		variable_list_size = {
+			name = arai_vassal_rival_list
+			value >= 1
+		}
+	}
+}
+
+# True when current character is eligible to participate in Same-Liege Vassal Rivalry
+arai_vassal_rivalry_eligible_trigger = {
+	has_game_rule = arai_geopolitical_rivalry_on
+	is_alive = yes
+	is_landed = yes
+	is_ruler = yes
+	is_independent_ruler = no
+	is_imprisoned = no
+	exists = liege
+	exists = primary_title
+	liege = {
+		is_alive = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	OR = {
+		AND = {
+			is_ai = yes
+			is_powerful_vassal = yes
+			highest_held_title_tier >= tier_duchy
+			max_military_strength >= 800
+		}
+		AND = {
+			is_ai = no
+			highest_held_title_tier >= tier_duchy
+			sub_realm_size >= 3
+			max_military_strength >= 500
+		}
+	}
+}
+
+# True when current character has at least one free Same-Liege Vassal Rivalry slot
+arai_has_free_vassal_rival_slot_trigger = {
+	save_temporary_scope_as = arai_self_check
+	arai_vassal_rivalry_max_slots >= 1
+	exists = primary_title
+	primary_title ?= {
+		OR = {
+			NOT = { has_variable_list = arai_vassal_rival_list }
+			variable_list_size = {
+				name = arai_vassal_rival_list
+				value < scope:arai_self_check.arai_vassal_rivalry_max_slots
+			}
+		}
+	}
+}
+
+# True when current character and $TARGET$ are valid same-liege peer vassal rivals
+arai_valid_vassal_rival_target_trigger = {
+	save_temporary_scope_as = arai_self_check
+	NOT = { this = $TARGET$ }
+	arai_vassal_rivalry_eligible_trigger = yes
+	highest_held_title_tier >= tier_duchy
+	$TARGET$ = {
+		arai_vassal_rivalry_eligible_trigger = yes
+		highest_held_title_tier >= tier_duchy
+		liege = scope:arai_self_check.liege
+		max_military_strength >= scope:arai_self_check.arai_vassal_rivalry_min_strength
+		max_military_strength <= scope:arai_self_check.arai_vassal_rivalry_max_strength
+	}
+	NOT = { is_allied_to = $TARGET$ }
+	NOT = { has_relation_friend = $TARGET$ }
+	NOT = {
+		primary_title ?= {
+			has_variable_list = arai_vassal_rival_list
+			is_target_in_variable_list = {
+				name = arai_vassal_rival_list
+				target = $TARGET$.primary_title
+			}
+		}
+	}
+}
+
+# True when current character and $TARGET$ share a genuine internal realm spark
+arai_vassal_rivalry_has_spark_trigger = {
+	save_temporary_scope_as = arai_self_check
+	OR = {
+		has_relation_rival = $TARGET$
+		has_relation_nemesis = $TARGET$
+		opinion = { target = $TARGET$ value <= -20 }
+		is_at_war_with = $TARGET$
+		any_claim = { holder = $TARGET$ }
+		$TARGET$ = {
+			any_claim = { holder = scope:arai_self_check }
+		}
+		any_sub_realm_county = {
+			target_is_de_jure_liege_or_above = $TARGET$.primary_title
+		}
+		$TARGET$ = {
+			any_sub_realm_county = {
+				target_is_de_jure_liege_or_above = scope:arai_self_check.primary_title
+			}
+		}
+		AND = {
+			is_councillor = yes
+			$TARGET$ = {
+				is_councillor = no
+				is_powerful_vassal = yes
+			}
+		}
+		AND = {
+			is_councillor = no
+			is_powerful_vassal = yes
+			$TARGET$ = { is_councillor = yes }
+		}
+	}
+}

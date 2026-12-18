@@ -1,0 +1,221 @@
+﻿# Realpolitik AI v1.2.0-beta - Same-Liege Vassal Rivalry Scripted Effects
+
+# Refresh visible vassal rival stance modifier with up to 2 live same-liege rival titles/holders
+arai_refresh_vassal_rival_stance_effect = {
+	clear_saved_scope = arai_vassal_rival_1
+	clear_saved_scope = arai_vassal_rival_2
+	clear_saved_scope = arai_vassal_rival_scope
+	remove_character_modifier = arai_vassal_rival_stance
+	if = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			is_independent_ruler = no
+			exists = liege
+			liege = { is_alive = yes }
+			exists = primary_title
+			primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				variable_list_size = {
+					name = arai_vassal_rival_list
+					value >= 1
+				}
+			}
+		}
+		save_temporary_scope_as = arai_vassal_self
+		primary_title = {
+			ordered_in_list = {
+				variable = arai_vassal_rival_list
+				limit = {
+					exists = holder
+					holder = {
+						is_alive = yes
+						is_landed = yes
+						is_independent_ruler = no
+						exists = liege
+						liege = scope:arai_vassal_self.liege
+					}
+				}
+				order_by = holder.max_military_strength
+				max = 2
+				check_range_bounds = no
+				if = {
+					limit = { NOT = { exists = scope:arai_vassal_rival_1 } }
+					save_scope_as = arai_vassal_rival_1
+				}
+				else_if = {
+					limit = { NOT = { exists = scope:arai_vassal_rival_2 } }
+					save_scope_as = arai_vassal_rival_2
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:arai_vassal_rival_2 }
+			add_character_modifier = {
+				modifier = arai_vassal_rival_stance
+				years = 2
+				desc = arai_vassal_rival_stance_custom_desc_2
+			}
+		}
+		else_if = {
+			limit = { exists = scope:arai_vassal_rival_1 }
+			scope:arai_vassal_rival_1 = { save_scope_as = arai_vassal_rival_scope }
+			add_character_modifier = {
+				modifier = arai_vassal_rival_stance
+				years = 2
+				desc = arai_vassal_rival_stance_custom_desc
+			}
+		}
+	}
+}
+
+# Establish a Same-Liege Vassal Rivalry from current ruler toward scope:vassal_rivalry_target (with AI reciprocation if eligible)
+arai_establish_vassal_rivalry_effect = {
+	if = {
+		limit = {
+			exists = scope:vassal_rivalry_target
+			NOT = { this = scope:vassal_rivalry_target }
+			exists = primary_title
+			exists = liege
+			scope:vassal_rivalry_target = {
+				exists = primary_title
+				exists = liege
+			}
+			liege = scope:vassal_rivalry_target.liege
+			arai_has_free_vassal_rival_slot_trigger = yes
+		}
+		save_scope_as = vassal_rival_a
+		primary_title = { save_scope_as = title_a }
+		scope:vassal_rivalry_target = {
+			save_scope_as = vassal_rival_b
+			primary_title = { save_scope_as = title_b }
+		}
+
+		scope:title_a = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable_list = arai_vassal_rival_list }
+						NOT = {
+							is_target_in_variable_list = {
+								name = arai_vassal_rival_list
+								target = scope:title_b
+							}
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = arai_vassal_rival_list
+					target = scope:title_b
+				}
+			}
+		}
+
+		scope:vassal_rival_a = {
+			arai_refresh_vassal_rival_stance_effect = yes
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = arai_msg_vassal_rivalry_formed_title
+					desc = arai_msg_vassal_rivalry_formed_desc
+					left_icon = scope:vassal_rival_b
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				scope:vassal_rival_b = {
+					is_ai = yes
+					arai_has_free_vassal_rival_slot_trigger = yes
+					arai_valid_vassal_rival_target_trigger = { TARGET = scope:vassal_rival_a }
+				}
+			}
+			scope:title_b = {
+				add_to_variable_list = {
+					name = arai_vassal_rival_list
+					target = scope:title_a
+				}
+			}
+			scope:vassal_rival_b = {
+				arai_refresh_vassal_rival_stance_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				scope:vassal_rival_b = { is_ai = no }
+			}
+			scope:vassal_rival_b = {
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = arai_msg_vassal_rivalry_formed_title
+					desc = arai_msg_vassal_rivalry_formed_reverse_desc
+					left_icon = scope:vassal_rival_a
+				}
+			}
+		}
+	}
+}
+
+# Remove both directions of a Same-Liege Vassal Rivalry between scope:self_title and scope:rival_title
+arai_remove_vassal_rivalry_pair_effect = {
+	if = {
+		limit = {
+			exists = scope:self_title
+			exists = scope:rival_title
+		}
+		scope:self_title = {
+			if = {
+				limit = {
+					has_variable_list = arai_vassal_rival_list
+					is_target_in_variable_list = {
+						name = arai_vassal_rival_list
+						target = scope:rival_title
+					}
+				}
+				remove_list_variable = {
+					name = arai_vassal_rival_list
+					target = scope:rival_title
+				}
+			}
+		}
+		scope:rival_title = {
+			if = {
+				limit = {
+					has_variable_list = arai_vassal_rival_list
+					is_target_in_variable_list = {
+						name = arai_vassal_rival_list
+						target = scope:self_title
+					}
+				}
+				remove_list_variable = {
+					name = arai_vassal_rival_list
+					target = scope:self_title
+				}
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:self_title
+			scope:self_title = { exists = holder }
+			scope:self_title.holder = { is_alive = yes }
+		}
+		scope:self_title.holder = {
+			arai_refresh_vassal_rival_stance_effect = yes
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:rival_title
+			scope:rival_title = { exists = holder }
+			scope:rival_title.holder = { is_alive = yes }
+		}
+		scope:rival_title.holder = {
+			arai_refresh_vassal_rival_stance_effect = yes
+		}
+	}
+}

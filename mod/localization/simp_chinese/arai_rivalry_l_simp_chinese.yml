@@ -38,7 +38,7 @@
  arai_declare_geopolitical_rival_interaction_desc:0 "正式將這個勢均力敵的鄰邦列為地緣宿敵，凝聚朝廷的戰略重心，並向邊境另一側發出明確的敵對訊號。"
  arai_drop_geopolitical_rival_interaction:0 "撤銷宿敵宣告"
  arai_drop_geopolitical_rival_interaction_desc:0 "正式撤回你對該國單方面發出的地緣宿敵宣告，騰出宿敵欄位以應對其他戰略威脅。"
- arai_rivalry_slot_available_tt:0 "你必須擁有空餘的地緣宿敵欄位（10 伯爵領以上公爵：1；王國：2；帝國：3）。"
+ arai_rivalry_slot_available_tt:0 "你必須擁有空餘的地緣宿敵欄位（5 伯爵領以上公爵：1；王國：2；帝國：3）。"
  arai_rivalry_peer_requirement_tt:0 "目標必須是獨立的對等強權（頭銜差不超過 ±1 階、軍力介於 50%–200%、接壤或法理重疊，且非盟友或摯友）。"
  arai_rivalry_cooldown_tt:0 "每次宣布或撤銷地緣宿敵之間必須間隔 5 年。"
 
