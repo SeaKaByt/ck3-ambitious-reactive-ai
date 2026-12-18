@@ -1,0 +1,7 @@
+﻿#############################################
+# Realpolitik AI — Rare Historic Nicknames
+#############################################
+
+nick_arai_coalition_breaker = {}
+nick_arai_the_partitioner = {}
+nick_arai_bloody_oathbreaker = { is_bad = yes }

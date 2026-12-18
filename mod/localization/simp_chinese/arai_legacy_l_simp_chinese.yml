@@ -1,0 +1,30 @@
+﻿l_simp_chinese:
+ # 罕見歷史稱號
+ nick_arai_coalition_breaker:0 "「包圍網粉碎者」"
+ nick_arai_coalition_breaker_desc:0 "當列強聯手企圖圍堵[CHARACTER.GetShortUINameNoTooltipNoFormat]時，[CharYouSheHe(CHARACTER)]在戰場上徹底擊碎了他們的龐大聯盟，並向戰慄的世界開出和約。"
+ nick_arai_the_partitioner:0 "「瓜分者」"
+ nick_arai_the_partitioner_desc:0 "史學家將銘記[CHARACTER.GetShortUINameNoTooltipNoFormat]這位冷酷的現實政治大師，以條約與刀劍將敵國領土瓜分殆盡。"
+ nick_arai_bloody_oathbreaker:0 "「血誓背叛者」"
+ nick_arai_bloody_oathbreaker_desc:0 "神聖的盟約對[CHARACTER.GetShortUINameNoTooltipNoFormat]而言毫無意義，其突如其來的背刺讓昔日盟友淪為後世警世的慘劇。"
+
+ # 歷史烙印記憶
+ arai_memory_coalition_breaker:0 "擊碎了懲罰性包圍網"
+ arai_memory_coalition_breaker_desc:0 "我擊碎了由[coalition_leader.GetTitledFirstName]率領的龐大包圍網，向世人證明沒有任何聯盟能遏制我的霸業"
+ arai_memory_coalition_breaker_desc_second_perspective:0 "你擊碎了由[coalition_leader.GetTitledFirstName]率領的龐大包圍網，向世人證明沒有任何聯盟能遏制你的霸業"
+ arai_memory_coalition_breaker_desc_third_perspective:0 "[owner.GetName]擊碎了由[coalition_leader.GetTitledFirstName]率領的龐大包圍網，向世人證明沒有任何聯盟能遏制[owner.GetHerHis]的霸業"
+
+ arai_memory_the_partitioner:0 "瓜分了敵對國度"
+ arai_memory_the_partitioner_desc:0 "我主導瓜分了[victim.GetTitledFirstNamePossessive]的領土，以鐵與血重繪了疆界"
+ arai_memory_the_partitioner_desc_second_perspective:0 "你主導瓜分了[victim.GetTitledFirstNamePossessive]的領土，以鐵與血重繪了疆界"
+ arai_memory_the_partitioner_desc_third_perspective:0 "[owner.GetName]主導瓜分了[victim.GetTitledFirstNamePossessive]的領土，以鐵與血重繪了疆界"
+
+ arai_memory_bloody_oathbreaker:0 "背叛了立誓盟友"
+ arai_memory_bloody_oathbreaker_desc:0 "我撕毀了神聖盟約，冷酷地對[victim.GetTitledFirstName]發動了突襲"
+ arai_memory_bloody_oathbreaker_desc_second_perspective:0 "你撕毀了神聖盟約，冷酷地對[victim.GetTitledFirstName]發動了突襲"
+ arai_memory_bloody_oathbreaker_desc_third_perspective:0 "[owner.GetName]撕毀了神聖盟約，冷酷地對[victim.GetTitledFirstName]發動了突襲"
+
+ # 介面訊息
+ arai_msg_legacy_coalition_breaker_title:0 "傳奇鑄就：包圍網粉碎者"
+ arai_msg_legacy_coalition_breaker_desc:0 "在徹底擊潰由[coalition_leader.GetTitledFirstName]領導的懲罰性包圍網後，史官將世世代代傳頌這場偉大勝利。"
+ arai_msg_legacy_partitioner_title:0 "傳奇鑄就：瓜分者"
+ arai_msg_legacy_partitioner_desc:0 "在成功瓜分[partition_victim.GetTitledFirstName]的國度後，你冷酷無情的現實政治手腕已在歷史上留下不可磨滅的印記。"
