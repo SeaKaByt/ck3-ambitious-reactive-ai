@@ -50,3 +50,10 @@ arai_ae_tier_3 = {
 	independent_ruler_opinion = -30
 	dread_gain_mult = 0.35
 }
+
+# Legacy v1.1 save-compatibility stubs (never applied by script; prevents 0 pdx_persistent_reader warnings)
+arai_opportunistic_ambition = {}
+arai_seeking_defensive_ally = {}
+arai_balance_of_power_patron = {}
+arai_common_foe_entente = {}
+arai_expansionist_momentum = {}

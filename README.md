@@ -3,7 +3,7 @@
 > **Coalitions, Geopolitical Rivalries, Grand Ambitions, Realpolitik Drama & Living Courts — make CK3 AI rulers, allies, vassals, unlanded talents, and EP3 adventurers think and act strategically, built on CK3 `1.21 (Florin)` native engine systems with ZERO cheats, ZERO `.gui` overwrites, and 9 consolidated Game Rules in a dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v1.2.0--beta-brightgreen)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
+[![Version](https://img.shields.io/badge/Release-v1.2.0-brightgreen)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3855532713-blue)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
 ![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)
 
@@ -33,10 +33,11 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - **Foreign-Only AE Penalties (`independent_ruler_opinion`)**: Escalating AE tiers (*Aggressive Expansionist*, *Infamous Conqueror*, *Menace to the Realm*) penalize **foreign independent rulers only** — zero penalty to your own vassals or courtiers.
 - **Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`)**: Crossing regional or global thresholds launches the native **`arai_coalition_crisis` Situation** (`window_situation` HUD) with an automatic **Red (Hegemon) / Gold (Hegemon Allies) / Blue (Coalition Members)** map mode, three escalating per-group phase `modifier_sets`, and an Escalation Catalyst bar driven by conquest and coalition drama.
 - **Active Coalition Tension, Ultimatums & Punitive War CB**: Active coalitions track **Coalition Tension** via a native Story Cycle, firing rising and critical alerts before issuing a **Coalition Ultimatum** demanding return of recent conquests or liberation of overextended non-de-jure border vassals (never stripping your capital duchy or core de-jure heartland) plus a long-term **Containment Pact**. Refusing triggers a multi-member **`arai_coalition_punitive_war`** CB.
-- **Observer/Drama Pacing & Full Counterplay**: Coalitions escalate briskly in active campaigns (and can be dialed up further via the **Realpolitik Drama & Proxy Diplomacy** Game Rule). Players can **Join** or **Leave** Anti-Hegemon Coalitions against AI hegemons via right-click diplomatic interactions, while truces, alliances, high opinion, wartime setbacks, peacetime decay, and succession naturally shrink or dissolve coalitions.
+- **Observer/Drama Pacing & Full Counterplay**: Coalitions escalate briskly in active campaigns (and can be dialed up further via the **EU4-Style AE & Anti-Hegemon Coalitions** Game Rule). Players can **Join** or **Leave** Anti-Hegemon Coalitions against AI hegemons via right-click diplomatic interactions, while hardened Coalition war resolution, Containment Pact truces, alliances, high opinion, wartime setbacks, peacetime decay, and succession naturally shrink or dissolve coalitions.
 
 ### 2. Peer-Gated Multi-Slot Geopolitical Rivalries & Balance-of-Power Diplomacy
-- **Peer-Gated Multi-Slot Rivalries (`arai_geopolitical_rival_stance`)**: Comparable independent realms (`Kingdom+` or major Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal hostility, or Grand Ambitions) lock into reciprocal **Geopolitical Rivalries** — with **multi-slot capacity** for major powers to juggle multiple peer rivals simultaneously, focusing CB priority, counter-MaA recruitment, and marriage reluctance.
+- **Peer-Gated Multi-Slot Rivalries (`arai_geopolitical_rival_stance`)**: Comparable independent realms (`Kingdom+` or major Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal hostility, or Grand Ambitions) lock into reciprocal **Geopolitical Rivalries** — with **multi-slot capacity** for major powers to juggle multiple peer rivals simultaneously, focusing CB priority, counter-MaA recruitment, and sovereign marriage reluctance (decoupled from vassals so ambitious vassals remain free to scheme and marry abroad).
+- **Same-Liege Realm Rivalries**: Powerful Vassals in `Kingdom+` realms and player `Duke+` vassals can form internal **Realm Rivalries** against peer vassals under the same liege, driving internal CB focus, counter-MaA recruitment, and mutual marriage barriers.
 - **Direct Player Declare & Revoke**: Players can directly **Declare** or **Revoke** Geopolitical Rivals from the right-click diplomacy menu (visible right on the main menu, not buried under *More*).
 - **Uneasy Marriage Alliances (`arai_fragile_marriage_alliance`)**: Geopolitical rivals bound by a marriage alliance enter an uneasy truce that resists renewal and **auto-escalates** back into full Geopolitical Rivalry the moment the marriage tie breaks.
 - **Positive Balance-of-Power Mindsets**: Vulnerable or threatened rulers actively seek protective marriages (*Seeking Defensive Ally*), regional powers patronize weaker buffer states to contain threats (*Balance-of-Power Patron*), and coalition partners bond over shared foes (*Common-Foe Entente*).
@@ -76,12 +77,12 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## Player Inspection Tools
+## Player Inspection Tools & Historical Immersion
 
-- **World Geopolitical Chronicle (`v1.2.0-beta`)**: Optional diplomatic-range or global observer feed for major coalitions, wars, peer rivalries, succession crises, partition pacts, and oathbreakers, plus an on-demand **World Geopolitical Chronicle Digest** decision (`arai_chronicle.0001`).
-- **Same-Liege Realm Rivalries & Historical Legacies (`v1.2.0-beta`)**: Duke+ vassals under the same liege form internal **Realm Rivalries** (steering CBs, counter-MaA, and marriage barriers), while decisive victories and infamy forge permanent **Historical Legacies** (*Coalition Breaker*, *The Partitioner*, *Bloody Oathbreaker*) with custom memories and nicknames.
+- **World Geopolitical Chronicle**: Optional diplomatic-range or global observer feed for major coalitions, wars, peer rivalries, succession crises, partition pacts, and oathbreakers, plus an on-demand **World Geopolitical Chronicle Digest** decision.
+- **Historical Legacies & Memories**: Decisive victories and infamy forge permanent **Historical Legacies** (*Coalition-Breaker*, *The Partitioner*, *The Oathbreaker*) with custom character memories and rare nicknames.
 - **Native Coalition Situation Panel & Map**: Track Coalition Escalation, Red/Gold/Blue participant groups, and 3-stage phase effects directly in the native CK3 `1.21` Situation window.
-- **Live Portrait Modifier Tooltips**: Hovering any ruler's character modifiers shows live dynamic context (exact Aggressive Expansion, Geopolitical Rival titles, or Uneasy Ally context) without clunky menus.
+- **Cleaner Live Portrait Modifier Tooltips**: Redundant portrait clutter is pruned so hovering any ruler's character modifiers shows crisp, live dynamic context (exact Aggressive Expansion, Geopolitical Rival titles, or Uneasy Ally context) without clunky menus.
 - **Foreign Ruler Intelligence Brief**: Right-click any ruler to inspect their AE, Coalition Tension, Grand Ambition posture, or Paper-Tiger vulnerability.
 
 ---
