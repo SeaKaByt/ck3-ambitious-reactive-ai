@@ -1,0 +1,8 @@
+﻿# Realpolitik AI v1.2.0-beta - Same-Liege Vassal Rivalry Modifiers
+# All _desc tooltips are purely evocative & immersive (no raw stat dumps).
+
+arai_vassal_rival_stance = {
+	icon = martial_negative
+	ai_boldness = 10
+	ai_war_chance = 0.10
+}

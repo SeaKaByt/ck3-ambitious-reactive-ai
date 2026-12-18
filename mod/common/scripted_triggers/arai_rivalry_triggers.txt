@@ -80,20 +80,20 @@ arai_rivalry_tier_peer_trigger = {
 			highest_held_title_tier = tier_kingdom
 			$TARGET$ = {
 				highest_held_title_tier = tier_duchy
-				sub_realm_size >= 10
+				sub_realm_size >= 5
 			}
 		}
 		AND = {
 			highest_held_title_tier = tier_duchy
-			sub_realm_size >= 10
+			sub_realm_size >= 5
 			$TARGET$ = { highest_held_title_tier = tier_kingdom }
 		}
 		AND = {
 			highest_held_title_tier = tier_duchy
-			sub_realm_size >= 10
+			sub_realm_size >= 5
 			$TARGET$ = {
 				highest_held_title_tier = tier_duchy
-				sub_realm_size >= 10
+				sub_realm_size >= 5
 			}
 		}
 	}
@@ -108,7 +108,7 @@ arai_valid_peer_rivalry_target_trigger = {
 	is_independent_ruler = yes
 	is_imprisoned = no
 	exists = primary_title
-	max_military_strength >= 1500
+	max_military_strength >= 1000
 	NOT = { this = $TARGET$ }
 	$TARGET$ = {
 		is_alive = yes
@@ -117,7 +117,7 @@ arai_valid_peer_rivalry_target_trigger = {
 		is_independent_ruler = yes
 		is_imprisoned = no
 		exists = primary_title
-		max_military_strength >= 1500
+		max_military_strength >= 1000
 		max_military_strength >= scope:arai_self_check.arai_rivalry_min_strength
 		max_military_strength <= scope:arai_self_check.arai_rivalry_max_strength
 	}
@@ -135,6 +135,12 @@ arai_valid_peer_rivalry_target_trigger = {
 				target_is_de_jure_liege_or_above = scope:arai_self_check.primary_title
 			}
 		}
+		any_claim = { this = $TARGET$.primary_title }
+		$TARGET$ = {
+			any_claim = { this = scope:arai_self_check.primary_title }
+		}
+		has_relation_rival = $TARGET$
+		has_relation_nemesis = $TARGET$
 	}
 	NOT = { is_allied_to = $TARGET$ }
 	NOT = { has_relation_friend = $TARGET$ }
@@ -216,12 +222,12 @@ arai_rivalry_eligible_realm_trigger = {
 	is_ruler = yes
 	is_independent_ruler = yes
 	is_imprisoned = no
-	max_military_strength >= 1500
+	max_military_strength >= 1000
 	OR = {
 		highest_held_title_tier >= tier_kingdom
 		AND = {
 			highest_held_title_tier = tier_duchy
-			sub_realm_size >= 10
+			sub_realm_size >= 5
 		}
 	}
 	NOT = { has_character_modifier = arai_historic_reconciliation_modifier }
