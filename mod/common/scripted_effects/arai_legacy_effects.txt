@@ -1,0 +1,101 @@
+﻿#############################################
+# Realpolitik AI — Historical Legacy Effects
+#############################################
+
+# Root = victorious Hegemon; expects scope:coalition_leader
+arai_award_coalition_breaker_legacy_effect = {
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			is_alive = yes
+			exists = scope:coalition_leader
+			NOT = { has_variable = arai_legacy_coalition_breaker_awarded }
+		}
+		set_variable = {
+			name = arai_legacy_coalition_breaker_awarded
+			value = yes
+		}
+		create_character_memory = {
+			type = arai_memory_coalition_breaker
+			participants = {
+				coalition_leader = scope:coalition_leader
+			}
+		}
+		if = {
+			limit = { has_any_nickname = no }
+			give_nickname = nick_arai_coalition_breaker
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_good_text
+				title = arai_msg_legacy_coalition_breaker_title
+				desc = arai_msg_legacy_coalition_breaker_desc
+				left_icon = root
+				right_icon = scope:coalition_leader
+			}
+		}
+	}
+}
+
+# Root = victorious Partition Pact attacker; expects scope:partition_victim
+arai_award_partitioner_legacy_effect = {
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			is_alive = yes
+			exists = scope:partition_victim
+			NOT = { has_variable = arai_legacy_partitioner_awarded }
+		}
+		set_variable = {
+			name = arai_legacy_partitioner_awarded
+			value = yes
+		}
+		create_character_memory = {
+			type = arai_memory_the_partitioner
+			participants = {
+				victim = scope:partition_victim
+			}
+		}
+		if = {
+			limit = { has_any_nickname = no }
+			give_nickname = nick_arai_the_partitioner
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_good_text
+				title = arai_msg_legacy_partitioner_title
+				desc = arai_msg_legacy_partitioner_desc
+				left_icon = root
+				right_icon = scope:partition_victim
+			}
+		}
+	}
+}
+
+# Root = exposed Bloody Oathbreaker; expects scope:oathbreaker_victim
+arai_award_oathbreaker_legacy_effect = {
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			is_alive = yes
+			exists = scope:oathbreaker_victim
+			NOT = { has_variable = arai_legacy_oathbreaker_awarded }
+		}
+		set_variable = {
+			name = arai_legacy_oathbreaker_awarded
+			value = yes
+		}
+		create_character_memory = {
+			type = arai_memory_bloody_oathbreaker
+			participants = {
+				victim = scope:oathbreaker_victim
+			}
+		}
+		if = {
+			limit = { has_bad_nickname = no }
+			give_nickname = nick_arai_bloody_oathbreaker
+		}
+	}
+}
