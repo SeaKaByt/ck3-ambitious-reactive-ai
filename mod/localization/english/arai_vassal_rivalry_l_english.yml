@@ -18,3 +18,4 @@
  arai_msg_vassal_rivalry_formed_title:0 "Realm Rivalry Declared"
  arai_msg_vassal_rivalry_formed_desc:0 "Courtly ambition and overlapping claims have locked your house into a Realm Rivalry with [vassal_rival_b.GetPrimaryTitle.GetNameNoTier] ([vassal_rival_b.GetTitledFirstName])."
  arai_msg_vassal_rivalry_formed_reverse_desc:0 "Courtly ambition and overlapping claims have locked your house into a Realm Rivalry with [vassal_rival_a.GetPrimaryTitle.GetNameNoTier] ([vassal_rival_a.GetTitledFirstName])."
+ arai_vassal_rivals_marriage_reason:0 "Realm Rivals: $VALUE|=+0$"

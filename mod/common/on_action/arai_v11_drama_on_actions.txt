@@ -17,6 +17,7 @@ yearly_playable_pulse = {
 on_war_won_attacker = {
 	on_actions = {
 		arai_on_war_won_expansionist_momentum
+		arai_on_war_won_partitioner_legacy
 	}
 }
 
@@ -65,6 +66,8 @@ arai_on_succession_crisis_check = {
 
 	effect = {
 		save_scope_as = arai_vulnerable_heir
+		save_scope_as = chronicle_heir
+		arai_broadcast_chronicle_succession_crisis_effect = yes
 		add_character_modifier = {
 			modifier = arai_succession_vulnerability
 			years = 2
@@ -305,10 +308,25 @@ arai_on_war_started_partition_pact = {
 	}
 
 	effect = {
-		scope:attacker = { save_scope_as = arai_pact_initiator }
-		scope:defender = { save_scope_as = arai_pact_victim }
+		scope:attacker = {
+			save_scope_as = arai_pact_initiator
+			save_scope_as = chronicle_initiator
+			set_variable = {
+				name = arai_partition_war_victim
+				value = scope:defender
+				years = 10
+			}
+		}
+		scope:defender = {
+			save_scope_as = arai_pact_victim
+			save_scope_as = chronicle_victim
+		}
 		scope:war = { save_scope_as = arai_pact_war }
-		scope:attacker.var:arai_partition_partner = { save_scope_as = arai_pact_partner }
+		scope:attacker.var:arai_partition_partner = {
+			save_scope_as = arai_pact_partner
+			save_scope_as = chronicle_partner
+		}
+		arai_broadcast_chronicle_partition_pact_effect = yes
 
 		scope:attacker = {
 			if = {
@@ -325,6 +343,14 @@ arai_on_war_started_partition_pact = {
 		if = {
 			limit = { exists = scope:arai_pact_partner }
 			scope:arai_pact_partner = {
+				if = {
+					limit = { is_alive = yes }
+					set_variable = {
+						name = arai_partition_war_victim
+						value = scope:defender
+						years = 10
+					}
+				}
 				if = {
 					limit = { has_variable = arai_partition_partner }
 					remove_variable = arai_partition_partner
@@ -388,6 +414,29 @@ arai_on_war_started_partition_pact = {
 }
 
 # Part 2: Zero-Cheat AI Expansion Engine
+arai_on_war_won_partitioner_legacy = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:attacker
+		exists = scope:defender
+		scope:attacker = {
+			is_alive = yes
+			has_variable = arai_partition_war_victim
+			var:arai_partition_war_victim ?= scope:defender
+		}
+	}
+
+	effect = {
+		scope:defender = { save_scope_as = partition_victim }
+		scope:attacker = {
+			remove_variable = arai_partition_war_victim
+			arai_award_partitioner_legacy_effect = yes
+			save_scope_as = chronicle_hero
+		}
+		arai_broadcast_chronicle_partitioner_effect = yes
+	}
+}
+
 arai_on_war_won_expansionist_momentum = {
 	trigger = {
 		has_game_rule = arai_realpolitik_drama_on

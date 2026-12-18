@@ -355,6 +355,8 @@ arai_evaluate_coalition_against_hegemon_effect = {
 						name = arai_active_coalition_situation
 						value = scope:formed_coalition_sit
 					}
+					save_scope_as = chronicle_hegemon
+					arai_broadcast_chronicle_coalition_formed_effect = yes
 					if = {
 						limit = { is_ai = no }
 						send_interface_message = {

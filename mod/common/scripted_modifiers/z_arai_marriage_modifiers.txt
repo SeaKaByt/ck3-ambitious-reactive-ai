@@ -843,6 +843,19 @@ marriage_ai_accept_succession_modifier = {
 	}
 
 	#####################################
+	# ARAI v1.2: SAME-LIEGE VASSAL RIVALRY MARRIAGE BARRIER
+	#####################################
+	modifier = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		scope:recipient = {
+			is_independent_ruler = no
+			arai_are_vassal_rivals_trigger = { TARGET = scope:actor }
+		}
+		add = -120
+		desc = arai_vassal_rivals_marriage_reason
+	}
+
+	#####################################
 	# ARAI v0.7.0 OPTION A: UNEASY MARRIAGE ALLIANCE NO-RENEWAL BARRIER
 	#####################################
 	modifier = {

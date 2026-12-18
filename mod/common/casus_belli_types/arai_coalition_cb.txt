@@ -68,6 +68,9 @@ arai_coalition_punitive_war = {
 				}
 			}
 		}
+		scope:defender = { save_scope_as = chronicle_hegemon }
+		scope:attacker = { save_scope_as = chronicle_leader }
+		arai_broadcast_chronicle_coalition_war_effect = yes
 	}
 
 	on_victory_desc = {
@@ -150,6 +153,11 @@ arai_coalition_punitive_war = {
 			}
 			arai_sync_ae_modifiers_effect = yes
 			arai_disband_active_coalition_with_truces_effect = yes
+			save_scope_as = chronicle_hegemon
+			save_scope_as = chronicle_hero
+			arai_broadcast_chronicle_coalition_shattered_effect = yes
+			arai_award_coalition_breaker_legacy_effect = yes
+			arai_broadcast_chronicle_coalition_breaker_effect = yes
 		}
 	}
 

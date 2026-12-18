@@ -42,16 +42,37 @@ arai_chronicle.0001 = {
 	}
 	right_portrait = {
 		character = scope:hotspot_oathbreaker
-		trigger = { exists = scope:hotspot_oathbreaker }
+		trigger = {
+			exists = scope:hotspot_oathbreaker
+			NOT = { scope:hotspot_oathbreaker = scope:chronicle_left_portrait }
+		}
 		animation = scheme
 	}
 	lower_left_portrait = {
 		character = scope:hotspot_partition_plotter
-		trigger = { exists = scope:hotspot_partition_plotter }
+		trigger = {
+			exists = scope:hotspot_partition_plotter
+			NOT = { scope:hotspot_partition_plotter = scope:chronicle_left_portrait }
+			trigger_if = {
+				limit = { exists = scope:hotspot_oathbreaker }
+				NOT = { scope:hotspot_partition_plotter = scope:hotspot_oathbreaker }
+			}
+		}
 	}
 	lower_right_portrait = {
 		character = scope:hotspot_crisis_ruler
-		trigger = { exists = scope:hotspot_crisis_ruler }
+		trigger = {
+			exists = scope:hotspot_crisis_ruler
+			NOT = { scope:hotspot_crisis_ruler = scope:chronicle_left_portrait }
+			trigger_if = {
+				limit = { exists = scope:hotspot_oathbreaker }
+				NOT = { scope:hotspot_crisis_ruler = scope:hotspot_oathbreaker }
+			}
+			trigger_if = {
+				limit = { exists = scope:hotspot_partition_plotter }
+				NOT = { scope:hotspot_crisis_ruler = scope:hotspot_partition_plotter }
+			}
+		}
 	}
 
 	immediate = {

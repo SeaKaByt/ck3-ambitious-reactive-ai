@@ -18,3 +18,4 @@
  arai_msg_vassal_rivalry_formed_title:0 "同僚宿敵確立"
  arai_msg_vassal_rivalry_formed_desc:0 "宮廷野心與法理爭端令你的家族與[vassal_rival_b.GetPrimaryTitle.GetNameNoTier]（[vassal_rival_b.GetTitledFirstName]）結成了同僚宿敵。"
  arai_msg_vassal_rivalry_formed_reverse_desc:0 "宮廷野心與法理爭端令你的家族與[vassal_rival_a.GetPrimaryTitle.GetNameNoTier]（[vassal_rival_a.GetTitledFirstName]）結成了同僚宿敵。"
+ arai_vassal_rivals_marriage_reason:0 "同僚宿敵阻礙：$VALUE|=+0$"

@@ -92,6 +92,7 @@ arai_apply_oathbreaker_fallout_effect = {
 			scope:arai_oathbreaker = { is_alive = yes }
 		}
 		scope:arai_oathbreaker = {
+			save_scope_as = chronicle_oathbreaker
 			remove_character_modifier = arai_bloody_oathbreaker
 			add_character_modifier = {
 				modifier = arai_bloody_oathbreaker
@@ -108,6 +109,12 @@ arai_apply_oathbreaker_fallout_effect = {
 				set_variable = { name = arai_ae value = 120 }
 			}
 			arai_sync_ae_modifiers_effect = yes
+			scope:arai_victim = {
+				save_scope_as = chronicle_victim
+				save_scope_as = oathbreaker_victim
+			}
+			arai_broadcast_chronicle_oathbreaker_effect = yes
+			arai_award_oathbreaker_legacy_effect = yes
 			if = {
 				limit = { exists = var:arai_active_coalition_situation }
 				var:arai_active_coalition_situation = {

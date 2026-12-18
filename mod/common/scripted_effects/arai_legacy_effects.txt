@@ -27,11 +27,12 @@ arai_award_coalition_breaker_legacy_effect = {
 		}
 		if = {
 			limit = { is_ai = no }
+			save_scope_as = arai_legacy_recipient
 			send_interface_message = {
 				type = event_generic_good_text
 				title = arai_msg_legacy_coalition_breaker_title
 				desc = arai_msg_legacy_coalition_breaker_desc
-				left_icon = root
+				left_icon = scope:arai_legacy_recipient
 				right_icon = scope:coalition_leader
 			}
 		}
@@ -63,11 +64,12 @@ arai_award_partitioner_legacy_effect = {
 		}
 		if = {
 			limit = { is_ai = no }
+			save_scope_as = arai_legacy_recipient
 			send_interface_message = {
 				type = event_generic_good_text
 				title = arai_msg_legacy_partitioner_title
 				desc = arai_msg_legacy_partitioner_desc
-				left_icon = root
+				left_icon = scope:arai_legacy_recipient
 				right_icon = scope:partition_victim
 			}
 		}

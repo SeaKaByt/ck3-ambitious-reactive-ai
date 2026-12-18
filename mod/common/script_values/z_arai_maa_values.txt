@@ -105,6 +105,29 @@ counter_synergy_ai_weight_pikemen = {
 		}
 		add = 65
 	}
+	# ARAI v1.2: Same-Liege Vassal Rival MaA Countering (Pikemen vs Cavalry)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				any_in_list = {
+					variable = arai_vassal_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						OR = {
+							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = light_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = camel_cavalry value >= 2 }
+							number_maa_regiments_of_base_type = { type = elephant_cavalry value >= 1 }
+						}
+					}
+				}
+			}
+		}
+		add = 45
+	}
 	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
 	if = {
 		limit = {
@@ -211,6 +234,27 @@ counter_synergy_ai_weight_archers = {
 		}
 		add = 65
 	}
+	# ARAI v1.2: Same-Liege Vassal Rival MaA Countering (Archers vs Skirmishers/Heavy Infantry)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				any_in_list = {
+					variable = arai_vassal_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						OR = {
+							number_maa_regiments_of_base_type = { type = skirmishers value >= 2 }
+							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+						}
+					}
+				}
+			}
+		}
+		add = 45
+	}
 	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
 	if = {
 		limit = {
@@ -302,6 +346,27 @@ counter_synergy_ai_weight_crossbowmen = {
 			}
 		}
 		add = 65
+	}
+	# ARAI v1.2: Same-Liege Vassal Rival MaA Countering (Crossbowmen vs Heavy Infantry/Heavy Cavalry)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				any_in_list = {
+					variable = arai_vassal_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						OR = {
+							number_maa_regiments_of_base_type = { type = heavy_infantry value >= 2 }
+							number_maa_regiments_of_base_type = { type = heavy_cavalry value >= 2 }
+						}
+					}
+				}
+			}
+		}
+		add = 45
 	}
 	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
 	if = {
@@ -395,6 +460,24 @@ counter_synergy_ai_weight_heavy_infantry = {
 		}
 		add = 65
 	}
+	# ARAI v1.2: Same-Liege Vassal Rival MaA Countering (Heavy Infantry vs Pikemen)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				any_in_list = {
+					variable = arai_vassal_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						number_maa_regiments_of_base_type = { type = pikemen value >= 2 }
+					}
+				}
+			}
+		}
+		add = 45
+	}
 	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
 	if = {
 		limit = {
@@ -480,6 +563,24 @@ counter_synergy_ai_weight_light_cavalry = {
 			}
 		}
 		add = 65
+	}
+	# ARAI v1.2: Same-Liege Vassal Rival MaA Countering (Light Cavalry vs Archers)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			primary_title ?= {
+				has_variable_list = arai_vassal_rival_list
+				any_in_list = {
+					variable = arai_vassal_rival_list
+					exists = holder
+					holder = {
+						is_alive = yes
+						number_maa_regiments_of_base_type = { type = archers value >= 2 }
+					}
+				}
+			}
+		}
+		add = 45
 	}
 	# ARAI v1.1 Part 4 (D2): Revanchist Foe MaA Countering
 	if = {
