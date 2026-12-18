@@ -1,0 +1,40 @@
+﻿l_simp_chinese:
+ arai_chronicle_coalition_formed_title:0 "世界大事時報：反霸權包圍網成形"
+ arai_chronicle_coalition_formed_desc:0 "周邊列強已結成防禦性包圍網，聯手遏制[chronicle_hegemon.GetPrimaryTitle.GetNameNoTier]的[chronicle_hegemon.GetTitledFirstName]不斷膨脹的野心。"
+
+ arai_chronicle_coalition_war_title:0 "世界大事時報：懲戒戰爭爆發"
+ arai_chronicle_coalition_war_desc:0 "[chronicle_leader.GetPrimaryTitle.GetNameNoTier]的[chronicle_leader.GetTitledFirstName]已吹響懲戒包圍網的號角，正式向[chronicle_hegemon.GetPrimaryTitle.GetNameNoTier]的[chronicle_hegemon.GetTitledFirstName]宣戰。"
+
+ arai_chronicle_coalition_shattered_title:0 "世界大事時報：包圍網瓦解"
+ arai_chronicle_coalition_shattered_desc:0 "針對[chronicle_hegemon.GetPrimaryTitle.GetNameNoTier]之[chronicle_hegemon.GetTitledFirstName]的包圍網已土崩瓦解，其霸權暫時再無掣肘。"
+
+ arai_chronicle_partition_pact_title:0 "世界大事時報：秘密瓜分密約"
+ arai_chronicle_partition_pact_desc:0 "各國密使傳來風聲，[chronicle_initiator.GetTitledFirstName]與[chronicle_partner.GetTitledFirstName]已私下締約，圖謀聯手瓜分[chronicle_victim.GetPrimaryTitle.GetNameNoTier]。"
+
+ arai_chronicle_oathbreaker_title:0 "世界大事時報：血色破誓者"
+ arai_chronicle_oathbreaker_desc:0 "[chronicle_oathbreaker.GetPrimaryTitle.GetNameNoTier]的[chronicle_oathbreaker.GetTitledFirstName]背棄神聖盟約背刺[chronicle_victim.GetTitledFirstName]，被諸侯斥為血色破誓者。"
+
+ arai_chronicle_peer_rivalry_title:0 "世界大事時報：列強地緣宿敵"
+ arai_chronicle_peer_rivalry_desc:0 "[chronicle_rival_a.GetPrimaryTitle.GetNameNoTier]的[chronicle_rival_a.GetTitledFirstName]與[chronicle_rival_b.GetPrimaryTitle.GetNameNoTier]的[chronicle_rival_b.GetTitledFirstName]之間爆發了激烈的地緣政治宿怨。"
+
+ arai_chronicle_succession_crisis_title:0 "世界大事時報：王權繼承危機"
+ arai_chronicle_succession_crisis_desc:0 "[chronicle_heir.GetPrimaryTitle.GetNameNoTier]新君[chronicle_heir.GetTitledFirstName]根基未穩，已引來周邊列強虎視眈眈。"
+
+ arai_chronicle_coalition_breaker_title:0 "世界大事時報：破陣之主"
+ arai_chronicle_coalition_breaker_desc:0 "[chronicle_hero.GetPrimaryTitle.GetNameNoTier]的[chronicle_hero.GetTitledFirstName]正面擊潰宏大包圍網，贏得了「破陣之主」的威名。"
+
+ arai_chronicle_partitioner_title:0 "世界大事時報：列強瓜分者"
+ arai_chronicle_partitioner_desc:0 "憑藉冷酷的外交合圍，[chronicle_hero.GetPrimaryTitle.GetNameNoTier]的[chronicle_hero.GetTitledFirstName]贏得了令諸侯膽寒的「列強瓜分者」之名。"
+
+ arai_consult_world_chronicle_decision:0 "查閱世界大事時報"
+ arai_consult_world_chronicle_decision_desc:0 "審閱來自各國宮廷的外交簡報，掌握當前活躍的包圍網危機、秘密瓜分密約、惡名破誓者與列強繼承動盪。"
+ arai_consult_world_chronicle_decision_tooltip:0 "開啟世界大事時報簡報"
+ arai_consult_world_chronicle_decision_confirm:0 "審閱簡報"
+
+ arai_chronicle.0001.t:0 "世界大事時報"
+ arai_chronicle.0001.desc.calm:0 "你的密使回報稱，諸列強目前處於短暫的脆弱平靜之中，眼下尚無大型包圍網、瓜分陰謀或王權危機主導各國宮廷。"
+ arai_chronicle.0001.desc.coalition:0 "#bold 活躍包圍網危機：#![hotspot_coalition_hegemon.GetPrimaryTitle.GetNameNoTier]的[hotspot_coalition_hegemon.GetTitledFirstName]正處於反霸權包圍網的風暴中心。\n\n"
+ arai_chronicle.0001.desc.partition:0 "#bold 秘密瓜分密約：#![hotspot_partition_plotter.GetPrimaryTitle.GetNameNoTier]的[hotspot_partition_plotter.GetTitledFirstName]正參與一項秘密瓜分盟約。\n\n"
+ arai_chronicle.0001.desc.oathbreaker:0 "#bold 惡名破誓者：#![hotspot_oathbreaker.GetPrimaryTitle.GetNameNoTier]的[hotspot_oathbreaker.GetTitledFirstName]背負著毀約與背刺的血腥惡名。\n\n"
+ arai_chronicle.0001.desc.crisis:0 "#bold 繼承動盪與宿敵熱點：#![hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier]的[hotspot_crisis_ruler.GetTitledFirstName]正面臨嚴峻的王位繼承危機或列強宿敵對峙。\n\n"
+ arai_chronicle.0001.a:0 "闔上時報"

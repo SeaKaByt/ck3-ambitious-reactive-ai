@@ -1,0 +1,36 @@
+﻿# Realpolitik AI v1.2.0-beta - World Geopolitical Chronicle Decision
+
+arai_consult_world_chronicle_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = realm
+	sort_order = 95
+
+	desc = arai_consult_world_chronicle_decision_desc
+	selection_tooltip = arai_consult_world_chronicle_decision_tooltip
+	confirm_text = arai_consult_world_chronicle_decision_confirm
+
+	is_shown = {
+		is_ai = no
+		NOT = { has_game_rule = arai_world_chronicle_off }
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		trigger_event = arai_chronicle.0001
+	}
+
+	ai_check_interval = 0
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

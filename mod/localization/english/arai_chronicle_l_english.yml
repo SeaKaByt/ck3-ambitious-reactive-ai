@@ -1,0 +1,40 @@
+﻿l_english:
+ arai_chronicle_coalition_formed_title:0 "World Chronicle: Coalition Formed"
+ arai_chronicle_coalition_formed_desc:0 "Neighboring realms have united in a defensive coalition to contain the rising ambitions of [chronicle_hegemon.GetTitledFirstName] of [chronicle_hegemon.GetPrimaryTitle.GetNameNoTier]."
+
+ arai_chronicle_coalition_war_title:0 "World Chronicle: Punitive War"
+ arai_chronicle_coalition_war_desc:0 "[chronicle_leader.GetTitledFirstName] of [chronicle_leader.GetPrimaryTitle.GetNameNoTier] has sounded the war horns of a Punitive Coalition against [chronicle_hegemon.GetTitledFirstName] of [chronicle_hegemon.GetPrimaryTitle.GetNameNoTier]."
+
+ arai_chronicle_coalition_shattered_title:0 "World Chronicle: Coalition Shattered"
+ arai_chronicle_coalition_shattered_desc:0 "The coalition arrayed against [chronicle_hegemon.GetTitledFirstName] of [chronicle_hegemon.GetPrimaryTitle.GetNameNoTier] has collapsed, leaving the realm's dominance unchecked."
+
+ arai_chronicle_partition_pact_title:0 "World Chronicle: Secret Partition Pact"
+ arai_chronicle_partition_pact_desc:0 "Whispers from foreign chancelleries warn that [chronicle_initiator.GetTitledFirstName] and [chronicle_partner.GetTitledFirstName] have conspired to carve up [chronicle_victim.GetPrimaryTitle.GetNameNoTier]."
+
+ arai_chronicle_oathbreaker_title:0 "World Chronicle: Bloody Oathbreaker"
+ arai_chronicle_oathbreaker_desc:0 "[chronicle_oathbreaker.GetTitledFirstName] of [chronicle_oathbreaker.GetPrimaryTitle.GetNameNoTier] has shattered sacred treaties against [chronicle_victim.GetTitledFirstName], earning the infamy of a Bloody Oathbreaker."
+
+ arai_chronicle_peer_rivalry_title:0 "World Chronicle: Great Power Rivalry"
+ arai_chronicle_peer_rivalry_desc:0 "A bitter geopolitical rivalry has erupted between [chronicle_rival_a.GetTitledFirstName] of [chronicle_rival_a.GetPrimaryTitle.GetNameNoTier] and [chronicle_rival_b.GetTitledFirstName] of [chronicle_rival_b.GetPrimaryTitle.GetNameNoTier]."
+
+ arai_chronicle_succession_crisis_title:0 "World Chronicle: Succession Crisis"
+ arai_chronicle_succession_crisis_desc:0 "The unstable accession of [chronicle_heir.GetTitledFirstName] to [chronicle_heir.GetPrimaryTitle.GetNameNoTier] has drawn opportunistic glances from rival courts."
+
+ arai_chronicle_coalition_breaker_title:0 "World Chronicle: Coalition Breaker"
+ arai_chronicle_coalition_breaker_desc:0 "Having defied and broken a grand coalition, [chronicle_hero.GetTitledFirstName] of [chronicle_hero.GetPrimaryTitle.GetNameNoTier] is hailed across the courts as the Coalition Breaker."
+
+ arai_chronicle_partitioner_title:0 "World Chronicle: Great Partitioner"
+ arai_chronicle_partitioner_desc:0 "Through ruthless diplomatic encirclement, [chronicle_hero.GetTitledFirstName] of [chronicle_hero.GetPrimaryTitle.GetNameNoTier] has claimed the feared renown of a Great Partitioner."
+
+ arai_consult_world_chronicle_decision:0 "Consult World Geopolitical Chronicle"
+ arai_consult_world_chronicle_decision_desc:0 "Review diplomatic dispatches detailing active coalitions, secret partition pacts, notorious oathbreakers, and succession crises among the Great Powers."
+ arai_consult_world_chronicle_decision_tooltip:0 "Open the World Geopolitical Chronicle digest"
+ arai_consult_world_chronicle_decision_confirm:0 "Review Dispatches"
+
+ arai_chronicle.0001.t:0 "World Geopolitical Chronicle"
+ arai_chronicle.0001.desc.calm:0 "Your envoys report that the Great Powers currently rest in uneasy calm. No major coalitions, partition conspiracies, or dynastic flashpoints dominate the chancelleries at this hour."
+ arai_chronicle.0001.desc.coalition:0 "#bold Active Coalition Crisis:#! [hotspot_coalition_hegemon.GetTitledFirstName] of [hotspot_coalition_hegemon.GetPrimaryTitle.GetNameNoTier] stands at the center of a live defensive coalition.\n\n"
+ arai_chronicle.0001.desc.partition:0 "#bold Secret Partition Conspiracy:#! [hotspot_partition_plotter.GetTitledFirstName] of [hotspot_partition_plotter.GetPrimaryTitle.GetNameNoTier] is party to an active partition pact.\n\n"
+ arai_chronicle.0001.desc.oathbreaker:0 "#bold Notorious Oathbreaker:#! [hotspot_oathbreaker.GetTitledFirstName] of [hotspot_oathbreaker.GetPrimaryTitle.GetNameNoTier] bears the stain of broken treaties and kin-slaying.\n\n"
+ arai_chronicle.0001.desc.crisis:0 "#bold Contested Throne & Rivalry Flashpoint:#! [hotspot_crisis_ruler.GetTitledFirstName] of [hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier] faces acute succession instability or peer rivalry.\n\n"
+ arai_chronicle.0001.a:0 "Close the Chronicle"

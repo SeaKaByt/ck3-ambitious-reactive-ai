@@ -1,0 +1,147 @@
+﻿# Realpolitik AI v1.2.0-beta - World Geopolitical Chronicle Digest Events
+
+namespace = arai_chronicle
+
+# 0001: On-demand World Geopolitical Chronicle Digest
+arai_chronicle.0001 = {
+	type = character_event
+	title = arai_chronicle.0001.t
+	theme = realm
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				NOT = { exists = scope:hotspot_coalition_hegemon }
+				NOT = { exists = scope:hotspot_partition_plotter }
+				NOT = { exists = scope:hotspot_oathbreaker }
+				NOT = { exists = scope:hotspot_crisis_ruler }
+			}
+			desc = arai_chronicle.0001.desc.calm
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hotspot_coalition_hegemon }
+			desc = arai_chronicle.0001.desc.coalition
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hotspot_partition_plotter }
+			desc = arai_chronicle.0001.desc.partition
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hotspot_oathbreaker }
+			desc = arai_chronicle.0001.desc.oathbreaker
+		}
+		triggered_desc = {
+			trigger = { exists = scope:hotspot_crisis_ruler }
+			desc = arai_chronicle.0001.desc.crisis
+		}
+	}
+
+	left_portrait = {
+		character = scope:chronicle_left_portrait
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:hotspot_oathbreaker
+		trigger = { exists = scope:hotspot_oathbreaker }
+		animation = scheme
+	}
+	lower_left_portrait = {
+		character = scope:hotspot_partition_plotter
+		trigger = { exists = scope:hotspot_partition_plotter }
+	}
+	lower_right_portrait = {
+		character = scope:hotspot_crisis_ruler
+		trigger = { exists = scope:hotspot_crisis_ruler }
+	}
+
+	immediate = {
+		clear_saved_scope = hotspot_coalition_hegemon
+		clear_saved_scope = hotspot_partition_plotter
+		clear_saved_scope = hotspot_oathbreaker
+		clear_saved_scope = hotspot_crisis_ruler
+		clear_saved_scope = chronicle_left_portrait
+
+		ordered_independent_ruler = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = root
+				}
+				exists = var:arai_active_coalition_situation
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+			save_scope_as = hotspot_coalition_hegemon
+		}
+
+		ordered_independent_ruler = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = root
+				}
+				has_character_modifier = arai_secret_partition_pact
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+			save_scope_as = hotspot_partition_plotter
+		}
+
+		ordered_independent_ruler = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = root
+				}
+				has_character_modifier = arai_bloody_oathbreaker
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+			save_scope_as = hotspot_oathbreaker
+		}
+
+		ordered_independent_ruler = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = root
+				}
+				OR = {
+					has_character_modifier = arai_succession_vulnerability
+					arai_has_any_geopolitical_rival_trigger = yes
+				}
+			}
+			order_by = max_military_strength
+			max = 1
+			check_range_bounds = no
+			save_scope_as = hotspot_crisis_ruler
+		}
+
+		if = {
+			limit = { exists = scope:hotspot_coalition_hegemon }
+			scope:hotspot_coalition_hegemon = { save_scope_as = chronicle_left_portrait }
+		}
+		else = {
+			save_scope_as = chronicle_left_portrait
+		}
+	}
+
+	option = {
+		name = arai_chronicle.0001.a
+	}
+}
