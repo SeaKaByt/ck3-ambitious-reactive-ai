@@ -92,6 +92,7 @@ arai_apply_oathbreaker_fallout_effect = {
 			scope:arai_oathbreaker = { is_alive = yes }
 		}
 		scope:arai_oathbreaker = {
+			save_scope_as = chronicle_oathbreaker
 			remove_character_modifier = arai_bloody_oathbreaker
 			add_character_modifier = {
 				modifier = arai_bloody_oathbreaker
@@ -108,6 +109,12 @@ arai_apply_oathbreaker_fallout_effect = {
 				set_variable = { name = arai_ae value = 120 }
 			}
 			arai_sync_ae_modifiers_effect = yes
+			scope:arai_victim = {
+				save_scope_as = chronicle_victim
+				save_scope_as = oathbreaker_victim
+			}
+			arai_broadcast_chronicle_oathbreaker_effect = yes
+			arai_award_oathbreaker_legacy_effect = yes
 			if = {
 				limit = { exists = var:arai_active_coalition_situation }
 				var:arai_active_coalition_situation = {
@@ -203,6 +210,7 @@ arai_establish_partition_pact_effect = {
 		ordered_neighboring_and_across_water_top_liege_realm_owner = {
 			limit = {
 				is_alive = yes
+				is_landed = yes
 				is_independent_ruler = yes
 				highest_held_title_tier >= tier_kingdom
 				NOT = { this = scope:actor }
@@ -220,7 +228,18 @@ arai_establish_partition_pact_effect = {
 					scope:actor = { arai_are_geopolitical_rivals_trigger = { TARGET = prev } }
 				}
 			}
-			order_by = max_military_strength
+			order_by = {
+				value = 50000
+				subtract = max_military_strength
+				if = {
+					limit = { has_character_modifier = arai_miv_fractured_vassals }
+					add = 25000
+				}
+				if = {
+					limit = { has_character_modifier = arai_succession_vulnerability }
+					add = 20000
+				}
+			}
 			max = 1
 			check_range_bounds = no
 

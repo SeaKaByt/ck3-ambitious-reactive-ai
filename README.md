@@ -1,9 +1,9 @@
 # Realpolitik AI (Crusader Kings III)
 
-> **Coalitions, Geopolitical Rivalries, Grand Ambitions, Realpolitik Drama & Living Courts — make CK3 AI rulers, allies, vassals, unlanded talents, and EP3 adventurers think and act strategically, built on CK3 `1.21 (Florin)` native engine systems with ZERO cheats, ZERO `.gui` overwrites, and 14 independent Game Rules in a dedicated tab.**
+> **Coalitions, Geopolitical Rivalries, Grand Ambitions, Realpolitik Drama & Living Courts — make CK3 AI rulers, allies, vassals, unlanded talents, and EP3 adventurers think and act strategically, built on CK3 `1.21 (Florin)` native engine systems with ZERO cheats, ZERO `.gui` overwrites, and 9 consolidated Game Rules in a dedicated tab.**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v1.1.0-brightgreen)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
+[![Version](https://img.shields.io/badge/Release-v1.2.0-brightgreen)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3855532713-blue)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855532713)
 ![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)
 
@@ -33,10 +33,11 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 - **Foreign-Only AE Penalties (`independent_ruler_opinion`)**: Escalating AE tiers (*Aggressive Expansionist*, *Infamous Conqueror*, *Menace to the Realm*) penalize **foreign independent rulers only** — zero penalty to your own vassals or courtiers.
 - **Native CK3 `1.21` Coalition Situation (`arai_coalition_crisis`)**: Crossing regional or global thresholds launches the native **`arai_coalition_crisis` Situation** (`window_situation` HUD) with an automatic **Red (Hegemon) / Gold (Hegemon Allies) / Blue (Coalition Members)** map mode, three escalating per-group phase `modifier_sets`, and an Escalation Catalyst bar driven by conquest and coalition drama.
 - **Active Coalition Tension, Ultimatums & Punitive War CB**: Active coalitions track **Coalition Tension** via a native Story Cycle, firing rising and critical alerts before issuing a **Coalition Ultimatum** demanding return of recent conquests or liberation of overextended non-de-jure border vassals (never stripping your capital duchy or core de-jure heartland) plus a long-term **Containment Pact**. Refusing triggers a multi-member **`arai_coalition_punitive_war`** CB.
-- **Observer/Drama Pacing & Full Counterplay**: Coalitions escalate briskly in active campaigns (and can be dialed up further via the **Realpolitik Drama & Proxy Diplomacy** Game Rule). Players can **Join** or **Leave** Anti-Hegemon Coalitions against AI hegemons via right-click diplomatic interactions, while truces, alliances, high opinion, wartime setbacks, peacetime decay, and succession naturally shrink or dissolve coalitions.
+- **Observer/Drama Pacing & Full Counterplay**: Coalitions escalate briskly in active campaigns (and can be dialed up further via the **EU4-Style AE & Anti-Hegemon Coalitions** Game Rule). Players can **Join** or **Leave** Anti-Hegemon Coalitions against AI hegemons via right-click diplomatic interactions, while hardened Coalition war resolution, Containment Pact truces, alliances, high opinion, wartime setbacks, peacetime decay, and succession naturally shrink or dissolve coalitions.
 
 ### 2. Peer-Gated Multi-Slot Geopolitical Rivalries & Balance-of-Power Diplomacy
-- **Peer-Gated Multi-Slot Rivalries (`arai_geopolitical_rival_stance`)**: Comparable independent realms (`Kingdom+` or major Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal hostility, or Grand Ambitions) lock into reciprocal **Geopolitical Rivalries** — with **multi-slot capacity** for major powers to juggle multiple peer rivals simultaneously, focusing CB priority, counter-MaA recruitment, and marriage reluctance.
+- **Peer-Gated Multi-Slot Rivalries (`arai_geopolitical_rival_stance`)**: Comparable independent realms (`Kingdom+` or major Duchies) with a real geopolitical spark (overlapping de jure claims, active war, personal hostility, or Grand Ambitions) lock into reciprocal **Geopolitical Rivalries** — with **multi-slot capacity** for major powers to juggle multiple peer rivals simultaneously, focusing CB priority, counter-MaA recruitment, and sovereign marriage reluctance (decoupled from vassals so ambitious vassals remain free to scheme and marry abroad).
+- **Same-Liege Realm Rivalries**: Powerful Vassals in `Kingdom+` realms and player `Duke+` vassals can form internal **Realm Rivalries** against peer vassals under the same liege, driving internal CB focus, counter-MaA recruitment, and mutual marriage barriers.
 - **Direct Player Declare & Revoke**: Players can directly **Declare** or **Revoke** Geopolitical Rivals from the right-click diplomacy menu (visible right on the main menu, not buried under *More*).
 - **Uneasy Marriage Alliances (`arai_fragile_marriage_alliance`)**: Geopolitical rivals bound by a marriage alliance enter an uneasy truce that resists renewal and **auto-escalates** back into full Geopolitical Rivalry the moment the marriage tie breaks.
 - **Positive Balance-of-Power Mindsets**: Vulnerable or threatened rulers actively seek protective marriages (*Seeking Defensive Ally*), regional powers patronize weaker buffer states to contain threats (*Balance-of-Power Patron*), and coalition partners bond over shared foes (*Common-Foe Entente*).
@@ -76,30 +77,27 @@ In vanilla Crusader Kings III, the AI often feels passive and exploitable:
 
 ---
 
-## Player Inspection Tools
+## Player Inspection Tools & Historical Immersion
 
+- **World Geopolitical Chronicle**: Optional diplomatic-range or global observer feed for major coalitions, wars, peer rivalries, succession crises, partition pacts, and oathbreakers, plus an on-demand **World Geopolitical Chronicle Digest** decision.
+- **Historical Legacies & Memories**: Decisive victories and infamy forge permanent **Historical Legacies** (*Coalition-Breaker*, *The Partitioner*, *The Oathbreaker*) with custom character memories and rare nicknames.
 - **Native Coalition Situation Panel & Map**: Track Coalition Escalation, Red/Gold/Blue participant groups, and 3-stage phase effects directly in the native CK3 `1.21` Situation window.
-- **Live Portrait Modifier Tooltips**: Hovering any ruler's character modifiers shows live dynamic context (exact Aggressive Expansion, Geopolitical Rival titles, or Uneasy Ally context) without clunky menus.
+- **Cleaner Live Portrait Modifier Tooltips**: Redundant portrait clutter is pruned so hovering any ruler's character modifiers shows crisp, live dynamic context (exact Aggressive Expansion, Geopolitical Rival titles, or Uneasy Ally context) without clunky menus.
 - **Foreign Ruler Intelligence Brief**: Right-click any ruler to inspect their AE, Coalition Tension, Grand Ambition posture, or Paper-Tiger vulnerability.
 
 ---
 
-## 14 Modular Game Rules (Dedicated `Realpolitik AI` Tab)
+## 9 Consolidated Game Rules (Dedicated `Realpolitik AI` Tab)
 
-1. **Realpolitik AI: Dynastic Ambition & Bloodline Guarding** (`Normal` / `Strict` / `Disabled`)
-2. **Realpolitik AI: Reactive Counter-Recruiting AI** (`Enabled` / `Disabled`)
-3. **Realpolitik AI: EU4-Style AE & Anti-Hegemon Coalitions** (`Enabled` / `Disabled`)
-4. **Realpolitik AI: Offensive Coalition Tension & Punitive Wars** (`Enabled` / `Disabled`)
-5. **Realpolitik AI: MIV Vassal Loyalty Soft-Integration** (`Enabled` / `Disabled`)
-6. **Realpolitik AI: Stateful Multi-Year AI Grand Ambitions** (`Enabled` / `Disabled`)
-7. **Realpolitik AI: AI Eugenics & Smart Heir Education** (`Enabled` / `Disabled`)
-8. **Realpolitik AI: Opportunism & War Economy** (`Enabled` / `Disabled`)
-9. **Realpolitik AI: Realistic Ally Self-Preservation** (`Enabled` / `Disabled`)
-10. **Realpolitik AI: Post-Battle Vassal Politics** (`Enabled` / `Disabled`)
-11. **Realpolitik AI: Unlanded Ambition & Meritocracy** (`Enabled` / `Disabled`)
-12. **Realpolitik AI: Contested High-Value Prizes** (`Enabled` / `Disabled`)
-13. **Realpolitik AI: Geopolitical Rivalries** (`Enabled` / `Disabled`)
-14. **Realpolitik AI: Realpolitik Drama & Proxy Diplomacy** (`Standard` / `Drama / Observer` / `Disabled`)
+1. **Realpolitik AI: EU4-Style AE & Anti-Hegemon Coalitions** (`Enabled` / `Drama / Observer (40 AE, 12+ Counties)` / `Defensive Only (No Punitive Wars)` / `Disabled`)
+2. **Realpolitik AI: Geopolitical Rivalries** (`Enabled` — Peer Foreign Rivalries & Same-Liege Realm Rivalries / `Disabled`)
+3. **Realpolitik AI: High-Drama Diplomacy & Opportunism** (`Enabled` / `Disabled`)
+4. **Realpolitik AI: Stateful Multi-Year AI Grand Ambitions** (`Enabled` / `Disabled`)
+5. **Realpolitik AI: Vassal Politics & MIV Soft-Integration** (`Enabled` / `Disabled`)
+6. **Realpolitik AI: Unlanded Ambition & Meritocracy** (`Enabled` / `Disabled`)
+7. **Realpolitik AI: Dynastic Ambition, Eugenics & Heir Education** (`Normal (Recommended)` / `Strict` / `Disabled`)
+8. **Realpolitik AI: Military Realism, Counter-MaA & Contested Prizes** (`Enabled` / `Disabled`)
+9. **Realpolitik AI: World Chronicle Feed** (`Diplomatic Range (Recommended)` / `Global (Observer)` / `Disabled`)
 
 ---
 

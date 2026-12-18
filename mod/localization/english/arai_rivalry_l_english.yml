@@ -12,12 +12,6 @@
  arai_fragile_marriage_alliance:0 "Uneasy Marriage Alliance"
  arai_fragile_marriage_alliance_desc:0 "Bound by marriage despite overlapping claims or deep mistrust, both courts expect this alliance to fracture once the current dynastic tie expires."
  arai_fragile_marriage_alliance_custom_desc:0 "Uneasy Ally: [SCOPE.sTitle('arai_fragile_ally_title_scope').GetNameNoTier] ([SCOPE.sTitle('arai_fragile_ally_title_scope').GetHolder.GetTitledFirstName])"
- arai_seeking_defensive_ally:0 "Seeking Defensive Pact"
- arai_seeking_defensive_ally_desc:0 "Alarmed by a towering neighbor on the frontier, this court is actively seeking protective alliances to safeguard its independence."
- arai_balance_of_power_patron:0 "Balance-of-Power Patron"
- arai_balance_of_power_patron_desc:0 "To hem in a dangerous rival or rising hegemon, this crown looks favorably upon shielding vulnerable buffer realms."
- arai_common_foe_entente:0 "Common-Foe Entente"
- arai_common_foe_entente_desc:0 "Sharing the same geopolitical adversary, this court welcomes closer diplomatic alignment with fellow rivals of their foe."
 
  # Opinion Modifiers
  arai_common_foe_opinion:0 "United Against a Common Foe"
@@ -38,9 +32,11 @@
  arai_declare_geopolitical_rival_interaction_desc:0 "Formally proclaim this neighboring peer realm a Geopolitical Rival, rallying your court's strategic focus and signaling hostility across the frontier."
  arai_drop_geopolitical_rival_interaction:0 "Revoke Rival Declaration"
  arai_drop_geopolitical_rival_interaction_desc:0 "Formally withdraw your unilateral Geopolitical Rivalry declaration against this realm, freeing a rivalry slot for other strategic threats."
- arai_rivalry_slot_available_tt:0 "You must have an open Geopolitical Rivalry slot (Duchy 10+ counties: 1, Kingdom: 2, Empire: 3)."
+ arai_rivalry_slot_available_tt:0 "You must have an open Geopolitical Rivalry slot (Duchy 5+ counties: 1, Kingdom: 2, Empire: 3)."
  arai_rivalry_peer_requirement_tt:0 "Target must be an independent peer realm (±1 Title Tier, 50%–200% military strength, neighboring or de jure overlap, and not allied or friendly)."
  arai_rivalry_cooldown_tt:0 "You must wait 5 years between Geopolitical Rivalry declarations or revocations."
+ arai_declare_geo_rival_effect_tt:0 "Declare [recipient.GetPrimaryTitle.GetNameNoTier] as your Geopolitical Rival and adopt the Geopolitical Rivalry stance."
+ arai_drop_geo_rival_effect_tt:0 "Revoke your Geopolitical Rival declaration against [recipient.GetPrimaryTitle.GetNameNoTier], freeing a rivalry slot."
 
  # Interface Messages
  arai_msg_rivalry_formed_title:0 "Geopolitical Rivalry Declared"

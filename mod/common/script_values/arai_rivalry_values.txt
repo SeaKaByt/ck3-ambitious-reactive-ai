@@ -1,10 +1,10 @@
 ﻿# Realpolitik AI v0.7.0-beta - Geopolitical Rivalry Dynamic Thresholds
 
-# Minimum military strength for a candidate to be a peer rival (50% of own strength, floor 1500)
+# Minimum military strength for a candidate to be a peer rival (50% of own strength, floor 1000)
 arai_rivalry_min_strength = {
 	value = max_military_strength
 	multiply = 0.50
-	min = 1500
+	min = 1000
 }
 
 # Maximum military strength for a candidate to be a peer rival (200% of own strength)
@@ -33,8 +33,37 @@ arai_rivalry_max_slots = {
 	else_if = {
 		limit = {
 			highest_held_title_tier = tier_duchy
-			sub_realm_size >= 10
+			sub_realm_size >= 5
 		}
+		add = 1
+	}
+}
+
+# Same-liege Vassal Rivalry (同僚宿敵) thresholds & slot caps
+arai_vassal_rivalry_min_strength = {
+	value = max_military_strength
+	multiply = 0.50
+	min = 500
+}
+
+arai_vassal_rivalry_max_strength = {
+	value = max_military_strength
+	multiply = 2.00
+}
+
+arai_vassal_rivalry_eclipse_min_strength = {
+	value = max_military_strength
+	multiply = 0.35
+}
+
+arai_vassal_rivalry_max_slots = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_kingdom }
+		add = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
 		add = 1
 	}
 }

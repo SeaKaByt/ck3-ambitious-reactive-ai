@@ -1,0 +1,30 @@
+﻿l_english:
+ # Rare Historic Nicknames
+ nick_arai_coalition_breaker:0 "the Coalition-Breaker"
+ nick_arai_coalition_breaker_desc:0 "When great powers banded together to cage [CHARACTER.GetShortUINameNoTooltipNoFormat], [CharYouSheHe(CHARACTER)] shattered their grand alliance on the field and dictated terms to a humbled world."
+ nick_arai_the_partitioner:0 "the Partitioner"
+ nick_arai_the_partitioner_desc:0 "Chroniclers remember [CHARACTER.GetShortUINameNoTooltipNoFormat] as a master of cold realpolitik who carved up rival realms with pen, treaty, and steel."
+ nick_arai_bloody_oathbreaker:0 "the Bloody Oathbreaker"
+ nick_arai_bloody_oathbreaker_desc:0 "Sacred alliances meant nothing to [CHARACTER.GetShortUINameNoTooltipNoFormat], whose sudden, treacherous blade turned sworn friends into cautionary tales."
+
+ # Historical Legacy Memories
+ arai_memory_coalition_breaker:0 "shattered a punitive coalition"
+ arai_memory_coalition_breaker_desc:0 "I shattered the grand coalition led by [coalition_leader.GetTitledFirstName] and proved no alliance could contain my realm"
+ arai_memory_coalition_breaker_desc_second_perspective:0 "you shattered the grand coalition led by [coalition_leader.GetTitledFirstName] and proved no alliance could contain your realm"
+ arai_memory_coalition_breaker_desc_third_perspective:0 "[owner.GetName] shattered the grand coalition led by [coalition_leader.GetTitledFirstName] and proved no alliance could contain [owner.GetHerHis] realm"
+
+ arai_memory_the_partitioner:0 "partitioned a rival realm"
+ arai_memory_the_partitioner_desc:0 "I orchestrated the partition of [victim.GetTitledFirstNamePossessive] realm and redrew the borders by force"
+ arai_memory_the_partitioner_desc_second_perspective:0 "you orchestrated the partition of [victim.GetTitledFirstNamePossessive] realm and redrew the borders by force"
+ arai_memory_the_partitioner_desc_third_perspective:0 "[owner.GetName] orchestrated the partition of [victim.GetTitledFirstNamePossessive] realm and redrew the borders by force"
+
+ arai_memory_bloody_oathbreaker:0 "betrayed a sworn ally"
+ arai_memory_bloody_oathbreaker_desc:0 "I tore up my sworn alliance and struck down [victim.GetTitledFirstName] in cold blood"
+ arai_memory_bloody_oathbreaker_desc_second_perspective:0 "you tore up your sworn alliance and struck down [victim.GetTitledFirstName] in cold blood"
+ arai_memory_bloody_oathbreaker_desc_third_perspective:0 "[owner.GetName] tore up [owner.GetHerHis] sworn alliance and struck down [victim.GetTitledFirstName] in cold blood"
+
+ # Interface Messages
+ arai_msg_legacy_coalition_breaker_title:0 "A Legend Forged: The Coalition-Breaker"
+ arai_msg_legacy_coalition_breaker_desc:0 "Having crushed the punitive coalition led by [coalition_leader.GetTitledFirstName], chroniclers across the realm will remember this triumph for generations."
+ arai_msg_legacy_partitioner_title:0 "A Legend Forged: The Partitioner"
+ arai_msg_legacy_partitioner_desc:0 "Having carved up the realm of [partition_victim.GetTitledFirstName], your ruthless statecraft has left an indelible mark on history."

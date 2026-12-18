@@ -1,0 +1,331 @@
+﻿# Realpolitik AI v1.2.0-beta - World Geopolitical Chronicle Scripted Effects
+
+# 1. Coalition Formed against Hegemon (expects scope:chronicle_hegemon)
+arai_broadcast_chronicle_coalition_formed_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_hegemon
+			scope:chronicle_hegemon = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_hegemon }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_hegemon
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_chronicle_coalition_formed_title
+				desc = arai_chronicle_coalition_formed_desc
+				left_icon = scope:chronicle_hegemon
+			}
+		}
+	}
+}
+
+# 2. Punitive Coalition War Declared (expects scope:chronicle_hegemon, scope:chronicle_leader)
+arai_broadcast_chronicle_coalition_war_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_hegemon
+			exists = scope:chronicle_leader
+			scope:chronicle_hegemon = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+			scope:chronicle_leader = {
+				is_alive = yes
+				is_landed = yes
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_hegemon }
+				NOT = { this = scope:chronicle_leader }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_hegemon
+					in_diplomatic_range = scope:chronicle_leader
+				}
+			}
+			send_interface_message = {
+				type = event_generic_bad_text
+				title = arai_chronicle_coalition_war_title
+				desc = arai_chronicle_coalition_war_desc
+				left_icon = scope:chronicle_leader
+				right_icon = scope:chronicle_hegemon
+			}
+		}
+	}
+}
+
+# 3. Coalition Shattered / Disbanded (expects scope:chronicle_hegemon)
+arai_broadcast_chronicle_coalition_shattered_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_hegemon
+			scope:chronicle_hegemon = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_hegemon }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_hegemon
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_chronicle_coalition_shattered_title
+				desc = arai_chronicle_coalition_shattered_desc
+				left_icon = scope:chronicle_hegemon
+			}
+		}
+	}
+}
+
+# 4. Secret Partition Pact Sealed (expects scope:chronicle_initiator, scope:chronicle_partner, scope:chronicle_victim)
+arai_broadcast_chronicle_partition_pact_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_initiator
+			exists = scope:chronicle_partner
+			exists = scope:chronicle_victim
+			scope:chronicle_initiator = {
+				is_alive = yes
+				is_landed = yes
+			}
+			scope:chronicle_partner = {
+				is_alive = yes
+				is_landed = yes
+			}
+			scope:chronicle_victim = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_initiator }
+				NOT = { this = scope:chronicle_partner }
+				NOT = { this = scope:chronicle_victim }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_initiator
+					in_diplomatic_range = scope:chronicle_victim
+				}
+			}
+			send_interface_message = {
+				type = event_generic_bad_text
+				title = arai_chronicle_partition_pact_title
+				desc = arai_chronicle_partition_pact_desc
+				left_icon = scope:chronicle_initiator
+				right_icon = scope:chronicle_victim
+			}
+		}
+	}
+}
+
+# 5. Bloody Oathbreaker Exposed (expects scope:chronicle_oathbreaker, scope:chronicle_victim)
+arai_broadcast_chronicle_oathbreaker_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_oathbreaker
+			exists = scope:chronicle_victim
+			scope:chronicle_oathbreaker = {
+				is_alive = yes
+				is_landed = yes
+			}
+			scope:chronicle_victim = {
+				is_alive = yes
+				is_landed = yes
+			}
+			OR = {
+				scope:chronicle_oathbreaker = { highest_held_title_tier >= tier_kingdom }
+				scope:chronicle_victim = { highest_held_title_tier >= tier_kingdom }
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_oathbreaker }
+				NOT = { this = scope:chronicle_victim }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_oathbreaker
+					in_diplomatic_range = scope:chronicle_victim
+				}
+			}
+			send_interface_message = {
+				type = event_generic_bad_text
+				title = arai_chronicle_oathbreaker_title
+				desc = arai_chronicle_oathbreaker_desc
+				left_icon = scope:chronicle_oathbreaker
+				right_icon = scope:chronicle_victim
+			}
+		}
+	}
+}
+
+# 6. Peer Geopolitical Rivalry Declared (expects scope:chronicle_rival_a, scope:chronicle_rival_b; both Kingdom+)
+arai_broadcast_chronicle_peer_rivalry_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_rival_a
+			exists = scope:chronicle_rival_b
+			scope:chronicle_rival_a = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+			scope:chronicle_rival_b = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_rival_a }
+				NOT = { this = scope:chronicle_rival_b }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_rival_a
+					in_diplomatic_range = scope:chronicle_rival_b
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_chronicle_peer_rivalry_title
+				desc = arai_chronicle_peer_rivalry_desc
+				left_icon = scope:chronicle_rival_a
+				right_icon = scope:chronicle_rival_b
+			}
+		}
+	}
+}
+
+# 7. Great Power Succession Crisis (expects scope:chronicle_heir; Kingdom+)
+arai_broadcast_chronicle_succession_crisis_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_heir
+			scope:chronicle_heir = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_heir }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_heir
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_chronicle_succession_crisis_title
+				desc = arai_chronicle_succession_crisis_desc
+				left_icon = scope:chronicle_heir
+			}
+		}
+	}
+}
+
+# 8a. Legacy Milestone: Coalition Breaker (expects scope:chronicle_hero; Kingdom+)
+arai_broadcast_chronicle_coalition_breaker_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_hero
+			scope:chronicle_hero = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_hero }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_hero
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_chronicle_coalition_breaker_title
+				desc = arai_chronicle_coalition_breaker_desc
+				left_icon = scope:chronicle_hero
+			}
+		}
+	}
+}
+
+# 8b. Legacy Milestone: Great Partitioner (expects scope:chronicle_hero; Kingdom+)
+arai_broadcast_chronicle_partitioner_effect = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_world_chronicle_off }
+			exists = scope:chronicle_hero
+			scope:chronicle_hero = {
+				is_alive = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		every_player = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = scope:chronicle_hero }
+				OR = {
+					has_game_rule = arai_world_chronicle_global
+					in_diplomatic_range = scope:chronicle_hero
+				}
+			}
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = arai_chronicle_partitioner_title
+				desc = arai_chronicle_partitioner_desc
+				left_icon = scope:chronicle_hero
+			}
+		}
+	}
+}

@@ -162,6 +162,9 @@ arai_establish_geopolitical_rivalry_effect = {
 				}
 			}
 		}
+		scope:rivalry_a = { save_scope_as = chronicle_rival_a }
+		scope:rivalry_b = { save_scope_as = chronicle_rival_b }
+		arai_broadcast_chronicle_peer_rivalry_effect = yes
 	}
 }
 

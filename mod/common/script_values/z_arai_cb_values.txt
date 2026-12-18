@@ -9,7 +9,7 @@ common_cb_ai_score_mult_additive = {
 	# ARAI: Strategic Value / Contested Prizes (fast O(1) capital core evaluation)
 	if = {
 		limit = {
-			has_game_rule = arai_high_value_targets_on
+			has_game_rule = arai_counter_maa_on
 			exists = scope:defender
 			exists = scope:attacker
 			exists = scope:defender.capital_county
@@ -178,6 +178,19 @@ common_cb_ai_score_mult_additive = {
 		add = 1.25
 	}
 
+	# ARAI v1.2: Same-Liege Vassal Rivalry (focuses internal wars against Realm Rivals)
+	if = {
+		limit = {
+			has_game_rule = arai_geopolitical_rivalry_on
+			exists = scope:attacker
+			exists = scope:defender
+			scope:attacker = {
+				arai_are_vassal_rivals_trigger = { TARGET = scope:defender }
+			}
+		}
+		add = 1.0
+	}
+
 	# ARAI v0.7.0: Active Claimant-War Backing (patrons harboring a rival claimant press their claims)
 	if = {
 		limit = {
@@ -253,6 +266,38 @@ common_cb_ai_score_mult_additive = {
 			}
 		}
 		add = 2.0
+	}
+
+	# ARAI v1.2: Coalition Deterrence (prevents blind AI suicide-charging into a live Coalition)
+	if = {
+		limit = {
+			NOT = { has_game_rule = arai_threat_coalition_off }
+			exists = scope:attacker
+			exists = scope:defender
+			scope:attacker = {
+				is_ai = yes
+				exists = var:arai_active_coalition_situation
+			}
+			scope:attacker.var:arai_active_coalition_situation = {
+				is_manual_participant = scope:defender
+				NOT = { var:arai_situation_hegemon ?= scope:defender }
+			}
+			NOT = { scope:defender = { is_allied_to = scope:attacker } }
+		}
+		add = -6.0
+	}
+
+	# ARAI v1.2: Expansionist Momentum (converted from portrait modifier to hidden variable)
+	if = {
+		limit = {
+			has_game_rule = arai_realpolitik_drama_on
+			exists = scope:attacker
+			scope:attacker = {
+				is_ai = yes
+				has_variable = arai_expansionist_momentum
+			}
+		}
+		add = 0.75
 	}
 }
 

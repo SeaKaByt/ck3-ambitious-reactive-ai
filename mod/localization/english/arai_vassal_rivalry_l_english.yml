@@ -1,0 +1,23 @@
+﻿l_english:
+ # Modifiers (evocative & immersive, no raw stat dumps)
+ arai_vassal_rival_stance:0 "Realm Rival"
+ arai_vassal_rival_stance_desc:0 "Locked in a bitter courtly and territorial struggle with a fellow vassal under the same liege, this magnate watches every council appointment and border claim."
+ arai_vassal_rival_stance_custom_desc:0 "Realm Rival: [SCOPE.sTitle('arai_vassal_rival_scope').GetNameNoTier] ([SCOPE.sTitle('arai_vassal_rival_scope').GetHolder.GetTitledFirstName])"
+ arai_vassal_rival_stance_custom_desc_2:0 "Realm Rivals: [SCOPE.sTitle('arai_vassal_rival_1').GetNameNoTier], [SCOPE.sTitle('arai_vassal_rival_2').GetNameNoTier]"
+
+ # Diplomatic Interactions
+ arai_declare_vassal_rival_interaction:0 "Declare Realm Rival"
+ arai_declare_vassal_rival_interaction_desc:0 "Formally proclaim this fellow vassal under your liege a Realm Rival, sharpening your house's focus for internal supremacy and council prestige."
+ arai_drop_vassal_rival_interaction:0 "Revoke Realm Rival"
+ arai_drop_vassal_rival_interaction_desc:0 "Withdraw your formal Realm Rivalry declaration against this fellow vassal, freeing a slot to pivot against other internal contenders."
+ arai_vassal_rivalry_slot_available_tt:0 "You must have an open Realm Rivalry slot (Duke vassal: 1, King vassal: 2)."
+ arai_vassal_rivalry_peer_requirement_tt:0 "Target must be a Duke+ vassal under the exact same Kingdom+ liege, within 50%–200% military strength, and neither allied nor friendly."
+ arai_vassal_rivalry_cooldown_tt:0 "You must wait 5 years between Realm Rivalry declarations or revocations."
+ arai_declare_vassal_rival_effect_tt:0 "Declare [recipient.GetPrimaryTitle.GetNameNoTier] as your Realm Rival and adopt the Realm Rivalry stance."
+ arai_drop_vassal_rival_effect_tt:0 "Revoke your Realm Rival declaration against [recipient.GetPrimaryTitle.GetNameNoTier], freeing a rivalry slot."
+
+ # Interface Messages
+ arai_msg_vassal_rivalry_formed_title:0 "Realm Rivalry Declared"
+ arai_msg_vassal_rivalry_formed_desc:0 "Courtly ambition and overlapping claims have locked your house into a Realm Rivalry with [vassal_rival_b.GetPrimaryTitle.GetNameNoTier] ([vassal_rival_b.GetTitledFirstName])."
+ arai_msg_vassal_rivalry_formed_reverse_desc:0 "Courtly ambition and overlapping claims have locked your house into a Realm Rivalry with [vassal_rival_a.GetPrimaryTitle.GetNameNoTier] ([vassal_rival_a.GetTitledFirstName])."
+ arai_vassal_rivals_marriage_reason:0 "Realm Rivals: $VALUE|=+0$"

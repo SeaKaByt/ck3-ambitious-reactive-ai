@@ -1,0 +1,96 @@
+﻿# Realpolitik AI v1.2.0-beta - Same-Liege Vassal Rivalry On-Actions
+
+yearly_playable_pulse = {
+	on_actions = {
+		arai_on_yearly_vassal_rivalry_maintenance
+	}
+}
+
+arai_on_yearly_vassal_rivalry_maintenance = {
+	trigger = {
+		has_game_rule = arai_geopolitical_rivalry_on
+		is_alive = yes
+		is_landed = yes
+		is_ruler = yes
+		highest_held_title_tier >= tier_county
+		exists = primary_title
+	}
+
+	effect = {
+		# A. MAINTAIN EXISTING SAME-LIEGE VASSAL RIVALRIES & AUTO-DISSOLVE INVALID PAIRS
+		if = {
+			limit = {
+				arai_has_any_vassal_rival_trigger = yes
+			}
+			save_scope_as = self_holder
+			primary_title ?= {
+				save_scope_as = self_title
+				every_in_list = {
+					variable = arai_vassal_rival_list
+					save_scope_as = rival_title
+
+					if = {
+						limit = {
+							OR = {
+								scope:self_holder = {
+									OR = {
+										is_independent_ruler = yes
+										NOT = { exists = liege }
+										highest_held_title_tier < tier_duchy
+									}
+								}
+								NOT = { scope:rival_title = { exists = holder } }
+								scope:rival_title.holder = {
+									OR = {
+										is_alive = no
+										is_landed = no
+										is_independent_ruler = yes
+										NOT = { exists = liege }
+										NOT = { liege = scope:self_holder.liege }
+										highest_held_title_tier < tier_duchy
+										NOT = { primary_title ?= scope:rival_title }
+										max_military_strength < scope:self_holder.arai_vassal_rivalry_eclipse_min_strength
+									}
+								}
+								scope:self_holder = {
+									max_military_strength < scope:rival_title.holder.arai_vassal_rivalry_eclipse_min_strength
+								}
+							}
+						}
+						arai_remove_vassal_rivalry_pair_effect = yes
+					}
+				}
+			}
+
+			arai_refresh_vassal_rival_stance_effect = yes
+		}
+
+		# B. ORGANIC AI FORMATION FOR POWERFUL VASSALS IN KINGDOM+ REALMS
+		if = {
+			limit = {
+				is_ai = yes
+				arai_vassal_rivalry_eligible_trigger = yes
+				arai_has_free_vassal_rival_slot_trigger = yes
+			}
+			save_scope_as = arai_vassal_seeker
+			liege = {
+				ordered_vassal = {
+					limit = {
+						NOT = { this = scope:arai_vassal_seeker }
+						scope:arai_vassal_seeker = {
+							arai_valid_vassal_rival_target_trigger = { TARGET = prev }
+							arai_vassal_rivalry_has_spark_trigger = { TARGET = prev }
+						}
+					}
+					order_by = max_military_strength
+					max = 1
+					check_range_bounds = no
+					save_scope_as = vassal_rivalry_target
+					scope:arai_vassal_seeker = {
+						arai_establish_vassal_rivalry_effect = yes
+					}
+				}
+			}
+		}
+	}
+}

@@ -53,7 +53,13 @@ arai_on_offensive_war_won_ae = {
 
 	effect = {
 		scope:defender = { save_scope_as = arai_defeated_target }
-		scope:defender.top_liege = { save_scope_as = arai_defeated_top_liege }
+		if = {
+			limit = {
+				exists = scope:defender.top_liege
+				scope:defender.top_liege = { is_alive = yes }
+			}
+			scope:defender.top_liege = { save_scope_as = arai_defeated_top_liege }
+		}
 		scope:attacker = {
 			save_scope_as = arai_conqueror
 			if = {
@@ -218,7 +224,7 @@ arai_on_offensive_war_won_ae = {
 					limit = {
 						NOT = { this = scope:attacker }
 						NOT = { this = scope:arai_defeated_target }
-						NOT = { this = scope:arai_defeated_top_liege }
+						NOT = { scope:arai_defeated_top_liege ?= this }
 						NOT = { is_allied_to = scope:attacker }
 					}
 					if = {
@@ -239,7 +245,7 @@ arai_on_offensive_war_won_ae = {
 						limit = {
 							NOT = { this = scope:attacker }
 							NOT = { this = scope:arai_defeated_target }
-							NOT = { this = scope:arai_defeated_top_liege }
+							NOT = { scope:arai_defeated_top_liege ?= this }
 							NOT = { is_allied_to = scope:attacker }
 							NOT = { any_neighboring_and_across_water_top_liege_realm_owner = { this = scope:attacker } }
 							faith = scope:arai_defeated_target.faith
@@ -290,6 +296,31 @@ arai_on_offensive_war_won_ae = {
 				}
 			}
 
+			# ARAI v1.2: Grant 5-year containment truces to other Coalition defenders who fought so they are pruned cleanly
+			if = {
+				limit = {
+					exists = var:arai_active_coalition_situation
+				}
+				var:arai_active_coalition_situation = { save_scope_as = arai_hegemon_coalition }
+				scope:war = {
+					every_war_defender = {
+						limit = {
+							is_alive = yes
+							NOT = { this = scope:defender }
+							NOT = { this = scope:attacker }
+							scope:arai_hegemon_coalition = {
+								is_manual_participant = prev
+							}
+						}
+						add_truce_both_ways = {
+							character = scope:attacker
+							days = 1825
+							name = TRUCE_ARAI_CONTAINMENT
+						}
+					}
+				}
+			}
+
 			# Immediately evaluate Coalition formation/expansion if a Kingdom+ conqueror hits threshold (40+ / 12+ in Drama, 50+ / 20+ in Standard)
 			if = {
 				limit = {
@@ -313,7 +344,7 @@ arai_on_offensive_war_won_ae = {
 	}
 }
 
-# Humbling defeat when attacker loses an offensive war cools AE by 25 (e.g., beaten back by a Coalition!)
+# Humbling defeat when attacker loses an offensive war cools AE (and disbands Coalition with 10-year truces if beaten by a Coalition member!)
 arai_on_offensive_war_lost_ae_cooldown = {
 	trigger = {
 		NOT = { has_game_rule = arai_threat_coalition_off }
@@ -322,19 +353,56 @@ arai_on_offensive_war_lost_ae_cooldown = {
 		scope:war = { using_civil_war_cb_trigger = no }
 		scope:attacker = {
 			is_alive = yes
-			has_variable = arai_ae
-			var:arai_ae > 0
+			OR = {
+				AND = {
+					has_variable = arai_ae
+					var:arai_ae > 0
+				}
+				exists = var:arai_active_coalition_situation
+			}
 		}
 	}
 
 	effect = {
 		scope:attacker = {
-			change_variable = { name = arai_ae subtract = 25 }
 			if = {
-				limit = { var:arai_ae <= 0 }
-				remove_variable = arai_ae
+				limit = {
+					exists = scope:defender
+					exists = var:arai_active_coalition_situation
+					var:arai_active_coalition_situation = {
+						is_manual_participant = scope:defender
+					}
+				}
+				if = {
+					limit = { has_variable = arai_ae }
+					change_variable = { name = arai_ae subtract = 35 }
+					if = {
+						limit = { var:arai_ae > 25 }
+						set_variable = { name = arai_ae value = 25 }
+					}
+					if = {
+						limit = { var:arai_ae <= 0 }
+						remove_variable = arai_ae
+					}
+				}
+				arai_sync_ae_modifiers_effect = yes
+				add_character_modifier = {
+					modifier = arai_containment_pact
+					years = 10
+				}
+				arai_disband_active_coalition_with_truces_effect = yes
 			}
-			arai_sync_ae_modifiers_effect = yes
+			else = {
+				if = {
+					limit = { has_variable = arai_ae }
+					change_variable = { name = arai_ae subtract = 25 }
+					if = {
+						limit = { var:arai_ae <= 0 }
+						remove_variable = arai_ae
+					}
+				}
+				arai_sync_ae_modifiers_effect = yes
+			}
 			if = {
 				limit = { is_ai = no }
 				save_scope_as = arai_humbled_ruler
@@ -348,7 +416,7 @@ arai_on_offensive_war_lost_ae_cooldown = {
 	}
 }
 
-# White Peace slightly cools tensions (-10 AE)
+# White Peace slightly cools tensions (-10 AE), or -25 AE + 5-year truces & disband if against a Coalition member
 arai_on_war_white_peace_ae_cooldown = {
 	trigger = {
 		NOT = { has_game_rule = arai_threat_coalition_off }
@@ -357,34 +425,68 @@ arai_on_war_white_peace_ae_cooldown = {
 		scope:war = { using_civil_war_cb_trigger = no }
 		scope:attacker = {
 			is_alive = yes
-			has_variable = arai_ae
-			var:arai_ae > 0
+			OR = {
+				AND = {
+					has_variable = arai_ae
+					var:arai_ae > 0
+				}
+				exists = var:arai_active_coalition_situation
+			}
 		}
 	}
 
 	effect = {
 		scope:attacker = {
-			change_variable = { name = arai_ae subtract = 10 }
 			if = {
-				limit = { var:arai_ae <= 0 }
-				remove_variable = arai_ae
+				limit = {
+					exists = scope:defender
+					exists = var:arai_active_coalition_situation
+					var:arai_active_coalition_situation = {
+						is_manual_participant = scope:defender
+					}
+					NOT = { scope:defender = { is_allied_to = scope:attacker } }
+				}
+				if = {
+					limit = { has_variable = arai_ae }
+					change_variable = { name = arai_ae subtract = 25 }
+					if = {
+						limit = { var:arai_ae <= 0 }
+						remove_variable = arai_ae
+					}
+				}
+				arai_sync_ae_modifiers_effect = yes
+				arai_disband_active_coalition_short_truce_effect = yes
 			}
-			arai_sync_ae_modifiers_effect = yes
+			else = {
+				if = {
+					limit = { has_variable = arai_ae }
+					change_variable = { name = arai_ae subtract = 10 }
+					if = {
+						limit = { var:arai_ae <= 0 }
+						remove_variable = arai_ae
+					}
+				}
+				arai_sync_ae_modifiers_effect = yes
+			}
 		}
 	}
 }
 
-# On succession, carry over 50% of notorious AE to the primary heir (if >= 15) and reset old coalition pointer
+# On succession, carry over 50% of notorious AE to the primary heir (if >= 15) and ALWAYS close old coalition situation
 arai_on_ruler_death_ae_inheritance = {
 	trigger = {
-		is_landed = yes
-		highest_held_title_tier >= tier_county
-		has_variable = arai_ae
+		OR = {
+			has_variable = arai_ae
+			has_variable = arai_active_coalition_situation
+		}
 	}
 
 	effect = {
 		if = {
 			limit = {
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				has_variable = arai_ae
 				exists = primary_heir
 				primary_heir = {
 					is_alive = yes
@@ -413,7 +515,10 @@ arai_on_ruler_death_ae_inheritance = {
 				arai_sync_ae_modifiers_effect = yes
 			}
 		}
-		remove_variable = arai_ae
+		if = {
+			limit = { has_variable = arai_ae }
+			remove_variable = arai_ae
+		}
 		if = {
 			limit = { has_variable = arai_last_ae_gain }
 			remove_variable = arai_last_ae_gain
@@ -461,6 +566,8 @@ arai_on_war_started_coalition_defense = {
 					NOT = { this = scope:defender }
 					NOT = { is_allied_to = scope:attacker }
 					NOT = { has_truce = scope:attacker }
+					NOT = { is_at_war_with = scope:attacker }
+					NOT = { any_character_war = { count >= 2 } }
 				}
 				save_scope_as = arai_coalition_defender
 				scope:war = {

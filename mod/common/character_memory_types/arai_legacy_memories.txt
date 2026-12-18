@@ -1,0 +1,90 @@
+﻿#############################################
+# Realpolitik AI — Historical Legacy Memories
+#############################################
+
+arai_memory_coalition_breaker = {
+	categories = { positive martial war }
+	icon = "battle.dds"
+
+	description = {
+		random_valid = {
+			desc = arai_memory_coalition_breaker_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = arai_memory_coalition_breaker_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = arai_memory_coalition_breaker_desc_third_perspective
+		}
+	}
+
+	participants = { coalition_leader }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+arai_memory_the_partitioner = {
+	categories = { positive diplomacy war }
+	icon = "diplomacy.dds"
+
+	description = {
+		random_valid = {
+			desc = arai_memory_the_partitioner_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = arai_memory_the_partitioner_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = arai_memory_the_partitioner_desc_third_perspective
+		}
+	}
+
+	participants = { victim }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+arai_memory_bloody_oathbreaker = {
+	categories = { negative intrigue }
+	icon = "death_negative.dds"
+
+	description = {
+		random_valid = {
+			desc = arai_memory_bloody_oathbreaker_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = arai_memory_bloody_oathbreaker_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = arai_memory_bloody_oathbreaker_desc_third_perspective
+		}
+	}
+
+	participants = { victim }
+
+	duration = {
+		years = memory_default_duration
+	}
+}

@@ -7,13 +7,48 @@ story_arai_coalition_tension = {
 	}
 
 	on_end = {
-		story_owner = {
-			remove_character_modifier = arai_coalition_tension_rising
-			remove_character_modifier = arai_coalition_tension_critical
+		if = {
+			limit = {
+				exists = story_owner
+			}
+			story_owner = {
+				remove_character_modifier = arai_coalition_tension_rising
+				remove_character_modifier = arai_coalition_tension_critical
+				if = {
+					limit = {
+						exists = var:arai_active_coalition_situation
+						OR = {
+							has_game_rule = arai_threat_coalition_off
+							is_alive = no
+							is_landed = no
+							is_independent_ruler = no
+							NOT = { has_variable = arai_ae }
+							var:arai_ae < 30
+							has_character_modifier = arai_containment_pact
+						}
+					}
+					var:arai_active_coalition_situation = {
+						end_situation = yes
+					}
+					remove_variable = arai_active_coalition_situation
+				}
+			}
 		}
 	}
 
 	on_owner_death = {
+		if = {
+			limit = {
+				exists = story_owner
+				story_owner = { exists = var:arai_active_coalition_situation }
+			}
+			story_owner = {
+				var:arai_active_coalition_situation = {
+					end_situation = yes
+				}
+				remove_variable = arai_active_coalition_situation
+			}
+		}
 		end_story = yes
 	}
 
@@ -28,7 +63,10 @@ story_arai_coalition_tension = {
 					limit = {
 						OR = {
 							has_game_rule = arai_threat_coalition_off
-							NOT = { has_game_rule = arai_coalition_war_on }
+							NOR = {
+								has_game_rule = arai_threat_coalition_on
+								has_game_rule = arai_threat_coalition_drama
+							}
 							NOT = { exists = story_owner }
 							story_owner = {
 								OR = {

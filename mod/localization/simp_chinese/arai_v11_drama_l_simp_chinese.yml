@@ -51,5 +51,3 @@
  arai_sow_discord_alliance_interaction_tt:0 "惡化 [recipient.GetShortUIName] 與其最強公爵級以上盟友的關係，並可能令雙方同盟淪為貌合神離。"
  arai_msg_discord_exposed_title:0 "外交離間計曝光！"
  arai_msg_discord_exposed_desc:0 "間諜首腦查明，近期挑撥我國與 [arai_discord_ally.GetTitledFirstName] 同盟關係的惡毒流言，正是出自 [actor.GetTitledFirstName] 之手！"
- arai_expansionist_momentum:0 "開疆拓土之勢"
- arai_expansionist_momentum_desc:0 "新近沙場凱旋令這座雄心勃勃的宮廷士氣大振，乘勝追擊之勢令周邊鄰邦無不震懾。"

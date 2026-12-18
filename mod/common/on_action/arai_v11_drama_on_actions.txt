@@ -17,6 +17,7 @@ yearly_playable_pulse = {
 on_war_won_attacker = {
 	on_actions = {
 		arai_on_war_won_expansionist_momentum
+		arai_on_war_won_partitioner_legacy
 	}
 }
 
@@ -65,6 +66,8 @@ arai_on_succession_crisis_check = {
 
 	effect = {
 		save_scope_as = arai_vulnerable_heir
+		save_scope_as = chronicle_heir
+		arai_broadcast_chronicle_succession_crisis_effect = yes
 		add_character_modifier = {
 			modifier = arai_succession_vulnerability
 			years = 2
@@ -305,10 +308,25 @@ arai_on_war_started_partition_pact = {
 	}
 
 	effect = {
-		scope:attacker = { save_scope_as = arai_pact_initiator }
-		scope:defender = { save_scope_as = arai_pact_victim }
+		scope:attacker = {
+			save_scope_as = arai_pact_initiator
+			save_scope_as = chronicle_initiator
+			set_variable = {
+				name = arai_partition_war_victim
+				value = scope:defender
+				years = 10
+			}
+		}
+		scope:defender = {
+			save_scope_as = arai_pact_victim
+			save_scope_as = chronicle_victim
+		}
 		scope:war = { save_scope_as = arai_pact_war }
-		scope:attacker.var:arai_partition_partner = { save_scope_as = arai_pact_partner }
+		scope:attacker.var:arai_partition_partner = {
+			save_scope_as = arai_pact_partner
+			save_scope_as = chronicle_partner
+		}
+		arai_broadcast_chronicle_partition_pact_effect = yes
 
 		scope:attacker = {
 			if = {
@@ -325,6 +343,14 @@ arai_on_war_started_partition_pact = {
 		if = {
 			limit = { exists = scope:arai_pact_partner }
 			scope:arai_pact_partner = {
+				if = {
+					limit = { is_alive = yes }
+					set_variable = {
+						name = arai_partition_war_victim
+						value = scope:defender
+						years = 10
+					}
+				}
 				if = {
 					limit = { has_variable = arai_partition_partner }
 					remove_variable = arai_partition_partner
@@ -388,6 +414,29 @@ arai_on_war_started_partition_pact = {
 }
 
 # Part 2: Zero-Cheat AI Expansion Engine
+arai_on_war_won_partitioner_legacy = {
+	trigger = {
+		has_game_rule = arai_realpolitik_drama_on
+		exists = scope:attacker
+		exists = scope:defender
+		scope:attacker = {
+			is_alive = yes
+			has_variable = arai_partition_war_victim
+			var:arai_partition_war_victim ?= scope:defender
+		}
+	}
+
+	effect = {
+		scope:defender = { save_scope_as = partition_victim }
+		scope:attacker = {
+			remove_variable = arai_partition_war_victim
+			arai_award_partitioner_legacy_effect = yes
+			save_scope_as = chronicle_hero
+		}
+		arai_broadcast_chronicle_partitioner_effect = yes
+	}
+}
+
 arai_on_war_won_expansionist_momentum = {
 	trigger = {
 		has_game_rule = arai_realpolitik_drama_on
@@ -418,9 +467,9 @@ arai_on_war_won_expansionist_momentum = {
 
 	effect = {
 		scope:attacker = {
-			remove_character_modifier = arai_expansionist_momentum
-			add_character_modifier = {
-				modifier = arai_expansionist_momentum
+			set_variable = {
+				name = arai_expansionist_momentum
+				value = yes
 				years = 5
 			}
 		}
@@ -432,13 +481,13 @@ arai_on_war_lost_attacker_clear_momentum = {
 		exists = scope:attacker
 		scope:attacker = {
 			is_alive = yes
-			has_character_modifier = arai_expansionist_momentum
+			has_variable = arai_expansionist_momentum
 		}
 	}
 
 	effect = {
 		scope:attacker = {
-			remove_character_modifier = arai_expansionist_momentum
+			remove_variable = arai_expansionist_momentum
 		}
 	}
 }
@@ -448,13 +497,13 @@ arai_on_war_lost_defender_clear_momentum = {
 		exists = scope:defender
 		scope:defender = {
 			is_alive = yes
-			has_character_modifier = arai_expansionist_momentum
+			has_variable = arai_expansionist_momentum
 		}
 	}
 
 	effect = {
 		scope:defender = {
-			remove_character_modifier = arai_expansionist_momentum
+			remove_variable = arai_expansionist_momentum
 		}
 	}
 }
@@ -471,6 +520,7 @@ arai_on_yearly_ai_expansion_claim = {
 		is_at_war = no
 		highest_held_title_tier >= tier_duchy
 		gold >= 150
+		prestige >= 150
 		NOT = { has_variable = arai_ai_claim_fab_cooldown }
 		NOR = {
 			has_trait = content
@@ -482,7 +532,7 @@ arai_on_yearly_ai_expansion_claim = {
 			has_trait = greedy
 			var:arai_ambition_archetype ?= flag:consolidator
 			has_character_modifier = arai_revanchist_drive
-			has_character_modifier = arai_expansionist_momentum
+			has_variable = arai_expansionist_momentum
 		}
 	}
 
@@ -492,7 +542,10 @@ arai_on_yearly_ai_expansion_claim = {
 				has_variable = arai_ae
 				var:arai_ae >= 60
 			}
-			remove_character_modifier = arai_expansionist_momentum
+			if = {
+				limit = { has_variable = arai_expansionist_momentum }
+				remove_variable = arai_expansionist_momentum
+			}
 		}
 		else = {
 			random = {
@@ -513,24 +566,39 @@ arai_on_yearly_ai_expansion_claim = {
 						NOT = { has_truce = root }
 						NOT = { is_at_war_with = root }
 						OR = {
-							max_military_strength <= {
-								value = root.max_military_strength
-								multiply = 0.90
-							}
-							root = {
-								arai_are_geopolitical_rivals_trigger = { TARGET = prev }
+							root = { arai_are_geopolitical_rivals_trigger = { TARGET = prev } }
+							root.var:arai_ambition_target ?= this
+							AND = {
+								exists = primary_title
+								root.var:arai_revanchist_target_title ?= primary_title
 							}
 						}
 						OR = {
-							any_held_title = {
-								tier = tier_duchy
-								is_titular = no
-								is_head_of_faith = no
-								NOT = { root = { has_claim_on = prev } }
-							}
 							any_sub_realm_county = {
 								is_head_of_faith = no
 								NOT = { root = { has_claim_on = prev } }
+								OR = {
+									target_is_de_jure_liege_or_above = root.primary_title
+									any_neighboring_county = { holder.top_liege = root }
+								}
+							}
+							AND = {
+								root = {
+									gold >= 350
+									prestige >= 300
+								}
+								any_held_title = {
+									tier = tier_duchy
+									is_titular = no
+									is_head_of_faith = no
+									NOT = { root = { has_claim_on = prev } }
+									any_de_jure_county = {
+										OR = {
+											target_is_de_jure_liege_or_above = root.primary_title
+											any_neighboring_county = { holder.top_liege = root }
+										}
+									}
+								}
 							}
 						}
 					}
@@ -543,11 +611,57 @@ arai_on_yearly_ai_expansion_claim = {
 
 					if = {
 						limit = {
+							any_sub_realm_county = {
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+								OR = {
+									target_is_de_jure_liege_or_above = root.primary_title
+									any_neighboring_county = { holder.top_liege = root }
+								}
+							}
+						}
+						random_sub_realm_county = {
+							limit = {
+								is_head_of_faith = no
+								NOT = { root = { has_claim_on = prev } }
+								OR = {
+									target_is_de_jure_liege_or_above = root.primary_title
+									any_neighboring_county = { holder.top_liege = root }
+								}
+							}
+							save_scope_as = arai_fabricated_claim
+						}
+						if = {
+							limit = { exists = scope:arai_fabricated_claim }
+							root = {
+								remove_short_term_gold = 150
+								add_prestige = -150
+								add_unpressed_claim = scope:arai_fabricated_claim
+								set_variable = {
+									name = arai_ai_claim_fab_cooldown
+									value = yes
+									years = 8
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							root = {
+								gold >= 350
+								prestige >= 300
+							}
 							any_held_title = {
 								tier = tier_duchy
 								is_titular = no
 								is_head_of_faith = no
 								NOT = { root = { has_claim_on = prev } }
+								any_de_jure_county = {
+									OR = {
+										target_is_de_jure_liege_or_above = root.primary_title
+										any_neighboring_county = { holder.top_liege = root }
+									}
+								}
 							}
 						}
 						random_held_title = {
@@ -556,29 +670,26 @@ arai_on_yearly_ai_expansion_claim = {
 								is_titular = no
 								is_head_of_faith = no
 								NOT = { root = { has_claim_on = prev } }
+								any_de_jure_county = {
+									OR = {
+										target_is_de_jure_liege_or_above = root.primary_title
+										any_neighboring_county = { holder.top_liege = root }
+									}
+								}
 							}
 							save_scope_as = arai_fabricated_claim
 						}
-					}
-					else = {
-						random_sub_realm_county = {
-							limit = {
-								is_head_of_faith = no
-								NOT = { root = { has_claim_on = prev } }
-							}
-							save_scope_as = arai_fabricated_claim
-						}
-					}
-
-					if = {
-						limit = { exists = scope:arai_fabricated_claim }
-						root = {
-							remove_short_term_gold = 100
-							add_unpressed_claim = scope:arai_fabricated_claim
-							set_variable = {
-								name = arai_ai_claim_fab_cooldown
-								value = yes
-								years = 4
+						if = {
+							limit = { exists = scope:arai_fabricated_claim }
+							root = {
+								remove_short_term_gold = 350
+								add_prestige = -300
+								add_unpressed_claim = scope:arai_fabricated_claim
+								set_variable = {
+									name = arai_ai_claim_fab_cooldown
+									value = yes
+									years = 8
+								}
 							}
 						}
 					}

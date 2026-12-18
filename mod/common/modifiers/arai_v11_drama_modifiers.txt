@@ -31,10 +31,3 @@ arai_secret_partition_pact = {
 	ai_boldness = 15
 	ai_war_chance = 0.25
 }
-
-arai_expansionist_momentum = {
-	icon = martial_positive
-	ai_war_chance = 0.40
-	ai_boldness = 25
-	ai_energy = 25
-}

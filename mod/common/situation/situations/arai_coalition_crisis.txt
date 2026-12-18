@@ -76,11 +76,56 @@ arai_coalition_crisis = {
 
 	start_phase = phase_coalition_alert
 
+	on_monthly = {
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = arai_threat_coalition_off
+					NOT = { exists = var:arai_situation_hegemon }
+					var:arai_situation_hegemon = {
+						OR = {
+							is_alive = no
+							is_landed = no
+							is_independent_ruler = no
+							NOT = { has_variable = arai_ae }
+							var:arai_ae < 30
+							has_character_modifier = arai_containment_pact
+						}
+					}
+					NOT = {
+						any_situation_participant = {
+							is_alive = yes
+							is_landed = yes
+							is_independent_ruler = yes
+							NOT = { root.var:arai_situation_hegemon ?= this }
+							NOT = { is_allied_to = root.var:arai_situation_hegemon }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = var:arai_situation_hegemon
+					var:arai_situation_hegemon = { is_alive = yes }
+				}
+				var:arai_situation_hegemon = {
+					if = {
+						limit = { has_variable = arai_active_coalition_situation }
+						remove_variable = arai_active_coalition_situation
+					}
+					remove_character_modifier = arai_coalition_tension_rising
+					remove_character_modifier = arai_coalition_tension_critical
+				}
+			}
+			end_situation = yes
+		}
+	}
+
 	phases = {
 		phase_coalition_alert = {
 			icon = "gfx/interface/icons/flat_icons/agitation.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
-			max_duration = { years = 25 }
+			max_duration = { years = 15 }
 			future_phases = {
 				phase_coalition_mobilization = {
 					takeover_type = points
@@ -127,7 +172,7 @@ arai_coalition_crisis = {
 		phase_coalition_mobilization = {
 			icon = "gfx/interface/icons/flat_icons/army.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/armory.dds"
-			max_duration = { years = 25 }
+			max_duration = { years = 15 }
 			on_start = {
 				var:arai_situation_hegemon ?= {
 					remove_character_modifier = arai_coalition_tension_critical
@@ -194,7 +239,7 @@ arai_coalition_crisis = {
 		phase_coalition_ultimatum = {
 			icon = "gfx/interface/icons/flat_icons/declare_war.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/battlefield.dds"
-			max_duration = { years = 25 }
+			max_duration = { years = 15 }
 			on_start = {
 				var:arai_situation_hegemon ?= {
 					remove_character_modifier = arai_coalition_tension_rising

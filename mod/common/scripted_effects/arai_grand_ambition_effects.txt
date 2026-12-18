@@ -27,7 +27,7 @@ arai_select_grand_ambition_effect = {
 	save_scope_as = arai_ambition_owner
 	arai_cleanup_grand_ambition_owner_effect = yes
 
-	# 1. Coalition Architect: bordering Hegemon with >= 35 AE or >= 30 realm_size who outpowers us
+	# 1. Coalition Architect: bordering Hegemon with >= 35 AE or active Coalition Situation who outpowers us
 	if = {
 		limit = {
 			is_independent_ruler = yes
@@ -35,13 +35,14 @@ arai_select_grand_ambition_effect = {
 				NOT = { this = scope:arai_ambition_owner }
 				NOT = { is_allied_to = scope:arai_ambition_owner }
 				is_alive = yes
+				is_landed = yes
 				max_military_strength > scope:arai_ambition_owner.max_military_strength
 				OR = {
 					AND = {
 						has_variable = arai_ae
 						var:arai_ae >= 35
 					}
-					realm_size >= 30
+					exists = var:arai_active_coalition_situation
 				}
 			}
 		}
@@ -50,13 +51,14 @@ arai_select_grand_ambition_effect = {
 				NOT = { this = scope:arai_ambition_owner }
 				NOT = { is_allied_to = scope:arai_ambition_owner }
 				is_alive = yes
+				is_landed = yes
 				max_military_strength > scope:arai_ambition_owner.max_military_strength
 				OR = {
 					AND = {
 						has_variable = arai_ae
 						var:arai_ae >= 35
 					}
-					realm_size >= 30
+					exists = var:arai_active_coalition_situation
 				}
 			}
 			save_scope_as = arai_selected_target
