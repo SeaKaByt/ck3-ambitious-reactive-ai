@@ -13,6 +13,8 @@
  arai_vassal_rivalry_slot_available_tt:0 "You must have an open Realm Rivalry slot (Duke vassal: 1, King vassal: 2)."
  arai_vassal_rivalry_peer_requirement_tt:0 "Target must be a Duke+ vassal under the exact same Kingdom+ liege, within 50%–200% military strength, and neither allied nor friendly."
  arai_vassal_rivalry_cooldown_tt:0 "You must wait 5 years between Realm Rivalry declarations or revocations."
+ arai_declare_vassal_rival_effect_tt:0 "Declare [recipient.GetPrimaryTitle.GetNameNoTier] as your Realm Rival and adopt the Realm Rivalry stance."
+ arai_drop_vassal_rival_effect_tt:0 "Revoke your Realm Rival declaration against [recipient.GetPrimaryTitle.GetNameNoTier], freeing a rivalry slot."
 
  # Interface Messages
  arai_msg_vassal_rivalry_formed_title:0 "Realm Rivalry Declared"

@@ -52,13 +52,16 @@ arai_declare_vassal_rival_interaction = {
 	}
 
 	on_accept = {
-		scope:recipient = { save_scope_as = vassal_rivalry_target }
-		scope:actor = {
-			arai_establish_vassal_rivalry_effect = yes
-			set_variable = {
-				name = arai_vassal_rivalry_cooldown
-				value = yes
-				years = 5
+		custom_tooltip = arai_declare_vassal_rival_effect_tt
+		hidden_effect = {
+			scope:recipient = { save_scope_as = vassal_rivalry_target }
+			scope:actor = {
+				arai_establish_vassal_rivalry_effect = yes
+				set_variable = {
+					name = arai_vassal_rivalry_cooldown
+					value = yes
+					years = 5
+				}
 			}
 		}
 	}
@@ -110,28 +113,31 @@ arai_drop_vassal_rival_interaction = {
 	}
 
 	on_accept = {
-		scope:actor.primary_title = {
-			if = {
-				limit = {
-					has_variable_list = arai_vassal_rival_list
-					is_target_in_variable_list = {
+		custom_tooltip = arai_drop_vassal_rival_effect_tt
+		hidden_effect = {
+			scope:actor.primary_title = {
+				if = {
+					limit = {
+						has_variable_list = arai_vassal_rival_list
+						is_target_in_variable_list = {
+							name = arai_vassal_rival_list
+							target = scope:recipient.primary_title
+						}
+					}
+					remove_list_variable = {
 						name = arai_vassal_rival_list
 						target = scope:recipient.primary_title
 					}
 				}
-				remove_list_variable = {
-					name = arai_vassal_rival_list
-					target = scope:recipient.primary_title
+			}
+			scope:actor = {
+				set_variable = {
+					name = arai_vassal_rivalry_cooldown
+					value = yes
+					years = 5
 				}
+				arai_refresh_vassal_rival_stance_effect = yes
 			}
-		}
-		scope:actor = {
-			set_variable = {
-				name = arai_vassal_rivalry_cooldown
-				value = yes
-				years = 5
-			}
-			arai_refresh_vassal_rival_stance_effect = yes
 		}
 	}
 }

@@ -96,23 +96,14 @@ arai_coalition_punitive_war = {
 		scope:defender = {
 			if = {
 				limit = { has_variable = arai_ae }
-				change_variable = { name = arai_ae subtract = 15 }
+				change_variable = { name = arai_ae subtract = 25 }
 				if = {
 					limit = { var:arai_ae < 0 }
 					set_variable = { name = arai_ae value = 0 }
 				}
 			}
 			arai_sync_ae_modifiers_effect = yes
-		}
-		hidden_effect = {
-			scope:attacker = {
-				add_truce_both_ways = {
-					character = scope:defender
-					days = 1825
-					war = root.war
-					result = white_peace
-				}
-			}
+			arai_disband_active_coalition_short_truce_effect = yes
 		}
 	}
 

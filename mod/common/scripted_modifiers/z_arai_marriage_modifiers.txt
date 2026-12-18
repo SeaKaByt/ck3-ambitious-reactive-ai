@@ -880,9 +880,10 @@ marriage_ai_accept_succession_modifier = {
 	modifier = {
 		has_game_rule = arai_geopolitical_rivalry_on
 		scope:recipient = {
+			is_alive = yes
 			is_ai = yes
 			is_independent_ruler = yes
-			has_character_modifier = arai_seeking_defensive_ally
+			has_variable = arai_seeking_defensive_ally
 		}
 		scope:puppet_or_actor = {
 			is_independent_ruler = yes
@@ -929,8 +930,9 @@ marriage_ai_accept_succession_modifier = {
 			}
 		}
 		scope:puppet_or_actor = {
+			is_alive = yes
 			is_independent_ruler = yes
-			has_character_modifier = arai_seeking_defensive_ally
+			has_variable = arai_seeking_defensive_ally
 			NOT = { arai_are_geopolitical_rivals_trigger = { TARGET = scope:recipient } }
 		}
 		scope:recipient = {

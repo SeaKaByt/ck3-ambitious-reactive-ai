@@ -467,9 +467,9 @@ arai_on_war_won_expansionist_momentum = {
 
 	effect = {
 		scope:attacker = {
-			remove_character_modifier = arai_expansionist_momentum
-			add_character_modifier = {
-				modifier = arai_expansionist_momentum
+			set_variable = {
+				name = arai_expansionist_momentum
+				value = yes
 				years = 5
 			}
 		}
@@ -481,13 +481,13 @@ arai_on_war_lost_attacker_clear_momentum = {
 		exists = scope:attacker
 		scope:attacker = {
 			is_alive = yes
-			has_character_modifier = arai_expansionist_momentum
+			has_variable = arai_expansionist_momentum
 		}
 	}
 
 	effect = {
 		scope:attacker = {
-			remove_character_modifier = arai_expansionist_momentum
+			remove_variable = arai_expansionist_momentum
 		}
 	}
 }
@@ -497,13 +497,13 @@ arai_on_war_lost_defender_clear_momentum = {
 		exists = scope:defender
 		scope:defender = {
 			is_alive = yes
-			has_character_modifier = arai_expansionist_momentum
+			has_variable = arai_expansionist_momentum
 		}
 	}
 
 	effect = {
 		scope:defender = {
-			remove_character_modifier = arai_expansionist_momentum
+			remove_variable = arai_expansionist_momentum
 		}
 	}
 }
@@ -532,7 +532,7 @@ arai_on_yearly_ai_expansion_claim = {
 			has_trait = greedy
 			var:arai_ambition_archetype ?= flag:consolidator
 			has_character_modifier = arai_revanchist_drive
-			has_character_modifier = arai_expansionist_momentum
+			has_variable = arai_expansionist_momentum
 		}
 	}
 
@@ -542,7 +542,10 @@ arai_on_yearly_ai_expansion_claim = {
 				has_variable = arai_ae
 				var:arai_ae >= 60
 			}
-			remove_character_modifier = arai_expansionist_momentum
+			if = {
+				limit = { has_variable = arai_expansionist_momentum }
+				remove_variable = arai_expansionist_momentum
+			}
 		}
 		else = {
 			random = {

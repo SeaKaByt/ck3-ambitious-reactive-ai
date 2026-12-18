@@ -329,13 +329,15 @@ arai_on_yearly_rivalry_maintenance = {
 						}
 					}
 				}
-				add_character_modifier = {
-					modifier = arai_seeking_defensive_ally
+				set_variable = {
+					name = arai_seeking_defensive_ally
+					value = yes
 					years = 2
 				}
 			}
-			else = {
-				remove_character_modifier = arai_seeking_defensive_ally
+			else_if = {
+				limit = { has_variable = arai_seeking_defensive_ally }
+				remove_variable = arai_seeking_defensive_ally
 			}
 
 			# 2. Balance-of-Power Patron
@@ -354,16 +356,18 @@ arai_on_yearly_rivalry_maintenance = {
 					any_neighboring_and_across_water_top_liege_realm_owner = {
 						is_alive = yes
 						is_landed = yes
-						has_character_modifier = arai_seeking_defensive_ally
+						has_variable = arai_seeking_defensive_ally
 					}
 				}
-				add_character_modifier = {
-					modifier = arai_balance_of_power_patron
+				set_variable = {
+					name = arai_balance_of_power_patron
+					value = yes
 					years = 2
 				}
 			}
-			else = {
-				remove_character_modifier = arai_balance_of_power_patron
+			else_if = {
+				limit = { has_variable = arai_balance_of_power_patron }
+				remove_variable = arai_balance_of_power_patron
 			}
 
 			# 3. Common-Foe Entente
@@ -380,13 +384,15 @@ arai_on_yearly_rivalry_maintenance = {
 						}
 					}
 				}
-				add_character_modifier = {
-					modifier = arai_common_foe_entente
+				set_variable = {
+					name = arai_common_foe_entente
+					value = yes
 					years = 3
 				}
 			}
-			else = {
-				remove_character_modifier = arai_common_foe_entente
+			else_if = {
+				limit = { has_variable = arai_common_foe_entente }
+				remove_variable = arai_common_foe_entente
 			}
 		}
 	}

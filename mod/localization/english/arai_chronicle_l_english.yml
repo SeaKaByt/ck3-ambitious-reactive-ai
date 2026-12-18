@@ -36,5 +36,6 @@
  arai_chronicle.0001.desc.coalition:0 "#bold Active Coalition Crisis:#! [hotspot_coalition_hegemon.GetTitledFirstName] of [hotspot_coalition_hegemon.GetPrimaryTitle.GetNameNoTier] stands at the center of a live defensive coalition.\n\n"
  arai_chronicle.0001.desc.partition:0 "#bold Secret Partition Conspiracy:#! [hotspot_partition_plotter.GetTitledFirstName] of [hotspot_partition_plotter.GetPrimaryTitle.GetNameNoTier] is party to an active partition pact.\n\n"
  arai_chronicle.0001.desc.oathbreaker:0 "#bold Notorious Oathbreaker:#! [hotspot_oathbreaker.GetTitledFirstName] of [hotspot_oathbreaker.GetPrimaryTitle.GetNameNoTier] bears the stain of broken treaties and kin-slaying.\n\n"
- arai_chronicle.0001.desc.crisis:0 "#bold Contested Throne & Rivalry Flashpoint:#! [hotspot_crisis_ruler.GetTitledFirstName] of [hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier] faces acute succession instability or peer rivalry.\n\n"
+ arai_chronicle.0001.desc.succession:0 "#bold Contested Succession:#! [hotspot_crisis_ruler.GetTitledFirstName] of [hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier] faces acute succession instability.\n\n"
+ arai_chronicle.0001.desc.rivalry:0 "#bold Geopolitical Rivalry Flashpoint:#! [hotspot_crisis_ruler.GetTitledFirstName] of [hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier] is locked in a bitter peer rivalry.\n\n"
  arai_chronicle.0001.a:0 "Close the Chronicle"

@@ -31,8 +31,21 @@ arai_chronicle.0001 = {
 			desc = arai_chronicle.0001.desc.oathbreaker
 		}
 		triggered_desc = {
-			trigger = { exists = scope:hotspot_crisis_ruler }
-			desc = arai_chronicle.0001.desc.crisis
+			trigger = {
+				exists = scope:hotspot_crisis_ruler
+				scope:hotspot_crisis_ruler = { has_character_modifier = arai_succession_vulnerability }
+			}
+			desc = arai_chronicle.0001.desc.succession
+		}
+		triggered_desc = {
+			trigger = {
+				exists = scope:hotspot_crisis_ruler
+				scope:hotspot_crisis_ruler = {
+					NOT = { has_character_modifier = arai_succession_vulnerability }
+					arai_has_any_geopolitical_rival_trigger = yes
+				}
+			}
+			desc = arai_chronicle.0001.desc.rivalry
 		}
 	}
 

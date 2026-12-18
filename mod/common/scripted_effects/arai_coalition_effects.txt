@@ -420,6 +420,54 @@ arai_disband_active_coalition_with_truces_effect = {
 	}
 
 	if = {
+		limit = { NOT = { has_character_modifier = arai_containment_pact } }
+		add_character_modifier = {
+			modifier = arai_containment_pact
+			years = 10
+		}
+	}
+	if = {
+		limit = { has_variable = arai_active_coalition_situation }
+		remove_variable = arai_active_coalition_situation
+	}
+	random_owned_story = {
+		limit = { story_type = story_arai_coalition_tension }
+		end_story = yes
+	}
+	remove_character_modifier = arai_coalition_tension_rising
+	remove_character_modifier = arai_coalition_tension_critical
+}
+
+# Disband active anti-hegemon coalition Situation with shorter 5-year truces & 5-year containment pact (root = hegemon)
+arai_disband_active_coalition_short_truce_effect = {
+	save_scope_as = hegemon
+	if = {
+		limit = { exists = var:arai_active_coalition_situation }
+		var:arai_active_coalition_situation = {
+			every_situation_participant = {
+				limit = {
+					is_alive = yes
+					NOT = { this = scope:hegemon }
+					NOT = { is_allied_to = scope:hegemon }
+				}
+				add_truce_both_ways = {
+					character = scope:hegemon
+					days = 1825
+					name = TRUCE_ARAI_CONTAINMENT
+				}
+			}
+			end_situation = yes
+		}
+	}
+
+	if = {
+		limit = { NOT = { has_character_modifier = arai_containment_pact } }
+		add_character_modifier = {
+			modifier = arai_containment_pact
+			years = 5
+		}
+	}
+	if = {
 		limit = { has_variable = arai_active_coalition_situation }
 		remove_variable = arai_active_coalition_situation
 	}

@@ -36,5 +36,6 @@
  arai_chronicle.0001.desc.coalition:0 "#bold 活躍包圍網危機：#![hotspot_coalition_hegemon.GetPrimaryTitle.GetNameNoTier]的[hotspot_coalition_hegemon.GetTitledFirstName]正處於反霸權包圍網的風暴中心。\n\n"
  arai_chronicle.0001.desc.partition:0 "#bold 秘密瓜分密約：#![hotspot_partition_plotter.GetPrimaryTitle.GetNameNoTier]的[hotspot_partition_plotter.GetTitledFirstName]正參與一項秘密瓜分盟約。\n\n"
  arai_chronicle.0001.desc.oathbreaker:0 "#bold 惡名破誓者：#![hotspot_oathbreaker.GetPrimaryTitle.GetNameNoTier]的[hotspot_oathbreaker.GetTitledFirstName]背負著毀約與背刺的血腥惡名。\n\n"
- arai_chronicle.0001.desc.crisis:0 "#bold 繼承動盪與宿敵熱點：#![hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier]的[hotspot_crisis_ruler.GetTitledFirstName]正面臨嚴峻的王位繼承危機或列強宿敵對峙。\n\n"
+ arai_chronicle.0001.desc.succession:0 "#bold 王權繼承動盪：#![hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier]的[hotspot_crisis_ruler.GetTitledFirstName]正面臨嚴峻的王位繼承危機。\n\n"
+ arai_chronicle.0001.desc.rivalry:0 "#bold 列強地緣宿敵對峙：#![hotspot_crisis_ruler.GetPrimaryTitle.GetNameNoTier]的[hotspot_crisis_ruler.GetTitledFirstName]正與勢均力敵的宿敵陷入激烈地緣對峙。\n\n"
  arai_chronicle.0001.a:0 "闔上時報"

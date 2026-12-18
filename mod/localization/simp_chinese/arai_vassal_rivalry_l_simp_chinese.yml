@@ -13,6 +13,8 @@
  arai_vassal_rivalry_slot_available_tt:0 "你必須擁有空餘的同僚宿敵欄位（公爵封臣：1；國王封臣：2）。"
  arai_vassal_rivalry_peer_requirement_tt:0 "目標必須是同一位國王以上領主麾下的公爵以上封臣、軍力介於 50%–200%，且非盟友或摯友。"
  arai_vassal_rivalry_cooldown_tt:0 "每次宣布或撤銷同僚宿敵之間必須間隔 5 年。"
+ arai_declare_vassal_rival_effect_tt:0 "正式將[recipient.GetPrimaryTitle.GetNameNoTier]列為你的同僚宿敵，並進入「同僚宿敵對峙」狀態。"
+ arai_drop_vassal_rival_effect_tt:0 "撤銷對[recipient.GetPrimaryTitle.GetNameNoTier]的同僚宿敵宣告，騰出宿敵欄位。"
 
  # Interface Messages
  arai_msg_vassal_rivalry_formed_title:0 "同僚宿敵確立"

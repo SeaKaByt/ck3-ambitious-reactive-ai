@@ -24,21 +24,3 @@ arai_fragile_marriage_alliance = {
 	diplomacy = -1
 	ai_greed = 10
 }
-
-# v0.7.0-beta Part 5: Positive Self-Preservation & Balance-of-Power Mindsets
-arai_seeking_defensive_ally = {
-	icon = diplomacy_positive
-	ai_rationality = 10
-}
-
-arai_balance_of_power_patron = {
-	icon = diplomacy_positive
-	diplomacy = 1
-	ai_rationality = 10
-}
-
-arai_common_foe_entente = {
-	icon = diplomacy_positive
-	ai_rationality = 10
-	ai_boldness = 5
-}

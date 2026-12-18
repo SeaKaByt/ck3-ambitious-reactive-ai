@@ -51,5 +51,3 @@
  arai_sow_discord_alliance_interaction_tt:0 "Poisons relations between [recipient.GetShortUIName] and their strongest Duke+ ally, potentially turning their alliance into an uneasy truce of convenience."
  arai_msg_discord_exposed_title:0 "Diplomatic Sabotage Exposed!"
  arai_msg_discord_exposed_desc:0 "Our Spymaster has traced the malicious rumors poisoning our alliance with [arai_discord_ally.GetTitledFirstName] directly back to [actor.GetTitledFirstName]!"
- arai_expansionist_momentum:0 "Expansionist Momentum"
- arai_expansionist_momentum_desc:0 "Flushed with recent victory on the battlefield, this ambitious court presses its advantage while neighbors still tremble."
